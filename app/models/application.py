@@ -41,6 +41,19 @@ class ApplicationStatus(StrEnum):
     REJEITADA = "rejeitada"
     ENCERRADA = "encerrada"
 
+    def next_statuses(self) -> tuple[ApplicationStatus, ...]:
+        """Retorna os próximos estados permitidos pelo PLANO.md §5.1."""
+        return _TRANSITIONS.get(self, ())
+
+
+_TERMINAL_STATUSES = (ApplicationStatus.REJEITADA, ApplicationStatus.ENCERRADA)
+_TRANSITIONS = {
+    ApplicationStatus.SALVA: (ApplicationStatus.PLANEJADA, *_TERMINAL_STATUSES),
+    ApplicationStatus.PLANEJADA: (ApplicationStatus.APLICADA, *_TERMINAL_STATUSES),
+    ApplicationStatus.APLICADA: (ApplicationStatus.ENTREVISTA, *_TERMINAL_STATUSES),
+    ApplicationStatus.ENTREVISTA: (ApplicationStatus.OFERTA, *_TERMINAL_STATUSES),
+    ApplicationStatus.OFERTA: _TERMINAL_STATUSES,
+}
 
 _STATUS_VALUES = ", ".join(f"'{status.value}'" for status in ApplicationStatus)
 

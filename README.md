@@ -122,6 +122,13 @@ O painel usa `http://127.0.0.1:8000` como URL base da API. Para alterar,
 defina `JOBPILOT_API_URL` no `.env` ou no ambiente do processo, que tem
 precedência. Informe a URL base, como `http://127.0.0.1:9000`.
 
+**Vagas** permite buscar por título, empresa ou descrição e abrir o anúncio.
+Para usar **Ranking** e **Candidaturas**, informe o UUID do perfil na barra
+lateral. O UUID é retornado no [cadastro do candidato](docs/api.md#post-candidates).
+No ranking, selecione uma vaga para ver o cálculo e as evidências. Em
+candidaturas, selecione um registro para ver o histórico e escolha um dos
+próximos status apresentados pela API. [Fluxo de cadastro e candidaturas](#fluxo-da-fase-1)
+
 ## Fluxo da Fase 1
 
 Com a API em execução, abra [http://localhost:8000/docs](http://localhost:8000/docs).

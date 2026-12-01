@@ -490,3 +490,12 @@ O AppTest verifica a indisponibilidade e a recuperação pela interface.
 Uma execução local também confirmou o servidor Streamlit e o acesso à API
 real pelo painel.
 [Execução](README.md#painel-streamlit) · [Ficha](docs/tasks/FASE-06/F6-T02.md)
+
+### F6-T03 — Páginas de vagas, ranking e candidaturas (2026-12-01 UTC)
+
+O painel consulta vagas paginadas e mostra a pontuação registrada e as
+evidências de requisitos atendidos, ausentes e não confirmados. A consulta
+de candidaturas identifica a vaga e expõe as próximas transições da mesma
+regra validada no `PATCH`. Os testes do painel exercitam os endpoints reais
+no PostgreSQL de teste, inclusive a recusa após uma alteração concorrente.
+[Ficha](docs/tasks/FASE-06/F6-T03.md)

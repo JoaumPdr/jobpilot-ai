@@ -63,13 +63,19 @@ def test_save_job_shortcut_and_application_flow(api_client: TestClient) -> None:
     assert applied.status_code == 200
     assert applied.json()["status"] == "aplicada"
     assert api_client.post(save_path).status_code == 409
-    assert [row["id"] for row in api_client.get(collection).json()] == [
-        application["id"]
+    listed = api_client.get(collection).json()
+    assert [row["id"] for row in listed] == [application["id"]]
+    assert listed[0]["job"] == {"title": "Analista de dados", "company": "Empresa X"}
+    assert listed[0]["allowed_next_statuses"] == [
+        "entrevista",
+        "rejeitada",
+        "encerrada",
     ]
 
     detail = api_client.get(path)
     assert detail.status_code == 200
     assert detail.json()["status"] == "aplicada"
+    assert detail.json()["allowed_next_statuses"] == listed[0]["allowed_next_statuses"]
     history = detail.json()["status_history"]
     assert [(row["from_status"], row["to_status"]) for row in history] == [
         (None, "salva"),
@@ -101,6 +107,7 @@ def test_archive_job_hides_it_by_default_and_preserves_application(
     detail = api_client.get(f"{collection}/{application_id}")
     assert detail.status_code == 200
     assert detail.json()["status"] == "salva"
+    assert detail.json()["job"]["title"] == "Analista de dados"
     assert len(detail.json()["status_history"]) == 1
 
 

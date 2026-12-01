@@ -896,6 +896,12 @@ A candidatura contém `id`, `candidate_id`, `job_id`, `status`, `notes`,
 `applied_at`, `created_at` e `updated_at`. Para limpar as observações, envie
 `{"notes": null}`. A edição de observações preserva o histórico de status.
 
+Os dois endpoints de consulta também retornam `job` com `title` e
+`company`, inclusive para vagas arquivadas, e
+`allowed_next_statuses` com as transições que o estado atual permite.
+Um estado terminal retorna uma lista vazia. O `PATCH` valida novamente
+a transição com o status atual no banco.
+
 O fluxo principal é `salva` → `planejada` → `aplicada` → `entrevista` → `oferta`.
 De qualquer um desses estados, é possível ir para `rejeitada` ou `encerrada`,
 que são terminais. Ao chegar pela primeira vez a `aplicada`, a API preenche

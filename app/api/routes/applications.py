@@ -10,6 +10,7 @@ from app.api.dependencies import ApplicationServiceDep
 from app.schemas.applications import (
     ApplicationCreate,
     ApplicationDetail,
+    ApplicationListItem,
     ApplicationRead,
     ApplicationUpdate,
 )
@@ -29,9 +30,9 @@ def create_application(
 @router.get("")
 def list_applications(
     candidate_id: uuid.UUID, service: ApplicationServiceDep
-) -> list[ApplicationRead]:
+) -> list[ApplicationListItem]:
     return [
-        ApplicationRead.model_validate(application)
+        ApplicationListItem.model_validate(application)
         for application in service.list_by_candidate(candidate_id)
     ]
 
