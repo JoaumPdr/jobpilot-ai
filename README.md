@@ -104,6 +104,24 @@ uv run uvicorn app.main:app --reload
 # Acessar http://localhost:8000/docs para usar a API
 ```
 
+### Painel Streamlit
+
+Com a API em execução, abra outro terminal na raiz do projeto e inicie o
+painel local.
+
+```bash
+uv run streamlit run streamlit_app.py --server.address 127.0.0.1
+```
+
+Abra `http://127.0.0.1:8501` e selecione **Conexão com a API**. Se a API
+estiver indisponível, confira se o Uvicorn está em execução e clique em
+**Verificar novamente**. Se a API indicar serviço degradado, confira o
+PostgreSQL.
+
+O painel usa `http://127.0.0.1:8000` como URL base da API. Para alterar,
+defina `JOBPILOT_API_URL` no `.env` ou no ambiente do processo, que tem
+precedência. Informe a URL base, como `http://127.0.0.1:9000`.
+
 ## Fluxo da Fase 1
 
 Com a API em execução, abra [http://localhost:8000/docs](http://localhost:8000/docs).
@@ -339,7 +357,7 @@ igual ao banco de desenvolvimento.
 ## Arquitetura Resumida
 
 ```
-Swagger UI → FastAPI
+Swagger UI / Streamlit → FastAPI
                ├─ serviços de perfil, vagas e candidaturas → PostgreSQL
                └─ serviço do pipeline → grafo LangGraph
                                          ├─ importação, filtros e matching → PostgreSQL
@@ -364,6 +382,8 @@ jobpilot-ai/
 │   ├── llm/                # Interface, provedores, prompts, cache
 │   ├── orchestration/      # State, nodes, graph (LangGraph)
 │   └── main.py
+├── dashboard/              # Páginas Streamlit e cliente HTTP da API
+├── streamlit_app.py        # Entrada e navegação do painel
 ├── migrations/             # Alembic
 ├── prompts/                # Prompts versionados
 ├── data/                   # Taxonomia, golden set (anonimizado)

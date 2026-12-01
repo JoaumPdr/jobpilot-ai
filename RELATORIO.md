@@ -481,3 +481,12 @@ uma mudança de status. Os testes sintéticos verificam o valor de cada
 métrica, o isolamento entre perfis e o denominador vazio.
 A suíte completa passou com 596 testes e cobertura de 97,61% em `app`.
 [Definições](docs/analytics.md) · [Ficha](docs/tasks/FASE-06/F6-T01.md)
+
+### F6-T02 — App Streamlit base (2026-12-01 UTC)
+
+O painel oferece navegação entre início e conexão. A página de conexão
+consulta `GET /health` por HTTP na URL definida por `JOBPILOT_API_URL`.
+O AppTest verifica a indisponibilidade e a recuperação pela interface.
+Uma execução local também confirmou o servidor Streamlit e o acesso à API
+real pelo painel.
+[Execução](README.md#painel-streamlit) · [Ficha](docs/tasks/FASE-06/F6-T02.md)

@@ -141,7 +141,7 @@
 | ID | Tarefa | Depende de | Critérios de aceitação |
 |----|--------|-----------|------------------------|
 | [x] F6-T01 | **Camada de métricas** (consultas SQL/visões) + rotas `/analytics`; **definições formais** das métricas (taxa de resposta, entrevista, etc.) | F4-GATE | Definições em `docs/analytics.md`; testes com dados sintéticos de resultado conhecido |
-| [ ] F6-T02 | **App Streamlit base** consumindo a API (não acessa o banco direto) | F6-T01 | Navegação, configuração de URL da API, tratamento de erro de conexão |
+| [x] F6-T02 | **App Streamlit base** consumindo a API (não acessa o banco direto) | F6-T01 | Navegação, configuração de URL da API, tratamento de erro de conexão |
 | [ ] F6-T03 | **Páginas** de vagas/ranking (com explicação do score) e pipeline de candidaturas | F6-T02 | Exibe atendidos/ausentes/não confirmados; permite mudar status respeitando a máquina de estados |
 | [ ] F6-T04 | **Analytics**: funil, competências mais demandadas, desempenho por fonte/cargo/competência | F6-T03 | Gráficos com dados reais do banco de teste; filtros por período |
 | [ ] F6-T05 | **Entrevistas** (`interviews`) — registro e visualização | F6-T03 | CRUD básico; ligadas à candidatura |
