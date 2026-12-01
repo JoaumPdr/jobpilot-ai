@@ -271,6 +271,14 @@ Para usar a análise local, configure o Ollama e envie um novo lote com
 `llm_enabled=true`. Uma execução `partial` identifica em `errors` as vagas
 que falharam. [Configuração do provedor](#provedor-llm-opcional) · [Contrato e exemplo em PowerShell](docs/api.md#pipeline)
 
+## Revisar a estrutura do currículo base
+
+No Swagger UI, consulte `GET /candidates/{candidate_id}/resume-structure` para
+revisar as seções e suas linhas de origem. Depois de conferir o texto, envie a
+`revision` retornada pelo GET em
+`PUT /candidates/{candidate_id}/resume-structure/confirmation`. Esse fluxo
+está disponível na branch da Fase 5. [Contrato da API](docs/api.md#get-candidatescandidate_idresume-structure)
+
 ## Testes e Qualidade
 
 ```bash

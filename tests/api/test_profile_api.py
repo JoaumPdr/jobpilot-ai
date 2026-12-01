@@ -94,6 +94,90 @@ def test_get_candidate_returns_preferences_after_put(
     assert response.json()["preferences"]["desired_titles"] == ["Engenheira de Dados"]
 
 
+def test_resume_preview_preserves_source_and_stable_ids(api_client: TestClient) -> None:
+    source = "Perfil fictício\r\n\r\n## Experiência\r\n  - Python\r\n- SQL\r\n- SQL\r\nFormação:\r\nCurso Exemplo"
+    candidate = _create(api_client, resume_text=source)
+    profile = f"/candidates/{candidate['id']}"
+    route = f"{profile}/resume-structure"
+
+    response = api_client.get(route)
+    assert response.status_code == 200, response.text
+    preview = response.json()
+    assert preview["confirmed"] is False
+    assert api_client.get(route).json() == preview
+    sections = preview["sections"]
+    assert [section["title"] for section in sections] == [
+        "Texto base",
+        "Experiência",
+        "Formação",
+    ]
+    assert sections[0]["heading"] is None
+    assert sections[1]["heading"]["text"] == "## Experiência"
+    assert sections[2]["heading"]["text"] == "Formação:"
+    excerpts = [
+        excerpt
+        for section in sections
+        for excerpt in [section["heading"], *section["excerpts"]]
+        if excerpt is not None
+    ]
+    assert [(excerpt["line_number"], excerpt["text"]) for excerpt in excerpts] == [
+        (number, line)
+        for number, line in enumerate(source.splitlines(), start=1)
+        if line.strip()
+    ]
+    assert len({excerpt["id"] for excerpt in excerpts}) == len(excerpts)
+
+    update = api_client.patch(profile, json={"resume_text": f"Nova linha\r\n{source}"})
+    assert update.status_code == 200, update.text
+    updated = api_client.get(route).json()
+    assert updated["revision"] != preview["revision"]
+    assert updated["sections"][1]["id"] == sections[1]["id"]
+    before = sections[1]["excerpts"]
+    after = updated["sections"][1]["excerpts"]
+    assert [excerpt["id"] for excerpt in after] == [excerpt["id"] for excerpt in before]
+    assert after[0]["line_number"] == before[0]["line_number"] + 1
+
+
+def test_resume_confirmation_requires_current_revision(api_client: TestClient) -> None:
+    source = "Texto livre de um perfil fictício."
+    candidate = _create(api_client, resume_text=source)
+    profile = f"/candidates/{candidate['id']}"
+    route = f"{profile}/resume-structure"
+    confirmation = f"{route}/confirmation"
+    before = api_client.get(route).json()
+    payload = {"revision": before["revision"]}
+
+    _assert_error(api_client.put(confirmation, json={}), 422, "validation_error", True)
+    assert api_client.get(route).json()["confirmed"] is False
+    confirmed = api_client.put(confirmation, json=payload)
+    assert confirmed.status_code == 200, confirmed.text
+    assert confirmed.json() == {**before, "confirmed": True}
+    assert api_client.put(confirmation, json=payload).json() == confirmed.json()
+
+    update = api_client.patch(
+        profile, json={"resume_text": source, "headline": "Dados"}
+    )
+    assert update.status_code == 200, update.text
+    assert api_client.get(route).json()["confirmed"] is True
+
+    update = api_client.patch(profile, json={"resume_text": "Texto revisado."})
+    assert update.status_code == 200, update.text
+    _assert_error(api_client.put(confirmation, json=payload), 409, "conflict")
+    assert api_client.get(route).json()["confirmed"] is False
+
+    update = api_client.patch(profile, json={"resume_text": source})
+    assert update.status_code == 200, update.text
+    assert api_client.get(route).json() == before
+
+
+def test_resume_routes_return_404_for_unknown_candidate(api_client: TestClient) -> None:
+    route = f"/candidates/{uuid.uuid4()}/resume-structure"
+
+    _assert_error(api_client.get(route), 404, "not_found")
+    response = api_client.put(f"{route}/confirmation", json={"revision": "a" * 64})
+    _assert_error(response, 404, "not_found")
+
+
 def test_get_unknown_candidate_returns_standard_404(
     api_client: TestClient,
 ) -> None:

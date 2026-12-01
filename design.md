@@ -85,6 +85,8 @@ Ver `docs/data-model.md` para detalhes completos.
 - `pipeline_runs`
 
 **Fase 5:**
+- `candidates.confirmed_resume_revision` registra a confirmação humana da
+  estrutura gerada localmente de `resume_text`.
 - `resume_versions`
 
 **Fase 6:**

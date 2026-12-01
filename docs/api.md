@@ -147,6 +147,7 @@ por inteiro quando presentes; lista vazia limpa a seção.
 - `null` em `name`, `resume_text`, `education` ou `languages` → `422`.
 - `"email": null` limpa o e-mail; e-mail de outro candidato → `409`.
 - Corpo `{}` não altera nada e retorna `200`.
+- Uma alteração em `resume_text` exige nova confirmação da estrutura do currículo.
 
 ### `DELETE /candidates/{candidate_id}`
 
@@ -154,6 +155,29 @@ Remove o candidato e, por `ON DELETE CASCADE`, suas preferências, habilidades e
 experiências. O catálogo `skills` é preservado.
 
 **Resposta:** `204` sem corpo. **Erros:** `404`, `422`.
+
+### `GET /candidates/{candidate_id}/resume-structure`
+
+Gera a prévia do currículo base a partir de `resume_text`. A resposta traz
+`revision`, `confirmed` e `sections`. Cada seção tem `id`, `title`, o
+cabeçalho original em `heading` (quando houver) e uma lista `excerpts`.
+Cada cabeçalho e trecho traz `id`, `line_number` (a partir de 1) e `text`
+com a linha original. A conversão reconhece cabeçalhos Markdown e títulos
+comuns em português e inglês. O texto inicial ou sem cabeçalho fica na seção
+“Texto base”. As linhas em branco contam para a posição no original.
+
+Os IDs se mantêm ao inserir linhas diferentes acima do trecho.
+Ocorrências de uma linha idêntica recebem IDs distintos pela ordem em que
+aparecem. A rota retorna `404` para candidato inexistente e `422` para UUID
+inválido.
+
+### `PUT /candidates/{candidate_id}/resume-structure/confirmation`
+
+Após revisar a prévia, envie `{"revision": "<revision retornada pelo GET>"}`.
+A resposta `200` usa o mesmo formato da consulta, com `confirmed: true`.
+Repetir a confirmação da mesma revisão é idempotente. Ao receber `409`,
+consulte e revise a prévia atual. A rota retorna `404` para candidato
+inexistente e `422` para dados inválidos ou currículo base vazio.
 
 ---
 

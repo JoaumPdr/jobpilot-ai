@@ -402,6 +402,16 @@ anotada `fase-04`. O primeiro MVP chegou a `main` em `b36000c`. Após a
 aprovação do CI desse merge, a tag anotada e a release `v0.1.0` foram
 publicadas em 27 de novembro de 2026 (UTC). [Integração da fase](https://github.com/JoaumPdr/jobpilot-ai/pull/56) · [Integração em main](https://github.com/JoaumPdr/jobpilot-ai/pull/57) · [Release do MVP](https://github.com/JoaumPdr/jobpilot-ai/releases/tag/v0.1.0)
 
-## Fases 5–7
+## Fase 5 — Assistente de currículo
+
+### F5-T01 — Currículo estruturado e confirmação humana
+
+O texto base é convertido localmente em seções. Cada trecho recebe um UUID
+e a posição da linha no original. A confirmação humana identifica a
+revisão exibida e é invalidada quando o texto muda. Em PostgreSQL, a suíte
+passou de 558 para 561 testes. O ciclo da migração preservou o texto
+de um perfil existente. [Ficha](docs/tasks/FASE-05/F5-T01.md)
+
+## Fases 6–7
 
 *(A serem preenchidas conforme avanço das fases)*
