@@ -294,6 +294,10 @@ Confira o conteúdo e o diff retornados. Use
 aprovar ou rejeitar explicitamente aquela versão. O histórico fica
 disponível na consulta de versões. [Campos e exemplos](docs/api.md#versões-de-currículo)
 
+Após aprovar uma versão, baixe o Markdown com
+`GET /candidates/{candidate_id}/resume-versions/{version_id}/export`.
+[Contrato do download](docs/api.md#get-candidatescandidate_idresume-versionsversion_idexport)
+
 ## Testes e Qualidade
 
 ```bash

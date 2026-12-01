@@ -271,6 +271,16 @@ Repetir a mesma decisão devolve o registro já gravado. Tentar a decisão
 oposta retorna `409`. A rota retorna `404` para uma versão inexistente
 nesse candidato e `422` para qualquer outro status.
 
+### `GET /candidates/{candidate_id}/resume-versions/{version_id}/export`
+
+Baixa o conteúdo armazenado de uma versão aprovada. A resposta `200`
+entrega Markdown em UTF-8, com o nome de arquivo
+`curriculo-{version_id}.md`. O download reflete a versão aprovada mesmo
+quando o currículo base é editado depois da decisão.
+
+A rota retorna `409` para rascunhos ou versões rejeitadas e `404` quando
+a versão não existe para o candidato informado.
+
 ---
 
 ## Preferências (1:1)

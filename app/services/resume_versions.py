@@ -180,6 +180,13 @@ class ResumeVersionService:
     def get(self, candidate_id: UUID, version_id: UUID) -> ResumeVersionDetail:
         return _detail(self._require_version(candidate_id, version_id))
 
+    def export_markdown(self, candidate_id: UUID, version_id: UUID) -> str:
+        """Entrega o conteúdo que recebeu aprovação explícita."""
+        version = self._require_version(candidate_id, version_id)
+        if version.status != ResumeVersionStatus.APPROVED:
+            raise ConflictError("A exportação exige uma versão aprovada.")
+        return version.content
+
     def decide(
         self, candidate_id: UUID, version_id: UUID, decision: ResumeVersionDecision
     ) -> ResumeVersionDetail:

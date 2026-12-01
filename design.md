@@ -147,6 +147,8 @@ O usuário seleciona as operações para um rascunho. O serviço confere a
 revisão base e reaplica a validação das evidências antes de guardar o
 conteúdo e o diff. Aprovar ou rejeitar bloqueia a linha da versão até
 gravar a decisão. A criação de outro rascunho preserva as versões anteriores.
+A exportação lê o conteúdo armazenado de uma versão aprovada e o entrega
+como arquivo Markdown.
 [Contrato da API](docs/api.md#versões-de-currículo)
 
 ## 6. Segurança e Privacidade
