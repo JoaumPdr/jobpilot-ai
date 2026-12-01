@@ -12,27 +12,31 @@
 |-------|-------|
 | **Última atualização** | 2026-12-01 (UTC) |
 | **Fase atual** | Fase 6 — Dashboard e analytics, em andamento |
-| **Branch base para retomada** | `feat/f6-t05-entrevistas`, criada de `phase/06-dashboard` em `b64b91f` |
-| **Última tarefa integrada** | [F6-T04 — Analytics no painel](tasks/FASE-06/F6-T04.md), em `cbb6ab4` pelo PR #70 |
-| **Tarefa atual** | [F6-T05 — Registro e visualização de entrevistas](tasks/FASE-06/F6-T05.md) |
-| **Estado da tarefa atual** | Implementada. Próximo passo é integrar na branch da fase |
+| **Branch base para retomada** | `phase/06-dashboard` |
+| **Última tarefa integrada** | [F6-T05 — Registro e visualização de entrevistas](tasks/FASE-06/F6-T05.md), em `4bd751e` pelo PR #71 |
+| **Próxima tarefa** | F6-T06 — Documentação e capturas de tela do painel |
+| **Estado da próxima tarefa** | A iniciar |
 | **Último merge de fase** | `fefebcc` em `develop` pelo PR #65 |
 | **Testes** | **620 testes aprovados**, incluindo nove novos casos de entrevistas. Ruff, formatação, tipagem, OpenAPI e lock aprovados |
-| **CI da última tarefa** | Aprovado na revisão `d921617` e no merge `cbb6ab4`. [CI do PR](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/46737222678) · [CI do merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/46737600073) |
+| **CI da última tarefa** | Aprovado na revisão `7a3c9d2` e no merge `4bd751e`. [CI do PR](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/46741290597) · [CI do merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/46741608500) |
 | **CI do MVP v0.1.0** | [CI em develop](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919679044) · [CI em main](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919956283) |
 | **Repositório remoto** | `https://github.com/JoaumPdr/jobpilot-ai` |
-| **Sincronização com o remoto** | Publicação da tarefa em `origin/feat/f6-t05-entrevistas`, com destino `origin/phase/06-dashboard` |
+| **Sincronização com o remoto** | A branch da fase recebeu o merge do PR #71 por fast-forward e é a base da retomada |
 | **Último merge de fase no remoto** | Fase 5, em 2026-12-01 às 18h27 UTC em `develop`. [PR #65](https://github.com/JoaumPdr/jobpilot-ai/pull/65) |
 | **Tags e release** | [`fase-05`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-05) → `fefebcc` · [MVP `v0.1.0`](https://github.com/JoaumPdr/jobpilot-ai/releases/tag/v0.1.0) → `b36000c` |
-| **GitHub** | A integração do PR #70 usou `gh` autenticado devido à restrição de permissão do conector constatada no PR #67 |
+| **GitHub** | A integração do PR #71 usou `gh` autenticado devido à restrição de permissão do conector constatada no PR #67 |
 
 ### Próxima ação exata (uma frase, imperativa)
 
-> Com autorização, abra o PR de `feat/f6-t05-entrevistas` para `phase/06-dashboard` e confira o CI antes do merge com histórico.
+> Sincronize `phase/06-dashboard`, leia a F6-T06 no backlog e avalie o modelo e o esforço do líder antes de iniciar a tarefa.
 
 ---
 
 ## 2. O que foi feito na última sessão
+
+- **F6-T05 integrada (2026-12-01 UTC).** O PR #71 foi mesclado com histórico
+  em `4bd751e` às 20h47 UTC. O CI passou no PR e no merge.
+  [PR #71](https://github.com/JoaumPdr/jobpilot-ai/pull/71) · [CI do merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/46741608500)
 
 - **F6-T05 implementada (2026-12-01 UTC).** A migração cria o vínculo de
   entrevistas com a candidatura. O CRUD e o painel foram verificados no
@@ -226,12 +230,12 @@
 
 ## 3. O que falta na tarefa atual (lista concreta)
 
-**Última tarefa integrada.** F6-T04, PR #70. [Ficha](tasks/FASE-06/F6-T04.md)
-**Tarefa atual.** [F6-T05](tasks/FASE-06/F6-T05.md).
+**Última tarefa integrada.** F6-T05, PR #71. [Ficha](tasks/FASE-06/F6-T05.md)
+**Próxima tarefa.** F6-T06, conforme o [backlog](BACKLOG.md).
 
 - [x] Criar a tabela de entrevistas e verificar o downgrade e o upgrade.
 - [x] Registrar, consultar, editar e excluir entrevistas pelo painel e pela API.
-- [ ] Abrir o PR e integrar na branch da fase após CI verde.
+- [x] Abrir o PR e integrar na branch da fase após CI verde.
 
 - [x] Implementar e documentar os indicadores por período aprovados pelo JP.
 - [x] Validar filtros, agregações e gráficos com PostgreSQL de teste.
@@ -420,7 +424,7 @@
 | 3 — Camada LLM | concluída | `fase-03` (`b7348cc`) | PR #46 mesclado com CI verde em `develop` |
 | 4 — Orquestração (MVP v0.1.0) | concluída | `fase-04` (`be137b1`) | PR #56 mesclado com CI verde em `develop` |
 | 5 — Assistente de currículo | concluída | `fase-05` (`fefebcc`) | PR #65 mesclado com CI verde em `develop` |
-| 6 — Dashboard e analytics | em andamento na F6-T05 | — | — |
+| 6 — Dashboard e analytics | em andamento, próxima tarefa F6-T06 | — | — |
 | 7 — Hardening e release (v1.0.0) | não iniciada | — | — |
 
 *(Estados: não iniciada · em andamento · gate pendente · concluída)*
