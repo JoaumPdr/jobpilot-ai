@@ -25,6 +25,7 @@ from app.repositories.profile import (
     PreferenceRepository,
     SkillRepository,
 )
+from app.repositories.resume_versions import ResumeVersionRepository
 from app.services.applications import ApplicationService
 from app.services.experiences import ExperienceService
 from app.services.job_dedup import JobDedupService
@@ -34,6 +35,7 @@ from app.services.matching import MatchingService
 from app.services.pipeline_runs import PipelineRunService
 from app.services.profile import ProfileService
 from app.services.resume_suggestions import ResumeSuggestionService
+from app.services.resume_versions import ResumeVersionService
 from app.services.scoring import load_score_calculator
 from app.services.skills import SkillService
 
@@ -119,4 +121,15 @@ def get_resume_suggestion_service(
 
 ResumeSuggestionServiceDep = Annotated[
     ResumeSuggestionService, Depends(get_resume_suggestion_service)
+]
+
+
+def get_resume_version_service(db: DbSession) -> ResumeVersionService:
+    return ResumeVersionService(
+        ResumeVersionRepository(db), CandidateRepository(db), JobRepository(db)
+    )
+
+
+ResumeVersionServiceDep = Annotated[
+    ResumeVersionService, Depends(get_resume_version_service)
 ]

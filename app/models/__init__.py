@@ -21,6 +21,7 @@ from app.models.job_skill import JobSkill
 from app.models.llm_cache import LLMCache
 from app.models.pipeline_run import PipelineRun
 from app.models.preferences import CandidatePreference
+from app.models.resume_version import ResumeVersion, ResumeVersionStatus
 from app.models.skill import CandidateSkill, Skill
 
 __all__ = [
@@ -39,6 +40,8 @@ __all__ = [
     "JobSkill",
     "LLMCache",
     "PipelineRun",
+    "ResumeVersion",
+    "ResumeVersionStatus",
     "Seniority",
     "Skill",
     "WorkMode",

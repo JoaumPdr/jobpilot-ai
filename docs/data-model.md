@@ -2,7 +2,7 @@
 
 > Estado do esquema criado pelas migrações Alembic. Atualizar sempre que uma
 > migração criar/alterar tabelas (gatilho A.2 do `GUIA_DOCS_E_GIT.md`).
-> Revisado na F5-T01. A revisão Alembic atual é `000000000009`.
+> Revisado na F5-T04. A revisão Alembic atual é `000000000010`.
 
 ## Visão geral
 
@@ -25,8 +25,9 @@
   `000000000005_job_skills.py` (requisitos extraídos),
   `000000000006_job_matches.py` (resultados de matching),
   `000000000007_llm_cache.py` (cache LLM), `000000000008_pipeline_runs.py`
-  (execuções) e `000000000009_confirmed_resume_revision.py` (confirmação do
-  currículo base). Cada revisão tem `upgrade` e `downgrade`.
+  (execuções), `000000000009_confirmed_resume_revision.py` (confirmação do
+  currículo base) e `000000000010_resume_versions.py` (versões).
+  Cada revisão tem `upgrade` e `downgrade`.
 
 ## Diagrama
 
@@ -55,6 +56,23 @@ erDiagram
     candidates ||--o{ job_matches : "recebe avaliação"
     jobs ||--o{ job_matches : "é avaliada"
     applications ||--o{ application_status_history : "registra"
+    candidates ||--o{ resume_versions : "preserva"
+    jobs |o--o{ resume_versions : "contextualiza"
+    resume_versions |o--o{ resume_versions : "precede"
+
+    resume_versions {
+        uuid id PK
+        uuid candidate_id FK
+        uuid job_id FK
+        uuid parent_version_id FK
+        varchar source_revision
+        text content
+        jsonb suggestions
+        jsonb diff
+        varchar status
+        timestamptz created_at
+        timestamptz decided_at
+    }
 
     candidates {
         uuid id PK
@@ -511,9 +529,34 @@ incluem UUID, etapa, tipo e tentativas. Um erro do lote inclui etapa e tipo.
 O downgrade de `000000000008` remove os snapshots de execução e preserva os
 lotes, vagas e resultados de matching. [Estados e retomada](pipeline.md#persistência-e-retomada)
 
+## Versões de currículo (`resume_versions`, F5-T04)
+
+| Coluna | Tipo | Regras |
+|--------|------|--------|
+| `id` | `UUID` | PK gerada na aplicação |
+| `candidate_id` | `UUID` | Obrigatório, FK para `candidates.id` com `ON DELETE CASCADE` |
+| `job_id` | `UUID` | Opcional, FK para `jobs.id` com `ON DELETE SET NULL` |
+| `parent_version_id` | `UUID` | Opcional, FK composta com `candidate_id` para uma versão do mesmo candidato |
+| `source_revision` | `varchar(64)` | Identificador da revisão confirmada que originou a versão |
+| `content` | `text` | Conteúdo materializado ao criar o rascunho |
+| `suggestions` | `jsonb` | Lista de operações selecionadas com a evidência original |
+| `diff` | `jsonb` | Linhas do diff unificado calculado contra a versão pai ou o currículo base |
+| `status` | `varchar(20)` | `rascunho` por padrão. A decisão explícita grava `aprovada` ou `rejeitada` |
+| `created_at`, `decided_at` | `timestamptz` | Criação com `now()` do banco. A decisão grava `decided_at` em UTC |
+
+A chave única `(candidate_id, id)` permite que a FK composta preserve a
+linhagem dentro do perfil. As constraints de status e decisão exigem
+`decided_at` somente nos estados finais. A API bloqueia a linha ao decidir
+para que duas decisões concorrentes não sobrescrevam o resultado.
+
+Conteúdo, evidências e diff são registrados na criação do rascunho. Uma
+versão posterior recebe sua própria linha. O downgrade de `000000000010`
+remove a tabela de versões e preserva os perfis e o currículo base.
+[Contrato HTTP](api.md#versões-de-currículo)
+
 ## Próximas tabelas
 
-`resume_versions` e `interviews` (ver `PLANO.md` §5).
+`interviews` (ver `PLANO.md` §5).
 
 ## Pendência registrada
 

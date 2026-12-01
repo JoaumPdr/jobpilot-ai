@@ -59,15 +59,20 @@ class ResumeSuggestionValidation(StrEnum):
     REQUIRES_REVIEW = "requer_revisao"
 
 
-class ResumeSuggestionDraft(BaseModel):
-    """Formato não confiável recebido do provedor."""
+class ResumeSuggestionSelection(BaseModel):
+    """Instrução apontada para uma linha da revisão atual."""
 
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
     type: ResumeSuggestionType
     excerpt_id: UUID
-    quote: str = Field(min_length=1, max_length=1000)
     proposal: str = Field(min_length=1, max_length=1000)
+
+
+class ResumeSuggestionDraft(ResumeSuggestionSelection):
+    """A saída do provedor também precisa apresentar uma citação literal."""
+
+    quote: str = Field(min_length=1, max_length=1000)
 
 
 class ResumeSuggestionOutput(BaseModel):

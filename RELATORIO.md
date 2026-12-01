@@ -429,6 +429,14 @@ conjunto sintético, que incluiu mudanças de empresa, data, quantidade,
 tecnologia, cargo e atribuição de uma ação. A suíte passou de 571 para 573
 testes em PostgreSQL. [Ficha](docs/tasks/FASE-05/F5-T03.md)
 
+### F5-T04 — Revisão e aprovação de versões
+
+O usuário pode criar um rascunho com as operações que selecionou e revisar
+seu conteúdo e diff antes de decidir. A API armazena cada versão e registra
+uma decisão explícita. O teste de concorrência confirmou uma única decisão
+para dois pedidos opostos. A suíte passou de 573 para 585 testes em
+PostgreSQL. [Ficha](docs/tasks/FASE-05/F5-T04.md)
+
 ## Fases 6–7
 
 *(A serem preenchidas conforme avanço das fases)*
