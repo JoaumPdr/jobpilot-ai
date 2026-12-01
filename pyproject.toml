@@ -11,12 +11,14 @@ dependencies = [
     "alembic>=1.20.1",
     "email-validator>=2.2",
     "fastapi>=0.162.7",
+    "httpx>=0.28.1",
     "langgraph>=1.2.24",
     "psycopg[binary]>=3.3.9",
     "pydantic-settings>=2.16.3",
     "python-multipart>=0.0.34",
     "rapidfuzz>=3.14.6",
     "sqlalchemy>=2.1.8",
+    "streamlit>=1.67.0",
     "structlog>=26.1.0",
     "uvicorn>=0.54.0",
 ]
@@ -24,7 +26,6 @@ dependencies = [
 [dependency-groups]
 dev = [
     "coverage>=7.17.3",
-    "httpx>=0.28.1",
     "pre-commit>=4.7.0",
     "pytest>=9.2.0",
     "ruff>=0.17.4",

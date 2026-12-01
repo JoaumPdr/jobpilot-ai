@@ -12,27 +12,33 @@
 |-------|-------|
 | **Última atualização** | 2026-12-01 (UTC) |
 | **Fase atual** | Fase 6 — Dashboard e analytics, em andamento |
-| **Branch base para retomada** | `phase/06-dashboard` |
+| **Branch base para retomada** | `feat/f6-t02-streamlit`, criada de `phase/06-dashboard` em `b9284c1` |
 | **Última tarefa integrada** | [F6-T01 — Camada de métricas e rota de funil](tasks/FASE-06/F6-T01.md), em `3d86651` pelo PR #67 |
-| **Próxima tarefa** | F6-T02 — App Streamlit base consumindo a API |
-| **Estado da próxima tarefa** | A iniciar |
+| **Tarefa atual** | [F6-T02 — App Streamlit base](tasks/FASE-06/F6-T02.md) |
+| **Estado da tarefa atual** | Implementada. Próximo passo é integrar na branch da fase |
 | **Último merge de fase** | `fefebcc` em `develop` pelo PR #65 |
-| **Testes** | **596 testes aprovados** em PostgreSQL, incluindo 7 casos novos do funil. Ruff, formatação, OpenAPI e lock aprovados |
+| **Testes** | **606 testes aprovados**, incluindo 10 novos casos do painel. Ruff, formatação, tipagem dos módulos novos e lock aprovados |
 | **CI da última tarefa** | Aprovado na revisão `4b4bad2` e no merge `3d86651`. [CI do PR](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/46719971323) · [CI do merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/46720246423) |
 | **CI do MVP v0.1.0** | [CI em develop](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919679044) · [CI em main](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919956283) |
 | **Repositório remoto** | `https://github.com/JoaumPdr/jobpilot-ai` |
-| **Sincronização com o remoto** | A branch da fase recebeu o merge do PR #67 por fast-forward e é a base da retomada |
+| **Sincronização com o remoto** | Publicação da tarefa em `origin/feat/f6-t02-streamlit`, com destino `origin/phase/06-dashboard` |
 | **Último merge de fase no remoto** | Fase 5, em 2026-12-01 às 18h27 UTC em `develop`. [PR #65](https://github.com/JoaumPdr/jobpilot-ai/pull/65) |
 | **Tags e release** | [`fase-05`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-05) → `fefebcc` · [MVP `v0.1.0`](https://github.com/JoaumPdr/jobpilot-ai/releases/tag/v0.1.0) → `b36000c` |
 | **GitHub** | O conector retornou 403 ao abrir o PR #67. A integração autorizada usou `gh` para abrir o PR, acompanhar o CI e mesclar |
 
 ### Próxima ação exata (uma frase, imperativa)
 
-> Sincronize `phase/06-dashboard`, leia a F6-T02 no backlog e avalie o modelo e o esforço do líder antes de iniciar a tarefa.
+> Com autorização, abra o PR de `feat/f6-t02-streamlit` para `phase/06-dashboard` e confira o CI antes do merge com histórico.
 
 ---
 
 ## 2. O que foi feito na última sessão
+
+- **F6-T02 implementada (2026-12-01 UTC).** O painel navega entre início e
+  conexão, lê `JOBPILOT_API_URL` e consulta `GET /health` por HTTP. A
+  página confirmou a conexão com FastAPI real em loopback. Execução direta
+  com `gpt-6.2-sol` em esforço médio, perfil Base e hook passivo confirmados.
+  [Ficha](tasks/FASE-06/F6-T02.md)
 
 - **F6-T01 integrada (2026-12-01 UTC).** O PR #67 foi mesclado com histórico
   em `3d86651` às 18h54 UTC. O CI passou no PR e no merge.
@@ -191,7 +197,11 @@
 ## 3. O que falta na tarefa atual (lista concreta)
 
 **Última tarefa integrada.** F6-T01, PR #67. [Ficha](tasks/FASE-06/F6-T01.md)
-**Próxima tarefa.** F6-T02, conforme o [backlog](BACKLOG.md).
+**Tarefa atual.** [F6-T02](tasks/FASE-06/F6-T02.md).
+
+- [x] Criar a navegação e configurar a URL da API.
+- [x] Validar a conexão, a indisponibilidade e a recuperação pela interface.
+- [ ] Abrir o PR e integrar na branch da fase após CI verde.
 
 - [x] Agregar no PostgreSQL e expor o funil acumulado de um candidato pela API.
 - [x] Documentar as fórmulas e verificar com dados sintéticos de resultado conhecido.
@@ -368,7 +378,7 @@
 | 3 — Camada LLM | concluída | `fase-03` (`b7348cc`) | PR #46 mesclado com CI verde em `develop` |
 | 4 — Orquestração (MVP v0.1.0) | concluída | `fase-04` (`be137b1`) | PR #56 mesclado com CI verde em `develop` |
 | 5 — Assistente de currículo | concluída | `fase-05` (`fefebcc`) | PR #65 mesclado com CI verde em `develop` |
-| 6 — Dashboard e analytics | em andamento, próxima tarefa F6-T02 | — | — |
+| 6 — Dashboard e analytics | em andamento na F6-T02 | — | — |
 | 7 — Hardening e release (v1.0.0) | não iniciada | — | — |
 
 *(Estados: não iniciada · em andamento · gate pendente · concluída)*
