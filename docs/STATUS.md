@@ -13,26 +13,29 @@
 | **Última atualização** | 2026-12-01 (UTC) |
 | **Fase atual** | Fase 5 — Assistente de currículo |
 | **Branch base para retomada** | `phase/05-assistente-curriculo`, criada de `develop` em `b2f34aa` |
-| **Última tarefa integrada** | [F4-GATE — integração da Fase 4 e publicação do MVP](tasks/FASE-04/F4-GATE.md) |
-| **Tarefa atual** | [F5-T01 — Currículo estruturado com seções e IDs estáveis](tasks/FASE-05/F5-T01.md) |
-| **Estado da tarefa** | Implementada e validada localmente em `feat/f5-t01-curriculo-estruturado`. Aguarda o PR e o CI |
+| **Última tarefa integrada** | [F5-T01 — Currículo estruturado com seções e IDs estáveis](tasks/FASE-05/F5-T01.md), em `4994c6a` pelo PR #59 |
+| **Próxima tarefa** | F5-T02 — Gerador de sugestões com vínculo de evidência |
+| **Estado da próxima tarefa** | A iniciar |
 | **Último merge de fase** | `be137b1` em `develop` pelo PR #56. Publicação em `main` no merge `b36000c` pelo PR #57 |
 | **Testes** | **561 testes aprovados** com PostgreSQL. Cobertura de 97,55% em `app` e 96,11% nos serviços. Ruff, formatação, OpenAPI e ciclo da migração `000000000009` aprovados. Diagnósticos preexistentes de tipagem registrados na §5 |
+| **CI da tarefa** | Aprovado na revisão `40f0d8c` do PR #59 e no merge `4994c6a`. [CI do PR](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/46693046326) · [CI do merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/46693344947) |
 | **CI da versão** | Aprovado nos dois PRs e nos dois merges. [CI em develop](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919679044) · [CI em main](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919956283) |
 | **Repositório remoto** | `https://github.com/JoaumPdr/jobpilot-ai` |
-| **Sincronização com o remoto** | Base `develop` conferida em `b2f34aa`. A entrega está em `feat/f5-t01-curriculo-estruturado` com destino a `phase/05-assistente-curriculo` |
+| **Sincronização com o remoto** | `phase/05-assistente-curriculo` recebeu o merge do PR #59 por fast-forward. A branch `feat/f5-t01-curriculo-estruturado` foi preservada no GitHub |
 | **Merges confirmados no remoto** | 2026-11-27 às 00h56 UTC em `develop` e às 00h59 UTC em `main` |
 | **PRs da fase e da versão** | [PR #56](https://github.com/JoaumPdr/jobpilot-ai/pull/56) · [PR #57](https://github.com/JoaumPdr/jobpilot-ai/pull/57) |
 | **Tags e release** | [`fase-04`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-04) → `be137b1` · [`v0.1.0` e notas da versão](https://github.com/JoaumPdr/jobpilot-ai/releases/tag/v0.1.0) → `b36000c` |
-| **GitHub** | Após o 403 do conector, o JP autorizou o uso de `gh` durante todo o F4-GATE |
+| **GitHub** | Após o 403 do conector na abertura do PR #59, o JP autorizou usar `gh` para abrir o PR, consultar o CI e mesclar |
 
 ### Próxima ação exata (uma frase, imperativa)
 
-> Com autorização do JP, abra o PR de `feat/f5-t01-curriculo-estruturado` para `phase/05-assistente-curriculo` e confira o CI antes da integração.
+> Sincronize `phase/05-assistente-curriculo`, leia a F5-T02 no backlog e avalie o modelo e o esforço do líder antes de iniciar a tarefa.
 
 ---
 
 ## 2. O que foi feito na última sessão
+
+- **F5-T01 integrada (2026-12-01 UTC).** O PR #59 foi mesclado com histórico em `4994c6a` às 16h37 UTC. O CI passou no PR e no merge. A retomada segue na F5-T02. [PR #59](https://github.com/JoaumPdr/jobpilot-ai/pull/59)
 
 - **F5-T01 implementada e validada (2026-12-01 UTC).** A prévia local preserva as linhas originais e identifica cada trecho. A confirmação fica vinculada à revisão exibida e é invalidada ao editar o texto. A suíte passou com 561 testes após o ajuste autorizado no teste histórico do cache. A migração preservou o texto no ciclo de ida e volta. Execução direta com `gpt-6.2-sol` em `high`, política Base e hook passivo confirmados. [Ficha](tasks/FASE-05/F5-T01.md)
 
@@ -155,12 +158,12 @@
 
 ## 3. O que falta na tarefa atual (lista concreta)
 
-**Última tarefa integrada.** F4-GATE, PRs #56 e #57. [Ficha de publicação](tasks/FASE-04/F4-GATE.md)
-**Tarefa atual.** F5-T01, conforme o [backlog](BACKLOG.md) e a [ficha](tasks/FASE-05/F5-T01.md).
+**Última tarefa integrada.** F5-T01, PR #59. [Ficha](tasks/FASE-05/F5-T01.md)
+**Próxima tarefa.** F5-T02, conforme o [backlog](BACKLOG.md).
 
 - [x] Converter o texto base em seções e trechos rastreáveis.
 - [x] Validar a confirmação explícita, a revisão desatualizada e a migração.
-- [ ] Abrir o PR da F5-T01, verificar o CI e integrar com autorização do JP.
+- [x] Abrir o PR #59, verificar o CI e integrar a F5-T01 com autorização do JP.
 
 - [x] Integrar a fase em `develop`, conferir o CI e publicar a tag anotada `fase-04`
 - [x] Integrar `develop` em `main`, conferir o CI e publicar a tag anotada e a release `v0.1.0`
@@ -305,7 +308,7 @@
 | 2 — Matching | concluída | `fase-02` (`d30f0fc`) | PR #37 mesclado com CI verde em `develop` |
 | 3 — Camada LLM | concluída | `fase-03` (`b7348cc`) | PR #46 mesclado com CI verde em `develop` |
 | 4 — Orquestração (MVP v0.1.0) | concluída | `fase-04` (`be137b1`) | PR #56 mesclado com CI verde em `develop` |
-| 5 — Assistente de currículo | em andamento | — | F5-T01 validada localmente, com integração pendente |
+| 5 — Assistente de currículo | em andamento | — | F5-T01 integrada |
 | 6 — Dashboard e analytics | não iniciada | — | — |
 | 7 — Hardening e release (v1.0.0) | não iniciada | — | — |
 
