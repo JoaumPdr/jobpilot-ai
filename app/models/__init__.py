@@ -15,6 +15,7 @@ from app.models.base import Base
 from app.models.candidate import Candidate
 from app.models.experience import CandidateExperience
 from app.models.import_batch import ImportBatch, ImportKind
+from app.models.interview import Interview
 from app.models.job import Job, Seniority, WorkMode
 from app.models.job_match import JobMatch
 from app.models.job_skill import JobSkill
@@ -35,6 +36,7 @@ __all__ = [
     "CandidateSkill",
     "ImportBatch",
     "ImportKind",
+    "Interview",
     "Job",
     "JobMatch",
     "JobSkill",

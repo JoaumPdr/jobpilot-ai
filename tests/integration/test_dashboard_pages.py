@@ -166,8 +166,8 @@ def test_applications_page_persists_only_allowed_transitions(
 
     page.run()
     assert not page.exception
-    assert not page.button
-    assert "status terminal" in page.info[0].value
+    assert not any(button.label == "Atualizar status" for button in page.button)
+    assert any("status terminal" in item.value for item in page.info)
 
 
 def _create_analytics_job(
@@ -186,6 +186,53 @@ def _create_analytics_job(
     db.add(job)
     db.flush()
     return job
+
+
+def test_dashboard_registers_edits_and_removes_interview(
+    api_client: TestClient, dashboard_transport
+) -> None:
+    candidate_id = _candidate(api_client)
+    job_id = _job(api_client, "Analista de dados", "entrevista")
+    candidate_path = f"/candidates/{candidate_id}/applications"
+    saved = api_client.post(candidate_path, json={"job_id": job_id})
+    assert saved.status_code == 201, saved.text
+    application_id = saved.json()["id"]
+    path = f"{candidate_path}/{application_id}/interviews"
+
+    page = _page("candidaturas", candidate_id)
+    page.selectbox[1].select(UUID(application_id)).run()
+    assert not page.exception
+
+    def submit(label: str) -> None:
+        next(button for button in page.button if button.label == label).click().run()
+        assert not page.exception
+
+    key = f"interview_create_{application_id}_0"
+    page.text_input(key=f"{key}_type").set_value("Técnica")
+    page.date_input(key=f"{key}_date").set_value(date(2026, 12, 3))
+    page.time_input(key=f"{key}_time").set_value(time(14, 30))
+    page.text_area(key=f"{key}_notes").set_value("Revisar Python.")
+    submit("Registrar entrevista")
+    assert page.success[0].value == "Entrevista registrada."
+    created = api_client.get(path).json()[0]
+    assert datetime.fromisoformat(created["scheduled_at"]) == datetime(
+        2026, 12, 3, 14, 30, tzinfo=UTC
+    )
+    assert created["notes"] == "Revisar Python."
+    interview_id = created["id"]
+
+    page.text_input(key=f"interview_edit_{interview_id}_outcome").set_value("Concluída")
+    submit("Salvar alterações")
+    assert page.success[0].value == "Entrevista atualizada."
+    assert api_client.get(f"{path}/{interview_id}").json()["outcome"] == "Concluída"
+
+    submit("Excluir entrevista")
+    assert "Confirme a exclusão" in page.warning[0].value
+    assert api_client.get(f"{path}/{interview_id}").status_code == 200
+    page.checkbox[0].check()
+    submit("Excluir entrevista")
+    assert page.success[0].value == "Entrevista excluída."
+    assert api_client.get(path).json() == []
 
 
 def _create_analytics_application(

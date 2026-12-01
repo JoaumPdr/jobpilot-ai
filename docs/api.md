@@ -918,6 +918,37 @@ sem o novo status retorna `422 invalid_data`.
 {"status": "planejada", "transition_note": "Revisar currículo."}
 ```
 
+## Entrevistas
+
+As rotas começam em
+`/candidates/{candidate_id}/applications/{application_id}/interviews`.
+
+| Método e sufixo | Resposta |
+|---|---|
+| `GET` | `200` com a lista ordenada pelo horário agendado. |
+| `POST` | `201` com a entrevista registrada. |
+| `GET /{interview_id}` | `200` com a entrevista. |
+| `PATCH /{interview_id}` | `200` com os campos enviados atualizados. |
+| `DELETE /{interview_id}` | `204`, sem corpo. |
+
+Para registrar, envie `scheduled_at` em ISO 8601 com fuso e `type` com
+texto de até 100 caracteres. `notes` e `outcome` são opcionais. O
+retorno inclui `id` e `application_id` junto com os campos registrados e
+representa `scheduled_at` em UTC.
+
+```json
+{
+  "scheduled_at": "2026-12-03T09:30:00-03:00",
+  "type": "Técnica",
+  "notes": "Revisar Python."
+}
+```
+
+Envie `null` no PATCH para limpar `notes` ou `outcome`. Campos obrigatórios
+nulos, horário sem fuso e tipo vazio retornam `422`. Uma candidatura ou
+entrevista ausente no escopo da rota retorna `404`. O status da
+candidatura é gerenciado pelas [rotas de candidaturas](#candidaturas).
+
 ## Analytics
 
 `GET /analytics/funnel?candidate_id=<uuid>` retorna as contagens e taxas

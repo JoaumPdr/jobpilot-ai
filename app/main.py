@@ -19,6 +19,7 @@ from app.api.routes import (
     applications,
     experiences,
     health,
+    interviews,
     jobs,
     matching,
     pipeline,
@@ -48,6 +49,7 @@ app.include_router(skills.router, prefix="")
 app.include_router(experiences.router, prefix="")
 app.include_router(jobs.router, prefix="")
 app.include_router(applications.router, prefix="")
+app.include_router(interviews.router)
 app.include_router(analytics.router)
 app.include_router(matching.router, prefix="")
 app.include_router(pipeline.router)

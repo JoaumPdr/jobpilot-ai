@@ -23,14 +23,18 @@ class DashboardSettings(BaseSettings):
 class ApiConnectionError(Exception):
     """Falha de configuração, conexão ou resposta com texto seguro para a tela."""
 
+    def __init__(self, message: str, *, status_code: int | None = None):
+        super().__init__(message)
+        self.status_code = status_code
+
 
 def _request(
     api_url: str,
-    method: Literal["GET", "PATCH"],
+    method: Literal["GET", "POST", "PATCH", "DELETE"],
     path: str,
     *,
     params: Mapping[str, str | int | bool] | None = None,
-    body: Mapping[str, str] | None = None,
+    body: Mapping[str, str | None] | None = None,
 ) -> httpx.Response:
     try:
         url = httpx.URL(api_url.strip())
@@ -73,12 +77,14 @@ def _request(
 
     code = response.status_code
     if code == 404:
-        raise ApiConnectionError("Registro não encontrado na API (HTTP 404).")
-    if method == "PATCH" and code in {409, 422}:
         raise ApiConnectionError(
-            "A API recusou a alteração. Consulte o estado atual e tente novamente."
+            "Registro não encontrado na API (HTTP 404).", status_code=code
         )
-    raise ApiConnectionError(f"A API respondeu com HTTP {code}.")
+    if code == 422 and body is not None:
+        raise ApiConnectionError(
+            "A API recusou os dados. Confira os campos enviados.", status_code=code
+        )
+    raise ApiConnectionError(f"A API respondeu com HTTP {code}.", status_code=code)
 
 
 def _read_json(response: httpx.Response, path: str) -> Any:
@@ -120,13 +126,29 @@ def read_api[T](
         ) from exc
 
 
+def write_api(
+    method: Literal["POST", "PATCH", "DELETE"],
+    path: str,
+    body: Mapping[str, str | None] | None = None,
+) -> None:
+    """Efetua uma alteração e levanta ApiConnectionError se a API recusar."""
+    _request(DashboardSettings().jobpilot_api_url, method, path, body=body)
+
+
 def update_application_status(
     candidate_id: UUID, application_id: UUID, status: str
 ) -> None:
     """Persiste o status escolhido ou levanta ApiConnectionError se a API o recusar."""
-    _request(
-        DashboardSettings().jobpilot_api_url,
-        "PATCH",
-        f"/candidates/{candidate_id}/applications/{application_id}",
-        body={"status": status},
-    )
+    try:
+        write_api(
+            "PATCH",
+            f"/candidates/{candidate_id}/applications/{application_id}",
+            {"status": status},
+        )
+    except ApiConnectionError as exc:
+        if exc.status_code in {409, 422}:
+            raise ApiConnectionError(
+                "A API recusou a alteração. Consulte o estado atual e tente novamente.",
+                status_code=exc.status_code,
+            ) from exc
+        raise

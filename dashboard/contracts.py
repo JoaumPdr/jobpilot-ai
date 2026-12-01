@@ -4,7 +4,7 @@ from datetime import datetime
 from decimal import Decimal
 from uuid import UUID
 
-from pydantic import AnyHttpUrl, BaseModel
+from pydantic import AnyHttpUrl, AwareDatetime, BaseModel
 
 
 class Page[T](BaseModel):
@@ -81,6 +81,16 @@ class StatusEvent(BaseModel):
 class ApplicationDetail(Application):
     allowed_next_statuses: list[str]
     status_history: list[StatusEvent]
+
+
+class Interview(BaseModel):
+    """Entrevista devolvida pela API para a candidatura selecionada."""
+
+    id: UUID
+    scheduled_at: AwareDatetime
+    type: str
+    notes: str | None
+    outcome: str | None
 
 
 class FunnelCounts(BaseModel):
