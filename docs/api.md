@@ -147,13 +147,139 @@ por inteiro quando presentes; lista vazia limpa a seção.
 - `null` em `name`, `resume_text`, `education` ou `languages` → `422`.
 - `"email": null` limpa o e-mail; e-mail de outro candidato → `409`.
 - Corpo `{}` não altera nada e retorna `200`.
+- Uma alteração em `resume_text` exige nova confirmação da estrutura do currículo.
 
 ### `DELETE /candidates/{candidate_id}`
 
-Remove o candidato e, por `ON DELETE CASCADE`, suas preferências, habilidades e
-experiências. O catálogo `skills` é preservado.
+Remove o candidato e, por `ON DELETE CASCADE`, suas preferências, habilidades,
+experiências e versões de currículo. O catálogo `skills` é preservado.
 
 **Resposta:** `204` sem corpo. **Erros:** `404`, `422`.
+
+### `GET /candidates/{candidate_id}/resume-structure`
+
+Gera a prévia do currículo base a partir de `resume_text`. A resposta traz
+`revision`, `confirmed` e `sections`. Cada seção tem `id`, `title`, o
+cabeçalho original em `heading` (quando houver) e uma lista `excerpts`.
+Cada cabeçalho e trecho traz `id`, `line_number` (a partir de 1) e `text`
+com a linha original. A conversão reconhece cabeçalhos Markdown e títulos
+comuns em português e inglês. O texto inicial ou sem cabeçalho fica na seção
+“Texto base”. As linhas em branco contam para a posição no original.
+
+Os IDs se mantêm ao inserir linhas diferentes acima do trecho.
+Ocorrências de uma linha idêntica recebem IDs distintos pela ordem em que
+aparecem. A rota retorna `404` para candidato inexistente e `422` para UUID
+inválido.
+
+### `PUT /candidates/{candidate_id}/resume-structure/confirmation`
+
+Após revisar a prévia, envie `{"revision": "<revision retornada pelo GET>"}`.
+A resposta `200` usa o mesmo formato da consulta, com `confirmed: true`.
+Repetir a confirmação da mesma revisão é idempotente. Ao receber `409`,
+consulte e revise a prévia atual. A rota retorna `404` para candidato
+inexistente e `422` para dados inválidos ou currículo base vazio.
+
+### `POST /candidates/{candidate_id}/resume-structure/suggestions`
+
+Gera sugestões para a revisão atual e confirmada do currículo. Envie
+`revision` da prévia confirmada. O campo opcional `job_id` seleciona uma
+vaga do catálogo para priorizar as sugestões.
+
+O corpo `200` devolve `revision`, `job_id`, `prompt_version` e
+`suggestions`. Cada sugestão tem um `type`, uma `proposal`, uma `evidence`
+com o ID, o número e o texto da linha de origem e o resultado em
+`validation`.
+Uma lista vazia indica que o provedor encontrou zero sugestões com respaldo.
+
+| Tipo | Finalidade |
+|------|------------|
+| `reordenar` | Mover um trecho que já existe. |
+| `reescrever` | Melhorar a redação de um trecho preservando seus fatos. |
+| `destacar` | Dar visibilidade a um trecho existente. |
+| `nao_comprovado` | Alertar que o trecho citado oferece contexto, mas é insuficiente para comprovar um detalhe. |
+
+O resultado `preserva_evidencia` indica uma ação fixa de reordenar ou
+destacar, ou uma reescrita que altera apenas espaços e tabulações do trecho
+citado. O resultado `requer_revisao` sinaliza qualquer outra proposta,
+inclusive paráfrases, combinações de trechos e alertas `nao_comprovado`.
+Os dois resultados são apresentados para revisão humana.
+
+A geração exige um provedor local configurado. A rota retorna `404` para
+candidato ou vaga inexistente, `409` para revisão desatualizada ou ainda sem
+confirmação e `422` para entrada inválida ou maior que 24.000 caracteres no
+JSON preparado para o provedor. Uma resposta fora do contrato ou sem
+evidência válida retorna `502` sem sugestões. O provedor indisponível
+resulta em `503`. O resultado é devolvido para revisão humana e o currículo
+permanece intacto. [Estratégia do provedor local](llm-strategy.md#sugestões-de-currículo)
+
+---
+
+## Versões de currículo
+
+### `POST /candidates/{candidate_id}/resume-versions`
+
+Cria uma versão em `rascunho` e devolve `201` com o conteúdo, as evidências
+e o diff. Envie a `revision` atual e confirmada e a lista completa
+`suggestions`. Para cada item, use `type`, `proposal` e `excerpt_id` com o
+valor de `evidence.id` retornado pelo gerador.
+
+```json
+{
+  "revision": "<revisão confirmada>",
+  "suggestions": [
+    {
+      "type": "destacar",
+      "excerpt_id": "<evidence.id>",
+      "proposal": "Destacar o trecho citado."
+    }
+  ]
+}
+```
+
+O serviço aplica apenas operações que preservam o trecho original. A
+reordenação move trechos dentro da seção, o destaque acrescenta marcação
+Markdown e a reescrita pode ajustar espaços e tabulações. Enviar
+`suggestions: []` gera um rascunho com o currículo base.
+
+`job_id` e `parent_version_id` são opcionais. Quando há pai, o diff
+compara a nova versão com o conteúdo daquela versão do mesmo candidato.
+A seleção enviada define integralmente o novo rascunho. Sem pai, o diff
+usa o currículo base confirmado como referência.
+
+A rota retorna `404` para candidato, vaga ou versão pai indisponível nesse
+contexto, `409` para revisão desatualizada ou ainda sem confirmação, e
+`422` para seleção inválida ou proposta sem respaldo no trecho.
+
+### `GET /candidates/{candidate_id}/resume-versions`
+
+Lista as versões do candidato da mais recente à mais antiga. Cada item
+inclui os identificadores, `source_revision`, `status`, `created_at` e
+`decided_at`. A rota retorna `404` para candidato inexistente.
+
+### `GET /candidates/{candidate_id}/resume-versions/{version_id}`
+
+Acrescenta `content`, `suggestions` com evidências e `diff` à resposta.
+O diff é uma lista de linhas no formato unificado. Uma lista vazia indica
+que o texto coincide com o conteúdo de referência. A rota retorna `404`
+quando a versão não pertence ao candidato ou não existe.
+
+### `PUT /candidates/{candidate_id}/resume-versions/{version_id}/decision`
+
+Após revisar o diff, envie `{"status":"aprovada"}` ou
+`{"status":"rejeitada"}`. A resposta `200` inclui a decisão e `decided_at`.
+Repetir a mesma decisão devolve o registro já gravado. Tentar a decisão
+oposta retorna `409`. A rota retorna `404` para uma versão inexistente
+nesse candidato e `422` para qualquer outro status.
+
+### `GET /candidates/{candidate_id}/resume-versions/{version_id}/export`
+
+Baixa o conteúdo armazenado de uma versão aprovada. A resposta `200`
+entrega Markdown em UTF-8, com o nome de arquivo
+`curriculo-{version_id}.md`. O download reflete a versão aprovada mesmo
+quando o currículo base é editado depois da decisão.
+
+A rota retorna `409` para rascunhos ou versões rejeitadas e `404` quando
+a versão não existe para o candidato informado.
 
 ---
 

@@ -85,6 +85,8 @@ Ver `docs/data-model.md` para detalhes completos.
 - `pipeline_runs`
 
 **Fase 5:**
+- `candidates.confirmed_resume_revision` registra a confirmação humana da
+  estrutura gerada localmente de `resume_text`.
 - `resume_versions`
 
 **Fase 6:**
@@ -130,6 +132,24 @@ exige uma solicitação explícita do usuário à operação de candidaturas.
 [Revisão humana das recomendações](docs/pipeline.md#revisão-humana-das-recomendações)
 
 ---
+
+### 5.4 Sugestões de currículo
+
+A API parte da revisão confirmada e pode incluir os requisitos de uma vaga
+cadastrada como contexto. O serviço envia as seções ao provedor local e
+confere a citação e o ID de origem de cada proposta. Uma regra determinística
+verifica a preservação do conteúdo antes de devolver as propostas para
+revisão humana. [Contrato da API](docs/api.md#post-candidatescandidate_idresume-structuresuggestions)
+
+### 5.5 Revisão de versões de currículo
+
+O usuário seleciona as operações para um rascunho. O serviço confere a
+revisão base e reaplica a validação das evidências antes de guardar o
+conteúdo e o diff. Aprovar ou rejeitar bloqueia a linha da versão até
+gravar a decisão. A criação de outro rascunho preserva as versões anteriores.
+A exportação lê o conteúdo armazenado de uma versão aprovada e o entrega
+como arquivo Markdown.
+[Contrato da API](docs/api.md#versões-de-currículo)
 
 ## 6. Segurança e Privacidade
 

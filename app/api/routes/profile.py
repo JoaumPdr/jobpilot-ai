@@ -11,13 +11,19 @@ import uuid
 
 from fastapi import APIRouter, Response, status
 
-from app.api.dependencies import ProfileServiceDep
+from app.api.dependencies import ProfileServiceDep, ResumeSuggestionServiceDep
 from app.schemas.profile import (
     CandidateCreate,
     CandidateRead,
     CandidateUpdate,
     PreferencesPut,
     PreferencesRead,
+)
+from app.schemas.resume import (
+    ResumeConfirmation,
+    ResumeStructure,
+    ResumeSuggestionRequest,
+    ResumeSuggestions,
 )
 
 router = APIRouter(tags=["perfil"])
@@ -76,6 +82,38 @@ def delete_candidate(
     """Remove o candidato e seus dependentes (CASCADE)."""
     service.delete_candidate(candidate_id)
     return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+@router.get(
+    "/candidates/{candidate_id}/resume-structure",
+    summary="Mostra a estrutura do currículo para revisão",
+)
+def get_resume_structure(
+    candidate_id: uuid.UUID, service: ProfileServiceDep
+) -> ResumeStructure:
+    return service.get_resume_structure(candidate_id)
+
+
+@router.put(
+    "/candidates/{candidate_id}/resume-structure/confirmation",
+    summary="Confirma a revisão exibida do currículo",
+)
+def confirm_resume_structure(
+    candidate_id: uuid.UUID, payload: ResumeConfirmation, service: ProfileServiceDep
+) -> ResumeStructure:
+    return service.confirm_resume_structure(candidate_id, payload.revision)
+
+
+@router.post(
+    "/candidates/{candidate_id}/resume-structure/suggestions",
+    summary="Gera sugestões vinculadas ao currículo confirmado",
+)
+def generate_resume_suggestions(
+    candidate_id: uuid.UUID,
+    payload: ResumeSuggestionRequest,
+    service: ResumeSuggestionServiceDep,
+) -> ResumeSuggestions:
+    return service.generate(candidate_id, payload)
 
 
 @router.get(

@@ -22,6 +22,7 @@ from app.api.routes import (
     matching,
     pipeline,
     profile,
+    resume_versions,
     skills,
 )
 from app.core.config import settings
@@ -48,6 +49,7 @@ app.include_router(jobs.router, prefix="")
 app.include_router(applications.router, prefix="")
 app.include_router(matching.router, prefix="")
 app.include_router(pipeline.router)
+app.include_router(resume_versions.router)
 
 
 @app.middleware("http")

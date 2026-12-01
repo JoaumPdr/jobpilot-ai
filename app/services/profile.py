@@ -16,15 +16,23 @@ from typing import Protocol
 
 from sqlalchemy.exc import IntegrityError
 
-from app.core.errors import ConflictError, NotFoundError
+from app.core.errors import ConflictError, InvalidDataError, NotFoundError
 from app.models import Candidate, CandidatePreference
 from app.schemas.profile import CandidateCreate, CandidateUpdate, PreferencesPut
+from app.schemas.resume import ResumeStructure
+from app.services.resume import structure_resume
 
 
 class CandidateRepositoryProtocol(Protocol):
     """Contrato mínimo do repositório de candidatos usado pelo serviço."""
 
-    def get(self, candidate_id: uuid.UUID) -> Candidate | None: ...
+    def get(
+        self, candidate_id: uuid.UUID, *, for_update: bool = False
+    ) -> Candidate | None: ...
+
+    def get_resume_candidate(
+        self, candidate_id: uuid.UUID, *, for_update: bool = False
+    ) -> Candidate | None: ...
 
     def get_by_email(self, email: str) -> Candidate | None: ...
 
@@ -73,9 +81,11 @@ class ProfileService:
         self._commit_or_conflict()
         return candidate
 
-    def get_candidate(self, candidate_id: uuid.UUID) -> Candidate:
+    def get_candidate(
+        self, candidate_id: uuid.UUID, *, for_update: bool = False
+    ) -> Candidate:
         """Retorna o candidato ou levanta 404."""
-        candidate = self._candidates.get(candidate_id)
+        candidate = self._candidates.get(candidate_id, for_update=for_update)
         if candidate is None:
             raise NotFoundError("Candidato não encontrado.")
         return candidate
@@ -84,13 +94,19 @@ class ProfileService:
         self, candidate_id: uuid.UUID, data: CandidateUpdate
     ) -> Candidate:
         """Aplica apenas os campos enviados no `PATCH`."""
-        candidate = self.get_candidate(candidate_id)
         payload = data.model_dump(exclude_unset=True, mode="json")
+        candidate = self.get_candidate(
+            candidate_id, for_update="resume_text" in payload
+        )
         if not payload:
             return candidate
 
         if payload.get("email"):
             self._ensure_email_available(payload["email"], candidate_id=candidate.id)
+
+        # A edição e a confirmação disputam o bloqueio da mesma linha.
+        if "resume_text" in payload and payload["resume_text"] != candidate.resume_text:
+            candidate.confirmed_resume_revision = None
 
         for field, value in payload.items():
             setattr(candidate, field, value)
@@ -102,6 +118,37 @@ class ProfileService:
         candidate = self.get_candidate(candidate_id)
         self._candidates.delete(candidate)
         self._candidates.commit()
+
+    def get_resume_structure(self, candidate_id: uuid.UUID) -> ResumeStructure:
+        """Exibe o currículo estruturado para revisão."""
+        candidate = self._candidates.get_resume_candidate(candidate_id)
+        if candidate is None:
+            raise NotFoundError("Candidato não encontrado.")
+        return structure_resume(
+            candidate.id, candidate.resume_text, candidate.confirmed_resume_revision
+        )
+
+    def confirm_resume_structure(
+        self, candidate_id: uuid.UUID, revision: str
+    ) -> ResumeStructure:
+        """Confirma somente a revisão apresentada e evita concorrência com o PATCH."""
+        candidate = self._candidates.get_resume_candidate(candidate_id, for_update=True)
+        if candidate is None:
+            raise NotFoundError("Candidato não encontrado.")
+        preview = structure_resume(
+            candidate.id, candidate.resume_text, candidate.confirmed_resume_revision
+        )
+        if preview.revision != revision:
+            raise ConflictError(
+                "O currículo mudou. Revise a estrutura atual e confirme novamente."
+            )
+        if not preview.sections:
+            raise InvalidDataError("O currículo base está vazio.")
+
+        candidate.confirmed_resume_revision = revision
+        self._candidates.commit()
+        preview.confirmed = True
+        return preview
 
     # ------------------------------------------------------------------
     # Preferências (1:1)

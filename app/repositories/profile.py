@@ -10,7 +10,7 @@ from __future__ import annotations
 import uuid
 
 from sqlalchemy import func, select
-from sqlalchemy.orm import selectinload
+from sqlalchemy.orm import load_only, selectinload
 
 from app.models import (
     Candidate,
@@ -32,7 +32,9 @@ class CandidateRepository(BaseRepository):
             is not None
         )
 
-    def get(self, candidate_id: uuid.UUID) -> Candidate | None:
+    def get(
+        self, candidate_id: uuid.UUID, *, for_update: bool = False
+    ) -> Candidate | None:
         """Busca o candidato com preferências, skills e experiências carregadas.
 
         POR QUÊ: `GET /candidates/{id}` devolve tudo; sem `selectinload` o
@@ -47,6 +49,23 @@ class CandidateRepository(BaseRepository):
                 selectinload(Candidate.experiences),
             )
         )
+        if for_update:
+            stmt = stmt.with_for_update().execution_options(populate_existing=True)
+        return self._db.scalar(stmt)
+
+    def get_resume_candidate(
+        self, candidate_id: uuid.UUID, *, for_update: bool = False
+    ) -> Candidate | None:
+        """Carrega os campos do currículo e bloqueia a linha durante a confirmação."""
+        stmt = (
+            select(Candidate)
+            .where(Candidate.id == candidate_id)
+            .options(
+                load_only(Candidate.resume_text, Candidate.confirmed_resume_revision)
+            )
+        )
+        if for_update:
+            stmt = stmt.with_for_update().execution_options(populate_existing=True)
         return self._db.scalar(stmt)
 
     def get_by_email(self, email: str) -> Candidate | None:

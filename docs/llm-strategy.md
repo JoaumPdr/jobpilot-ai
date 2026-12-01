@@ -84,3 +84,46 @@ No ensaio com Qwen2.5 1.5B, a revocação caiu e a mediana da análise LLM
 ficou em 24,23 s por vaga. O matching determinístico fica como padrão.
 Para o modo local sob demanda, a grade favoreceu score ≥ 0,80 e top-10,
 com teto de 20 chamadas lógicas incluindo reparos. [Decisão e métricas](evaluation.md#funil-de-custo)
+
+## Sugestões de currículo
+
+A geração é iniciada pelo usuário na API após confirmar a revisão do
+currículo base. Use `LLM_PROVIDER=ollama` com um modelo instalado localmente
+e `OLLAMA_NO_CLOUD=1` no servidor. O adaptador usa o endereço de loopback.
+Os testes usam respostas falsas e currículos sintéticos.
+
+O prompt versionado `resume-suggestions-v2` recebe um objeto JSON com as
+seções, os identificadores e os trechos da revisão confirmada. Quando uma
+vaga é selecionada, a entrada inclui seu título e os nomes e tipos dos
+requisitos extraídos. O serviço limita o JSON de entrada a 24.000
+caracteres e aceita até doze sugestões por chamada.
+
+Cada proposta deve fornecer o ID e uma citação literal do mesmo trecho.
+A aplicação valida a resposta completa e monta a evidência a partir do
+currículo armazenado. Uma referência ausente, desconhecida ou divergente
+invalida o resultado inteiro. O texto e a resposta permanecem fora dos
+logs operacionais e as sugestões são devolvidas diretamente à revisão
+humana. [Prompt v2](../prompts/resume-suggestions-v2.txt) · [API](api.md#post-candidatescandidate_idresume-structuresuggestions)
+
+Depois de conferir a citação, o serviço calcula `validation` sem chamar o
+provedor. Reordenação e destaque preservam a evidência quando usam a
+instrução fixa do respectivo tipo. Na reescrita, apenas variações de espaços
+e tabulações no trecho original são aceitas como conteúdo preservado.
+Manter a ordem e a pontuação impede que uma troca de palavras conhecidas
+ou uma alteração de números passe pela regra. Alertas e demais propostas
+recebem `requer_revisao`. O resultado verifica consistência com o
+trecho citado. [Validador](../app/services/resume_validation.py)
+
+### Verificação do fluxo de currículo
+
+O teste integrado simula duas propostas sobre a mesma evidência literal.
+A primeira destaca um trecho que menciona Python. A segunda acrescenta
+Kubernetes, que aparece apenas entre os requisitos da vaga sintética.
+O serviço marca a segunda proposta com `requer_revisao` e a criação
+recusa a seleção que a inclui com `422`.
+
+Com a proposta verificada, o usuário pode guardar um rascunho e revisar seu
+diff. O teste confirma o `409` ao tentar baixar o rascunho e confere os bytes
+do Markdown depois da aprovação explícita. O cenário usa o cliente HTTP de
+testes da aplicação, um banco PostgreSQL isolado e um provedor simulado.
+[Teste de integração](../tests/integration/test_resume_workflow.py) · [Roteiro de uso](../README.md#revisar-a-estrutura-do-currículo-base)

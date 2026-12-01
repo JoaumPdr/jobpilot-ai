@@ -402,6 +402,71 @@ anotada `fase-04`. O primeiro MVP chegou a `main` em `b36000c`. Após a
 aprovação do CI desse merge, a tag anotada e a release `v0.1.0` foram
 publicadas em 27 de novembro de 2026 (UTC). [Integração da fase](https://github.com/JoaumPdr/jobpilot-ai/pull/56) · [Integração em main](https://github.com/JoaumPdr/jobpilot-ai/pull/57) · [Release do MVP](https://github.com/JoaumPdr/jobpilot-ai/releases/tag/v0.1.0)
 
-## Fases 5–7
+## Fase 5 — Assistente de currículo
+
+### F5-T01 — Currículo estruturado e confirmação humana
+
+O texto base é convertido localmente em seções. Cada trecho recebe um UUID
+e a posição da linha no original. A confirmação humana identifica a
+revisão exibida e é invalidada quando o texto muda. Em PostgreSQL, a suíte
+passou de 558 para 561 testes. O ciclo da migração preservou o texto
+de um perfil existente. [Ficha](docs/tasks/FASE-05/F5-T01.md)
+
+### F5-T02 — Sugestões com vínculo de evidência
+
+O gerador recebe a revisão confirmada do currículo e pode priorizar
+uma vaga do catálogo. Cada proposta é classificada e vinculada a uma
+citação literal. O serviço rejeita respostas com evidência inválida
+antes de entregar as sugestões para revisão humana. A suíte passou
+de 561 para 571 testes em PostgreSQL com geração simulada.
+[Ficha](docs/tasks/FASE-05/F5-T02.md)
+
+### F5-T03 — Validador anti-invenção
+
+A API passou a sinalizar propostas cuja redação não pode ser conferida pelo
+trecho citado. A validação determinística marcou as oito propostas do
+conjunto sintético, que incluiu mudanças de empresa, data, quantidade,
+tecnologia, cargo e atribuição de uma ação. A suíte passou de 571 para 573
+testes em PostgreSQL. [Ficha](docs/tasks/FASE-05/F5-T03.md)
+
+### F5-T04 — Revisão e aprovação de versões
+
+O usuário pode criar um rascunho com as operações que selecionou e revisar
+seu conteúdo e diff antes de decidir. A API armazena cada versão e registra
+uma decisão explícita. O teste de concorrência confirmou uma única decisão
+para dois pedidos opostos. A suíte passou de 573 para 585 testes em
+PostgreSQL. [Ficha](docs/tasks/FASE-05/F5-T04.md)
+
+### F5-T05 — Exportação de versões aprovadas
+
+O download em Markdown entrega o conteúdo armazenado da versão aprovada
+mesmo depois de uma edição no currículo base. Os testes HTTP conferiram
+os bytes do arquivo, o escopo por candidato e o bloqueio de rascunhos e
+versões rejeitadas. A suíte passou de 585 para 588 testes em PostgreSQL.
+[Contrato do download](docs/api.md#get-candidatescandidate_idresume-versionsversion_idexport)
+
+### F5-T06 — Verificação integrada e roteiro de uso
+
+O teste HTTP reproduz o fluxo de um perfil sintético em PostgreSQL, da
+confirmação do currículo até a exportação da versão aprovada. O provedor
+simulado propõe destacar a experiência com Python e inserir Kubernetes,
+presente somente na vaga. A API marca a inserção para revisão e recusa
+o conjunto que a inclui com `422`, sem criar uma versão.
+
+O destaque válido produz um rascunho com diff. A exportação retorna
+`409` antes da decisão e entrega o conteúdo exato em Markdown após
+a aprovação explícita. O README reúne os passos no Swagger UI e o comando
+para reproduzir o teste. A suíte passou com 589 testes, 97,57% de cobertura
+na aplicação e 96,14% nos serviços. [Teste de integração](tests/integration/test_resume_workflow.py) · [Roteiro de uso](README.md#revisar-a-estrutura-do-currículo-base) · [Ficha](docs/tasks/FASE-05/F5-T06.md)
+
+### F5-GATE — Validação técnica
+
+Na revisão `8671d1d`, o fluxo valida a evidência das sugestões, bloqueia
+fatos novos antes de materializar a versão e exige aprovação explícita para
+exportar. A suíte local passou com 589 testes em PostgreSQL. O CI da mesma
+revisão aprovou os testes, os limites de cobertura e o ciclo da migração.
+[Ficha do gate](docs/tasks/FASE-05/F5-GATE.md) · [CI da fase](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/46709899084)
+
+## Fases 6–7
 
 *(A serem preenchidas conforme avanço das fases)*

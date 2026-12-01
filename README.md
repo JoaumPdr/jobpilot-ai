@@ -271,6 +271,43 @@ Para usar a análise local, configure o Ollama e envie um novo lote com
 `llm_enabled=true`. Uma execução `partial` identifica em `errors` as vagas
 que falharam. [Configuração do provedor](#provedor-llm-opcional) · [Contrato e exemplo em PowerShell](docs/api.md#pipeline)
 
+## Revisar a estrutura do currículo base
+
+Na branch da Fase 5, aplique as migrações e abra o Swagger UI local para
+seguir o fluxo com um perfil fictício.
+
+1. Cadastre um perfil em `POST /candidates` com
+   `{"name":"Perfil sintético","resume_text":"## Experiência\n- Automatizei rotinas com Python."}`
+   e guarde o `id` retornado.
+2. Consulte `GET /candidates/{candidate_id}/resume-structure` e confira as
+   linhas de origem. Envie `{"revision":"<revision retornada>"}` para
+   `PUT /candidates/{candidate_id}/resume-structure/confirmation`.
+3. Com o Ollama em modo offline, use
+   `POST /candidates/{candidate_id}/resume-structure/suggestions` com a
+   `revision` confirmada e um `job_id` opcional. Confira a evidência de cada
+   proposta. O campo `validation` indica se ela preserva a evidência ou
+   se precisa de revisão. [Configuração do provedor](docs/llm-strategy.md#sugestões-de-currículo)
+4. Envie a `revision` e a lista `suggestions` para
+   `POST /candidates/{candidate_id}/resume-versions`. Se usou uma vaga,
+   inclua o mesmo `job_id`. Para cada proposta
+   escolhida com `preserva_evidencia`, copie `type`, `proposal` e
+   `evidence.id` no campo `excerpt_id`. Use uma lista vazia para criar uma
+   versão do currículo base. [Campos e exemplos](docs/api.md#versões-de-currículo)
+5. Confira o conteúdo e o diff do rascunho. Envie
+   `{"status":"aprovada"}` ou `{"status":"rejeitada"}` para
+   `PUT /candidates/{candidate_id}/resume-versions/{version_id}/decision`.
+6. Baixe a versão aprovada em
+   `GET /candidates/{candidate_id}/resume-versions/{version_id}/export`.
+   O download retorna `409` enquanto a versão estiver em rascunho ou
+   rejeitada. [Contrato do download](docs/api.md#get-candidatescandidate_idresume-versionsversion_idexport)
+
+O teste abaixo reproduz o fluxo HTTP em PostgreSQL isolado com respostas
+simuladas e dados sintéticos.
+
+```bash
+uv run pytest tests/integration/test_resume_workflow.py
+```
+
 ## Testes e Qualidade
 
 ```bash
