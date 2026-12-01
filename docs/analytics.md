@@ -52,3 +52,18 @@ na base, inclusive quando eles cobrem apenas parte do catálogo.
 
 Consulte o [contrato HTTP](api.md#analytics) para solicitar o funil e os
 indicadores do painel.
+
+## Como ler os gráficos
+
+O exemplo fictício tem oito candidaturas cadastradas e cinco enviadas. Das
+cinco enviadas, quatro tiveram resposta, três chegaram a entrevista e uma
+chegou a oferta. Isso produz taxas de 80%, 60% e 20%, respectivamente.
+
+O gráfico de demanda mostra SQL em oito vagas coletadas. Em desempenho,
+a tabela mostra a quantidade de envios de cada grupo junto das taxas. No
+exemplo, os 100% de resposta de **Indicação** correspondem a um único
+envio. Use a quantidade de envios para interpretar a taxa de cada grupo.
+Ao trocar **Agrupar por** para **Cargo** ou **Competência**, o período
+selecionado continua valendo.
+
+![Exemplo fictício de Analytics com cinco envios, quatro respostas e desempenho agrupado por fonte](images/dashboard/analytics.png)
