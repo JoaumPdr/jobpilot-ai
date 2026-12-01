@@ -524,3 +524,11 @@ As imagens vieram do Streamlit em navegador, conectado ao FastAPI e a um
 PostgreSQL temporário. O exemplo de Analytics documenta os denominadores
 das taxas e mostra como interpretar grupos de tamanhos diferentes.
 [Capturas](README.md#capturas-do-painel) · [Exemplo de Analytics](docs/analytics.md#como-ler-os-gráficos)
+
+### F6-GATE — Validação técnica
+
+A revisão `b180010` reúne as seis entregas da fase e atende ao RF-13.
+Os 620 testes locais passaram em PostgreSQL. Na mesma revisão, o CI
+aprovou testes, cobertura e o ciclo da migração de entrevistas. A ficha
+registra as evidências e as etapas de integração em `develop`.
+[Ficha do gate](docs/tasks/FASE-06/F6-GATE.md) · [CI da fase](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/46744282550)

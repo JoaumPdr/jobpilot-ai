@@ -14,25 +14,31 @@
 | **Fase atual** | Fase 6 — Dashboard e analytics, em andamento |
 | **Branch base para retomada** | `phase/06-dashboard` |
 | **Última tarefa integrada** | [F6-T06 — Documentação e capturas de tela do painel](tasks/FASE-06/F6-T06.md), em `6c8f5e8` pelo PR #72 |
-| **Próxima tarefa** | F6-GATE — Validação de saída da Fase 6 |
-| **Estado da próxima tarefa** | A iniciar |
+| **Tarefa atual** | [F6-GATE — Validação de saída da Fase 6](tasks/FASE-06/F6-GATE.md) |
+| **Estado da tarefa** | Validação técnica concluída. Aguarda PR para `develop`, CI e tag `fase-06` |
 | **Último merge de fase** | `fefebcc` em `develop` pelo PR #65 |
-| **Testes** | **620 testes aprovados**, incluindo nove novos casos de entrevistas. Ruff, formatação, tipagem, OpenAPI e lock aprovados |
-| **CI da última tarefa** | Aprovado na revisão `959b8e4` e no merge `6c8f5e8`. [CI do PR](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/46743625786) · [CI do merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/46743908011) |
+| **Testes** | **620 testes aprovados** em PostgreSQL na revisão `b180010` |
+| **CI da tarefa** | Base `b180010` aprovada com 97,76% de cobertura em `app`, 96,32% nos serviços e ciclo da migração `000000000011`. [CI da base](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/46744282550) |
 | **CI do MVP v0.1.0** | [CI em develop](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919679044) · [CI em main](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919956283) |
 | **Repositório remoto** | `https://github.com/JoaumPdr/jobpilot-ai` |
-| **Sincronização com o remoto** | A branch da fase recebeu o merge do PR #72 por fast-forward e é a base da retomada |
+| **Sincronização com o remoto** | `phase/06-dashboard` conferida em `b180010` antes do fechamento. Base `develop` conferida em `448391d` |
 | **Último merge de fase no remoto** | Fase 5, em 2026-12-01 às 18h27 UTC em `develop`. [PR #65](https://github.com/JoaumPdr/jobpilot-ai/pull/65) |
 | **Tags e release** | [`fase-05`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-05) → `fefebcc` · [MVP `v0.1.0`](https://github.com/JoaumPdr/jobpilot-ai/releases/tag/v0.1.0) → `b36000c` |
 | **GitHub** | A integração do PR #72 usou `gh` autenticado devido à restrição de permissão do conector constatada no PR #67 |
 
 ### Próxima ação exata (uma frase, imperativa)
 
-> Sincronize `phase/06-dashboard`, leia o F6-GATE no backlog e avalie o modelo e o esforço do líder antes de iniciar o gate.
+> Com autorização do JP, abra o PR de `phase/06-dashboard` para `develop`, confira o CI e publique `fase-06` após o merge aprovado.
 
 ---
 
 ## 2. O que foi feito na última sessão
+
+- **F6-GATE validado tecnicamente (2026-12-01 UTC).** As seis tarefas,
+  o RF-13 e as definições de métricas foram conferidos. Suíte de partida
+  com 620 testes e CI da base verde. Execução direta com `gpt-6.2-sol`
+  em esforço médio, perfil Base e hook passivo confirmados.
+  [Ficha do gate](tasks/FASE-06/F6-GATE.md)
 
 - **F6-T06 integrada (2026-12-01 UTC).** O PR #72 foi mesclado com histórico
   em `6c8f5e8` às 20h59 UTC. O CI passou no PR e no merge.
@@ -241,7 +247,12 @@
 ## 3. O que falta na tarefa atual (lista concreta)
 
 **Última tarefa integrada.** F6-T06, PR #72. [Ficha](tasks/FASE-06/F6-T06.md)
-**Próxima tarefa.** F6-GATE, conforme o [backlog](BACKLOG.md).
+**Tarefa atual.** [F6-GATE](tasks/FASE-06/F6-GATE.md).
+
+- [x] Conferir o RF-13, as seis entregas e a documentação das métricas.
+- [x] Registrar o gate, a suíte e a evidência do CI da fase.
+- [ ] Integrar em `develop` após o CI verde e conferir o CI do merge.
+- [ ] Publicar a tag anotada `fase-06`.
 
 - [x] Capturar e conferir as telas reais com dados fictícios.
 - [x] Atualizar o README, `analytics.md` e o relatório técnico.
