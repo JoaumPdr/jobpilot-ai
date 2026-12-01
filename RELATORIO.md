@@ -445,6 +445,20 @@ os bytes do arquivo, o escopo por candidato e o bloqueio de rascunhos e
 versões rejeitadas. A suíte passou de 585 para 588 testes em PostgreSQL.
 [Contrato do download](docs/api.md#get-candidatescandidate_idresume-versionsversion_idexport)
 
+### F5-T06 — Verificação integrada e roteiro de uso
+
+O teste HTTP reproduz o fluxo de um perfil sintético em PostgreSQL, da
+confirmação do currículo até a exportação da versão aprovada. O provedor
+simulado propõe destacar a experiência com Python e inserir Kubernetes,
+presente somente na vaga. A API marca a inserção para revisão e recusa
+o conjunto que a inclui com `422`, sem criar uma versão.
+
+O destaque válido produz um rascunho com diff. A exportação retorna
+`409` antes da decisão e entrega o conteúdo exato em Markdown após
+a aprovação explícita. O README reúne os passos no Swagger UI e o comando
+para reproduzir o teste. A suíte passou com 589 testes, 97,57% de cobertura
+na aplicação e 96,14% nos serviços. [Teste de integração](tests/integration/test_resume_workflow.py) · [Roteiro de uso](README.md#revisar-a-estrutura-do-currículo-base) · [Ficha](docs/tasks/FASE-05/F5-T06.md)
+
 ## Fases 6–7
 
 *(A serem preenchidas conforme avanço das fases)*

@@ -273,30 +273,40 @@ que falharam. [Configuração do provedor](#provedor-llm-opcional) · [Contrato 
 
 ## Revisar a estrutura do currículo base
 
-No Swagger UI, consulte `GET /candidates/{candidate_id}/resume-structure` para
-revisar as seções e suas linhas de origem. Depois de conferir o texto, envie a
-`revision` retornada pelo GET em
-`PUT /candidates/{candidate_id}/resume-structure/confirmation`. Esse fluxo
-está disponível na branch da Fase 5. [Contrato da API](docs/api.md#get-candidatescandidate_idresume-structure)
+Na branch da Fase 5, aplique as migrações e abra o Swagger UI local para
+seguir o fluxo com um perfil fictício.
 
-Com a revisão confirmada e o Ollama executando um modelo local em modo
-offline, use `POST /candidates/{candidate_id}/resume-structure/suggestions`
-para gerar propostas ligadas às linhas originais. Informe a `revision` e,
-se quiser direcionar as sugestões a uma vaga, o `job_id` do catálogo.
-A resposta marca com `requer_revisao` as propostas cujo conteúdo precisa
-ser conferido pelo usuário.
-[Configuração e evidências](docs/llm-strategy.md#sugestões-de-currículo)
+1. Cadastre um perfil em `POST /candidates` com
+   `{"name":"Perfil sintético","resume_text":"## Experiência\n- Automatizei rotinas com Python."}`
+   e guarde o `id` retornado.
+2. Consulte `GET /candidates/{candidate_id}/resume-structure` e confira as
+   linhas de origem. Envie `{"revision":"<revision retornada>"}` para
+   `PUT /candidates/{candidate_id}/resume-structure/confirmation`.
+3. Com o Ollama em modo offline, use
+   `POST /candidates/{candidate_id}/resume-structure/suggestions` com a
+   `revision` confirmada e um `job_id` opcional. Confira a evidência de cada
+   proposta. O campo `validation` indica se ela preserva a evidência ou
+   se precisa de revisão. [Configuração do provedor](docs/llm-strategy.md#sugestões-de-currículo)
+4. Envie a `revision` e a lista `suggestions` para
+   `POST /candidates/{candidate_id}/resume-versions`. Se usou uma vaga,
+   inclua o mesmo `job_id`. Para cada proposta
+   escolhida com `preserva_evidencia`, copie `type`, `proposal` e
+   `evidence.id` no campo `excerpt_id`. Use uma lista vazia para criar uma
+   versão do currículo base. [Campos e exemplos](docs/api.md#versões-de-currículo)
+5. Confira o conteúdo e o diff do rascunho. Envie
+   `{"status":"aprovada"}` ou `{"status":"rejeitada"}` para
+   `PUT /candidates/{candidate_id}/resume-versions/{version_id}/decision`.
+6. Baixe a versão aprovada em
+   `GET /candidates/{candidate_id}/resume-versions/{version_id}/export`.
+   O download retorna `409` enquanto a versão estiver em rascunho ou
+   rejeitada. [Contrato do download](docs/api.md#get-candidatescandidate_idresume-versionsversion_idexport)
 
-Para guardar um rascunho, envie a revisão confirmada e as propostas
-selecionadas para `POST /candidates/{candidate_id}/resume-versions`.
-Confira o conteúdo e o diff retornados. Use
-`PUT /candidates/{candidate_id}/resume-versions/{version_id}/decision` para
-aprovar ou rejeitar explicitamente aquela versão. O histórico fica
-disponível na consulta de versões. [Campos e exemplos](docs/api.md#versões-de-currículo)
+O teste abaixo reproduz o fluxo HTTP em PostgreSQL isolado com respostas
+simuladas e dados sintéticos.
 
-Após aprovar uma versão, baixe o Markdown com
-`GET /candidates/{candidate_id}/resume-versions/{version_id}/export`.
-[Contrato do download](docs/api.md#get-candidatescandidate_idresume-versionsversion_idexport)
+```bash
+uv run pytest tests/integration/test_resume_workflow.py
+```
 
 ## Testes e Qualidade
 

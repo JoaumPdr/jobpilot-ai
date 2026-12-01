@@ -113,3 +113,17 @@ Manter a ordem e a pontuação impede que uma troca de palavras conhecidas
 ou uma alteração de números passe pela regra. Alertas e demais propostas
 recebem `requer_revisao`. O resultado verifica consistência com o
 trecho citado. [Validador](../app/services/resume_validation.py)
+
+### Verificação do fluxo de currículo
+
+O teste integrado simula duas propostas sobre a mesma evidência literal.
+A primeira destaca um trecho que menciona Python. A segunda acrescenta
+Kubernetes, que aparece apenas entre os requisitos da vaga sintética.
+O serviço marca a segunda proposta com `requer_revisao` e a criação
+recusa a seleção que a inclui com `422`.
+
+Com a proposta verificada, o usuário pode guardar um rascunho e revisar seu
+diff. O teste confirma o `409` ao tentar baixar o rascunho e confere os bytes
+do Markdown depois da aprovação explícita. O cenário usa o cliente HTTP de
+testes da aplicação, um banco PostgreSQL isolado e um provedor simulado.
+[Teste de integração](../tests/integration/test_resume_workflow.py) · [Roteiro de uso](../README.md#revisar-a-estrutura-do-currículo-base)
