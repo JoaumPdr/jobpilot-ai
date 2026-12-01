@@ -437,6 +437,14 @@ uma decisão explícita. O teste de concorrência confirmou uma única decisão
 para dois pedidos opostos. A suíte passou de 573 para 585 testes em
 PostgreSQL. [Ficha](docs/tasks/FASE-05/F5-T04.md)
 
+### F5-T05 — Exportação de versões aprovadas
+
+O download em Markdown entrega o conteúdo armazenado da versão aprovada
+mesmo depois de uma edição no currículo base. Os testes HTTP conferiram
+os bytes do arquivo, o escopo por candidato e o bloqueio de rascunhos e
+versões rejeitadas. A suíte passou de 585 para 588 testes em PostgreSQL.
+[Contrato do download](docs/api.md#get-candidatescandidate_idresume-versionsversion_idexport)
+
 ## Fases 6–7
 
 *(A serem preenchidas conforme avanço das fases)*

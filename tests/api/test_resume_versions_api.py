@@ -235,3 +235,65 @@ def test_resume_version_serializes_competing_decisions(api_client: TestClient) -
     final = api_client.get(route).json()
     assert final["status"] == winner
     assert final["decided_at"]
+
+
+def test_export_downloads_exact_approved_markdown(api_client: TestClient) -> None:
+    path, preview = _confirmed_profile(api_client)
+    excerpt = preview["sections"][0]["excerpts"][0]
+    version = _draft(
+        api_client,
+        path,
+        preview["revision"],
+        suggestions=[
+            {
+                "type": "destacar",
+                "excerpt_id": excerpt["id"],
+                "proposal": "Destacar o trecho citado.",
+            }
+        ],
+    )
+    version_id = version["id"]
+    route = f"{path}/resume-versions/{version_id}"
+    approved = api_client.put(f"{route}/decision", json={"status": "aprovada"})
+    assert approved.status_code == 200, approved.text
+    updated = api_client.patch(path, json={"resume_text": "Currículo base atualizado."})
+    assert updated.status_code == 200, updated.text
+
+    exported = api_client.get(f"{route}/export")
+
+    assert exported.status_code == 200
+    assert exported.content == approved.json()["content"].encode("utf-8")
+    assert b"- **Contexto de teste.**\r\n" in exported.content
+    assert exported.headers["Content-Type"] == "text/markdown; charset=utf-8"
+    assert (
+        exported.headers["Content-Disposition"]
+        == f'attachment; filename="curriculo-{version_id}.md"'
+    )
+    assert exported.headers["Cache-Control"] == "no-store"
+    assert exported.headers["X-Content-Type-Options"] == "nosniff"
+
+    other, _ = _confirmed_profile(api_client)
+    assert (
+        api_client.get(f"{other}/resume-versions/{version_id}/export").status_code
+        == 404
+    )
+    assert api_client.get(f"{path}/resume-versions/{uuid4()}/export").status_code == 404
+
+
+@pytest.mark.parametrize("rejected", [False, True], ids=["rascunho", "rejeitada"])
+def test_export_refuses_versions_without_approval(
+    api_client: TestClient, rejected: bool
+) -> None:
+    path, preview = _confirmed_profile(api_client)
+    version = _draft(api_client, path, preview["revision"])
+    route = f"{path}/resume-versions/{version['id']}"
+    if rejected:
+        result = api_client.put(f"{route}/decision", json={"status": "rejeitada"})
+        assert result.status_code == 200, result.text
+
+    response = api_client.get(f"{route}/export")
+
+    assert response.status_code == 409
+    assert response.json()["error"] == "conflict"
+    assert "Content-Disposition" not in response.headers
+    assert _SOURCE.splitlines()[0] not in response.text

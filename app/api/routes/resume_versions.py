@@ -2,7 +2,7 @@
 
 from uuid import UUID
 
-from fastapi import APIRouter, status
+from fastapi import APIRouter, Response, status
 
 from app.api.dependencies import ResumeVersionServiceDep
 from app.schemas.resume_version import (
@@ -38,6 +38,33 @@ def get_resume_version(
     candidate_id: UUID, version_id: UUID, service: ResumeVersionServiceDep
 ) -> ResumeVersionDetail:
     return service.get(candidate_id, version_id)
+
+
+@router.get(
+    "/{version_id}/export",
+    response_class=Response,
+    summary="Baixa o Markdown de uma versão aprovada",
+    responses={
+        200: {
+            "description": "Conteúdo aprovado em Markdown",
+            "content": {"text/markdown": {"schema": {"type": "string"}}},
+        },
+        404: {"description": "Versão ausente para o candidato"},
+        409: {"description": "Versão sem aprovação"},
+    },
+)
+def export_resume_version(
+    candidate_id: UUID, version_id: UUID, service: ResumeVersionServiceDep
+) -> Response:
+    return Response(
+        content=service.export_markdown(candidate_id, version_id),
+        media_type="text/markdown",
+        headers={
+            "Content-Disposition": f'attachment; filename="curriculo-{version_id}.md"',
+            "Cache-Control": "no-store",
+            "X-Content-Type-Options": "nosniff",
+        },
+    )
 
 
 @router.put(
