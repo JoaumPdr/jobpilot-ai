@@ -186,8 +186,9 @@ Gera sugestões para a revisão atual e confirmada do currículo. Envie
 vaga do catálogo para priorizar as sugestões.
 
 O corpo `200` devolve `revision`, `job_id`, `prompt_version` e
-`suggestions`. Cada sugestão tem um `type`, uma `proposal` para revisão
-humana e uma `evidence` com o ID, o número e o texto da linha de origem.
+`suggestions`. Cada sugestão tem um `type`, uma `proposal`, uma `evidence`
+com o ID, o número e o texto da linha de origem e o resultado em
+`validation`.
 Uma lista vazia indica que o provedor encontrou zero sugestões com respaldo.
 
 | Tipo | Finalidade |
@@ -196,6 +197,12 @@ Uma lista vazia indica que o provedor encontrou zero sugestões com respaldo.
 | `reescrever` | Melhorar a redação de um trecho preservando seus fatos. |
 | `destacar` | Dar visibilidade a um trecho existente. |
 | `nao_comprovado` | Alertar que o trecho citado oferece contexto, mas é insuficiente para comprovar um detalhe. |
+
+O resultado `preserva_evidencia` indica uma ação fixa de reordenar ou
+destacar, ou uma reescrita que altera apenas espaços e tabulações do trecho
+citado. O resultado `requer_revisao` sinaliza qualquer outra proposta,
+inclusive paráfrases, combinações de trechos e alertas `nao_comprovado`.
+Os dois resultados são apresentados para revisão humana.
 
 A geração exige um provedor local configurado. A rota retorna `404` para
 candidato ou vaga inexistente, `409` para revisão desatualizada ou ainda sem

@@ -48,9 +48,15 @@ def test_suggestions_use_original_evidence_and_optional_job(
     api_client: TestClient, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     route, original = _preview(api_client)
+    proposals = {
+        "reordenar": "Mover o trecho para o início da seção.",
+        "reescrever": "- Mantive rotinas  de teste em Python.",
+        "destacar": "Destacar o trecho citado.",
+        "nao_comprovado": "O trecho não informa o tempo de experiência.",
+    }
     suggestions = [
-        {**_suggestion(original), "type": kind}
-        for kind in ("reordenar", "reescrever", "destacar", "nao_comprovado")
+        {**_suggestion(original), "type": kind, "proposal": proposal}
+        for kind, proposal in proposals.items()
     ]
     job = api_client.post(
         "/jobs",
@@ -79,12 +85,18 @@ def test_suggestions_use_original_evidence_and_optional_job(
     body = result.json()
     assert body["job_id"] == job_id
     assert body["revision"] == original["revision"]
-    assert body["prompt_version"] == "resume-suggestions-v1"
+    assert body["prompt_version"] == "resume-suggestions-v2"
     assert [item["type"] for item in body["suggestions"]] == [
         draft["type"] for draft in suggestions
     ]
     evidence = original["sections"][0]["excerpts"][0]
     assert all(item["evidence"] == evidence for item in body["suggestions"])
+    assert [item["validation"] for item in body["suggestions"]] == [
+        "preserva_evidencia",
+        "preserva_evidencia",
+        "preserva_evidencia",
+        "requer_revisao",
+    ]
     assert api_client.get(route).json() == original
     generator.assert_called_once()
     prompt = json.loads(generator.call_args.kwargs["user_prompt"])
@@ -93,9 +105,61 @@ def test_suggestions_use_original_evidence_and_optional_job(
         "title": "Vaga sintética",
         "requirements": [["Python", "obrigatorio"]],
     }
+    system_prompt = generator.call_args.kwargs["system_prompt"]
+    assert proposals["reordenar"] in system_prompt
+    assert proposals["destacar"] in system_prompt
 
 
-@pytest.mark.parametrize("invalid", ["missing", "unknown_id", "quote", "blank", "type"])
+def test_suggestions_flag_every_planted_fact_with_literal_evidence(
+    api_client: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    source = (
+        "Analista de Dados na Empresa Aurora de 2020 a 2023. "
+        "Treinei 10 pessoas em Python. Joana orientou Paulo."
+    )
+    route, original = _preview(api_client, source=source)
+    evidence = original["sections"][0]["excerpts"][0]
+    planted_facts = [
+        ("reordenar", "Mover para o início. Experiência na Empresa Horizonte."),
+        ("reescrever", source.replace("Empresa Aurora", "Empresa Horizonte")),
+        ("reescrever", source.replace("2023", "2025")),
+        ("reescrever", source.replace("10 pessoas", "20 pessoas")),
+        ("reescrever", source.replace("Python", "Kubernetes")),
+        ("reescrever", source.replace("Analista de Dados", "Diretora de Dados")),
+        (
+            "reescrever",
+            source.replace("Joana orientou Paulo.", "Paulo orientou Joana."),
+        ),
+        ("destacar", "Destacar a experiência avançada em Kubernetes."),
+    ]
+    suggestions = [
+        {
+            "type": kind,
+            "excerpt_id": evidence["id"],
+            "quote": "Treinei 10 pessoas em Python.",
+            "proposal": proposal,
+        }
+        for kind, proposal in planted_facts
+    ]
+    provider = FakeLLMProvider(
+        response=LLMResponse(text=json.dumps({"suggestions": suggestions}))
+    )
+    monkeypatch.setattr(dependencies, "build_llm_provider", lambda _: provider)
+
+    result = api_client.post(
+        f"{route}/suggestions", json={"revision": original["revision"]}
+    )
+
+    assert result.status_code == 200, result.text
+    reviewed = result.json()["suggestions"]
+    assert [(item["type"], item["proposal"]) for item in reviewed] == planted_facts
+    assert all(item["validation"] == "requer_revisao" for item in reviewed)
+    assert api_client.get(route).json() == original
+
+
+@pytest.mark.parametrize(
+    "invalid", ["missing", "unknown_id", "quote", "blank", "type", "claimed_validation"]
+)
 def test_suggestions_reject_output_without_valid_evidence(
     api_client: TestClient, monkeypatch: pytest.MonkeyPatch, invalid: str
 ) -> None:
@@ -110,8 +174,10 @@ def test_suggestions_reject_output_without_valid_evidence(
         draft["quote"] = "citação inventada"
     elif invalid == "blank":
         draft["quote"] = "   "
-    else:
+    elif invalid == "type":
         draft["type"] = "inventar"
+    else:
+        draft["validation"] = "preserva_evidencia"
     response = LLMResponse(text=json.dumps({"suggestions": [valid, draft]}))
     monkeypatch.setattr(
         dependencies, "build_llm_provider", lambda _: FakeLLMProvider(response=response)

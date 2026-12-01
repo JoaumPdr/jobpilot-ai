@@ -19,8 +19,12 @@ from app.schemas.resume import (
 )
 from app.services.jobs import JobService
 from app.services.profile import ProfileService
+from app.services.resume_validation import (
+    RESUME_ACTION_PROPOSALS,
+    assess_resume_suggestion,
+)
 
-_PROMPT_VERSION = "resume-suggestions-v1"
+_PROMPT_VERSION = "resume-suggestions-v2"
 _MAX_INPUT_CHARACTERS = 24_000
 
 
@@ -40,7 +44,11 @@ class ResumeSuggestionInvalidOutput(DomainError):
 def _system_prompt() -> str:
     path = Path(__file__).resolve().parents[2] / "prompts" / f"{_PROMPT_VERSION}.txt"
     schema = json.dumps(ResumeSuggestionOutput.model_json_schema(), ensure_ascii=False)
-    return f"{path.read_text(encoding='utf-8').strip()}\n\nEsquema JSON:\n{schema}"
+    actions = json.dumps(RESUME_ACTION_PROPOSALS, ensure_ascii=False)
+    return (
+        f"{path.read_text(encoding='utf-8').strip()}\n\n"
+        f"Propostas fixas por tipo:\n{actions}\n\nEsquema JSON:\n{schema}"
+    )
 
 
 def _validate_suggestions(
@@ -65,7 +73,10 @@ def _validate_suggestions(
             raise ResumeSuggestionInvalidOutput()
         suggestions.append(
             ResumeSuggestion(
-                type=draft.type, proposal=draft.proposal, evidence=evidence
+                type=draft.type,
+                proposal=draft.proposal,
+                evidence=evidence,
+                validation=assess_resume_suggestion(draft, evidence),
             )
         )
     return suggestions

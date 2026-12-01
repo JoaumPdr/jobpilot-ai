@@ -283,6 +283,8 @@ Com a revisão confirmada e o Ollama executando um modelo local em modo
 offline, use `POST /candidates/{candidate_id}/resume-structure/suggestions`
 para gerar propostas ligadas às linhas originais. Informe a `revision` e,
 se quiser direcionar as sugestões a uma vaga, o `job_id` do catálogo.
+A resposta marca com `requer_revisao` as propostas cujo conteúdo precisa
+ser conferido pelo usuário.
 [Configuração e evidências](docs/llm-strategy.md#sugestões-de-currículo)
 
 ## Testes e Qualidade

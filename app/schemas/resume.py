@@ -52,6 +52,13 @@ class ResumeSuggestionType(StrEnum):
     UNPROVEN = "nao_comprovado"
 
 
+class ResumeSuggestionValidation(StrEnum):
+    """Resultado determinístico da comparação da proposta com a evidência."""
+
+    PRESERVES_EVIDENCE = "preserva_evidencia"
+    REQUIRES_REVIEW = "requer_revisao"
+
+
 class ResumeSuggestionDraft(BaseModel):
     """Formato não confiável recebido do provedor."""
 
@@ -77,6 +84,7 @@ class ResumeSuggestion(BaseModel):
     type: ResumeSuggestionType
     proposal: str
     evidence: ResumeExcerpt
+    validation: ResumeSuggestionValidation
 
 
 class ResumeSuggestions(BaseModel):

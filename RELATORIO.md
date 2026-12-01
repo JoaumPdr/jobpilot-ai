@@ -421,6 +421,14 @@ antes de entregar as sugestões para revisão humana. A suíte passou
 de 561 para 571 testes em PostgreSQL com geração simulada.
 [Ficha](docs/tasks/FASE-05/F5-T02.md)
 
+### F5-T03 — Validador anti-invenção
+
+A API passou a sinalizar propostas cuja redação não pode ser conferida pelo
+trecho citado. A validação determinística marcou as oito propostas do
+conjunto sintético, que incluiu mudanças de empresa, data, quantidade,
+tecnologia, cargo e atribuição de uma ação. A suíte passou de 571 para 573
+testes em PostgreSQL. [Ficha](docs/tasks/FASE-05/F5-T03.md)
+
 ## Fases 6–7
 
 *(A serem preenchidas conforme avanço das fases)*
