@@ -129,6 +129,10 @@ No ranking, selecione uma vaga para ver o cálculo e as evidências. Em
 candidaturas, selecione um registro para ver o histórico e escolha um dos
 próximos status apresentados pela API. [Fluxo de cadastro e candidaturas](#fluxo-da-fase-1)
 
+Na mesma candidatura, a seção **Entrevistas** permite registrar o tipo,
+o horário em UTC, observações e resultado. Selecione um registro para
+editar ou excluir. [Contrato de entrevistas](docs/api.md#entrevistas)
+
 Em **Analytics**, informe o mesmo UUID e, se quiser limitar o período,
 preencha a data inicial, a final ou ambas. O painel mostra o funil, as
 competências mais demandadas e as taxas de resposta, entrevista e oferta

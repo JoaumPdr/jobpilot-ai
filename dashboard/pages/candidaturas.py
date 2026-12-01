@@ -4,6 +4,7 @@ import streamlit as st
 
 from dashboard.api import ApiConnectionError, read_api, update_application_status
 from dashboard.contracts import Application, ApplicationDetail
+from dashboard.interviews import show_interviews
 from dashboard.widgets import selected_candidate
 
 st.title("Candidaturas")
@@ -100,3 +101,5 @@ for event in detail.status_history:
     )
     if event.note:
         st.text(event.note)
+
+show_interviews(candidate_id, detail.id)

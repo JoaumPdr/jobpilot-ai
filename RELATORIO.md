@@ -508,3 +508,11 @@ posteriores das candidaturas, conforme definição aprovada pelo JP. A
 demanda é apurada por data de coleta. Os gráficos e os filtros foram
 validados com dados do PostgreSQL de teste.
 [Definições](docs/analytics.md) · [Ficha](docs/tasks/FASE-06/F6-T04.md)
+
+### F6-T05 — Registro e visualização de entrevistas (2026-12-01 UTC)
+
+A migração acrescenta as entrevistas de cada candidatura. A API aceita
+horários com fuso e devolve UTC. O painel permite registrar, consultar,
+editar e excluir entrevistas pela API. Os testes conferiram o vínculo
+no PostgreSQL, a exclusão em cascata e o ciclo de reversão da migração.
+[Contrato HTTP](docs/api.md#entrevistas) · [Ficha](docs/tasks/FASE-06/F6-T05.md)
