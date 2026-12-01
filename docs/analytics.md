@@ -29,4 +29,26 @@ ainda não registrou envios, as taxas retornam `null` e as contagens continuam
 disponíveis. Quando há envios e o marco ainda não ocorreu, a taxa correspondente
 é zero.
 
-Consulte o [contrato HTTP](api.md#analytics) para ver como solicitar o funil.
+## Período e dimensões do painel
+
+O intervalo usa datas UTC, com os dias inicial e final inclusivos. Cada limite
+é opcional. O funil e o desempenho selecionam as candidaturas pelo dia de
+cadastro (`applications.created_at`) e consideram todos os marcos registrados
+dessas candidaturas, inclusive os que ocorreram após o último dia do intervalo.
+Assim, os gráficos acompanham a evolução de um mesmo conjunto de candidaturas.
+
+As taxas por fonte e cargo usam os valores de `jobs.source` e `jobs.title`
+cadastrados na vaga vinculada. Por competência, a candidatura entra em cada
+grupo de requisito obrigatório ou desejável registrado em `job_skills`. Cada
+candidatura conta uma vez por grupo. A mesma candidatura pode pertencer a
+vários grupos de competência. As taxas usam os envios de cada grupo como
+denominador, e o histórico é preservado para candidaturas de vagas arquivadas.
+
+A demanda usa o dia da coleta (`jobs.collected_at`) e conta vagas distintas
+por competência registrada. Vagas arquivadas continuam no histórico e
+duplicatas confirmadas ficam fora da demanda. O painel destaca as dez
+competências com maior contagem. As contagens refletem os requisitos persistidos
+na base, inclusive quando eles cobrem apenas parte do catálogo.
+
+Consulte o [contrato HTTP](api.md#analytics) para solicitar o funil e os
+indicadores do painel.

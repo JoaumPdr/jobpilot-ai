@@ -12,6 +12,40 @@ def _candidate(client: TestClient, name: str) -> str:
     return response.json()["id"]
 
 
+def test_dashboard_validates_date_order_and_returns_empty_period(
+    api_client: TestClient,
+) -> None:
+    candidate_id = _candidate(api_client, "Ana")
+    path = "/analytics/dashboard"
+    invalid = api_client.get(
+        path,
+        params={
+            "candidate_id": candidate_id,
+            "start_date": "2025-02-02",
+            "end_date": "2025-02-01",
+        },
+    )
+    assert invalid.status_code == 422, invalid.text
+    missing = api_client.get(path, params={"candidate_id": str(uuid4())})
+    assert missing.status_code == 404, missing.text
+
+    empty = api_client.get(
+        path, params={"candidate_id": candidate_id, "end_date": "2025-02-02"}
+    )
+    assert empty.status_code == 200, empty.text
+    assert empty.json()["funnel"]["rates"] == {
+        "response": None,
+        "interview": None,
+        "offer": None,
+    }
+    assert empty.json()["skill_demand"] == []
+    assert empty.json()["performance"] == {
+        "by_source": [],
+        "by_role": [],
+        "by_skill": [],
+    }
+
+
 def _application(
     client: TestClient, candidate_id: str, slug: str, *statuses: str
 ) -> None:

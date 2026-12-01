@@ -946,6 +946,18 @@ acumuladas do funil para o candidato informado. Um candidato existente recebe
 Quando `counts.applied` é zero, os três campos em `rates` retornam `null`.
 As fórmulas e os critérios de contagem estão em [Analytics](analytics.md).
 
+`GET /analytics/dashboard?candidate_id=<uuid>&start_date=2026-01-01&end_date=2026-01-31`
+retorna os indicadores do painel para o candidato. Os limites usam
+`AAAA-MM-DD`, são inclusivos em UTC e podem ser omitidos individualmente.
+Um candidato ausente retorna `404`. UUID ou datas inválidas e intervalo
+invertido retornam `422`.
+
+| Campo | Conteúdo |
+|---|---|
+| `funnel` | Mesmo formato de `/analytics/funnel`, para as candidaturas cadastradas no período. |
+| `skill_demand` | Itens com `skill` e `jobs`, ordenados por contagem decrescente e nome no empate. Usa as vagas coletadas no período. |
+| `performance.by_source`, `performance.by_role`, `performance.by_skill` | Grupos com `group`, `counts` e `rates`, calculados sobre as candidaturas cadastradas no período. |
+
 ## Matching
 
 As rotas usam resultados de `job_matches` de um candidato. A versão padrão

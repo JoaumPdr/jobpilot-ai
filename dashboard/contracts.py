@@ -81,3 +81,44 @@ class StatusEvent(BaseModel):
 class ApplicationDetail(Application):
     allowed_next_statuses: list[str]
     status_history: list[StatusEvent]
+
+
+class FunnelCounts(BaseModel):
+    saved: int
+    planned: int
+    applied: int
+    responded: int
+    interviewed: int
+    offered: int
+
+
+class FunnelRates(BaseModel):
+    response: float | None
+    interview: float | None
+    offer: float | None
+
+
+class Funnel(BaseModel):
+    counts: FunnelCounts
+    rates: FunnelRates
+
+
+class SkillDemand(BaseModel):
+    skill: str
+    jobs: int
+
+
+class PerformanceGroup(Funnel):
+    group: str
+
+
+class Performance(BaseModel):
+    by_source: list[PerformanceGroup]
+    by_role: list[PerformanceGroup]
+    by_skill: list[PerformanceGroup]
+
+
+class AnalyticsDashboard(BaseModel):
+    funnel: Funnel
+    skill_demand: list[SkillDemand]
+    performance: Performance
