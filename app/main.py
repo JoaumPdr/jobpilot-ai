@@ -15,6 +15,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
 from app.api.routes import (
+    analytics,
     applications,
     experiences,
     health,
@@ -47,6 +48,7 @@ app.include_router(skills.router, prefix="")
 app.include_router(experiences.router, prefix="")
 app.include_router(jobs.router, prefix="")
 app.include_router(applications.router, prefix="")
+app.include_router(analytics.router)
 app.include_router(matching.router, prefix="")
 app.include_router(pipeline.router)
 app.include_router(resume_versions.router)

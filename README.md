@@ -310,6 +310,12 @@ simuladas e dados sintéticos.
 uv run pytest tests/integration/test_resume_workflow.py
 ```
 
+## Consultar o funil de candidaturas
+
+No Swagger, execute `GET /analytics/funnel` com o `candidate_id` do perfil.
+A resposta reúne os marcos acumulados e as taxas de resposta, entrevista e
+oferta. [Definições das métricas](docs/analytics.md) · [Contrato HTTP](docs/api.md#analytics)
+
 ## Testes e Qualidade
 
 ```bash
