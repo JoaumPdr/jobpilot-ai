@@ -11,29 +11,33 @@
 | Campo | Valor |
 |-------|-------|
 | **Última atualização** | 2026-12-01 (UTC) |
-| **Fase atual** | Fase 5 concluída. O backlog segue com a Fase 6 — Dashboard e analytics |
-| **Branch base para retomada** | `develop`, com o F5-GATE integrado |
+| **Fase atual** | Fase 6 — Dashboard e analytics, em andamento |
+| **Branch base para retomada** | `feat/f6-t01-metricas`, criada de `phase/06-dashboard` em `448391d` |
 | **Última tarefa integrada** | [F5-GATE — Validação de saída da Fase 5](tasks/FASE-05/F5-GATE.md), em `fefebcc` pelo PR #65 |
-| **Próxima tarefa** | F6-T01 — Camada de métricas e rotas `/analytics` |
-| **Estado da próxima tarefa** | A iniciar |
+| **Tarefa atual** | [F6-T01 — Camada de métricas e rota de funil](tasks/FASE-06/F6-T01.md) |
+| **Estado da tarefa atual** | Implementada. Próximo passo é integrar na branch da fase |
 | **Último merge de fase** | `fefebcc` em `develop` pelo PR #65 |
-| **Testes** | **589 testes aprovados** em PostgreSQL na revisão `8671d1d`. Ruff, formatação, OpenAPI, tipagem dos módulos de currículo e lock aprovados |
-| **CI da tarefa** | Aprovado na revisão `4848486` do PR #65 e no merge `fefebcc`. [CI do PR](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/46714618988) · [CI do merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/46714884315) |
+| **Testes** | **596 testes aprovados** em PostgreSQL, incluindo 7 casos novos do funil. Ruff, formatação, OpenAPI e lock aprovados |
+| **CI da tarefa** | Validação no GitHub pendente de abertura do PR da F6-T01 |
 | **CI do MVP v0.1.0** | [CI em develop](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919679044) · [CI em main](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919956283) |
 | **Repositório remoto** | `https://github.com/JoaumPdr/jobpilot-ai` |
-| **Sincronização com o remoto** | `develop` recebeu o merge do PR #65 por fast-forward. A tag anotada `fase-05` foi conferida no GitHub |
-| **Merge de fase confirmado no remoto** | 2026-12-01 às 18h27 UTC em `develop` |
-| **PR da fase** | [PR #65](https://github.com/JoaumPdr/jobpilot-ai/pull/65) |
+| **Sincronização com o remoto** | Publicação da tarefa em `origin/feat/f6-t01-metricas`, com destino `origin/phase/06-dashboard` |
+| **Último merge de fase no remoto** | Fase 5, em 2026-12-01 às 18h27 UTC em `develop`. [PR #65](https://github.com/JoaumPdr/jobpilot-ai/pull/65) |
 | **Tags e release** | [`fase-05`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-05) → `fefebcc` · [MVP `v0.1.0`](https://github.com/JoaumPdr/jobpilot-ai/releases/tag/v0.1.0) → `b36000c` |
 | **GitHub** | A abertura do PR #65 pelo conector retornou 403. Com a autorização do JP, `gh` foi usado para abrir o PR, acompanhar o CI e mesclar |
 
 ### Próxima ação exata (uma frase, imperativa)
 
-> Sincronize `develop`, leia a F6-T01 no backlog e avalie o modelo e o esforço do líder antes de iniciar a Fase 6.
+> Com autorização, abra o PR de `feat/f6-t01-metricas` para `phase/06-dashboard` e confira o CI antes do merge com histórico.
 
 ---
 
 ## 2. O que foi feito na última sessão
+
+- **F6-T01 implementada (2026-12-01 UTC).** A rota `GET /analytics/funnel`
+  retorna os marcos acumulados e as taxas por candidato. Execução direta com
+  `gpt-6.2-sol` em esforço médio, perfil Base e hook passivo confirmados.
+  [Definições das métricas](analytics.md) · [Ficha](tasks/FASE-06/F6-T01.md)
 
 - **F5-GATE concluído (2026-12-01 UTC).** O PR #65 integrou a Fase 5 em `fefebcc` às 18h27 UTC. O CI passou no PR e no merge. A tag anotada `fase-05` aponta para o merge aprovado no GitHub. A retomada segue na F6-T01. [Ficha do gate](tasks/FASE-05/F5-GATE.md) · [Tag](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-05)
 
@@ -183,7 +187,11 @@
 ## 3. O que falta na tarefa atual (lista concreta)
 
 **Última tarefa integrada.** F5-GATE, PR #65. [Ficha](tasks/FASE-05/F5-GATE.md)
-**Próxima tarefa.** F6-T01, conforme o [backlog](BACKLOG.md).
+**Tarefa atual.** [F6-T01](tasks/FASE-06/F6-T01.md).
+
+- [x] Agregar no PostgreSQL e expor o funil acumulado de um candidato pela API.
+- [x] Documentar as fórmulas e verificar com dados sintéticos de resultado conhecido.
+- [ ] Abrir o PR e integrar na branch da fase após CI verde.
 
 - [x] Conferir o RF-12, o bloqueio de fatos novos e a aprovação antes da exportação.
 - [x] Integrar a Fase 5 em `develop` pelo PR #65 e conferir o CI do merge.
@@ -356,7 +364,7 @@
 | 3 — Camada LLM | concluída | `fase-03` (`b7348cc`) | PR #46 mesclado com CI verde em `develop` |
 | 4 — Orquestração (MVP v0.1.0) | concluída | `fase-04` (`be137b1`) | PR #56 mesclado com CI verde em `develop` |
 | 5 — Assistente de currículo | concluída | `fase-05` (`fefebcc`) | PR #65 mesclado com CI verde em `develop` |
-| 6 — Dashboard e analytics | não iniciada | — | — |
+| 6 — Dashboard e analytics | em andamento na F6-T01 | — | — |
 | 7 — Hardening e release (v1.0.0) | não iniciada | — | — |
 
 *(Estados: não iniciada · em andamento · gate pendente · concluída)*

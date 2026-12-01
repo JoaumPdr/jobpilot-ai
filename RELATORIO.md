@@ -471,6 +471,13 @@ A Fase 5 foi integrada em `develop` no merge `fefebcc`. O CI aprovou a
 revisão do PR e o merge. A tag anotada `fase-05` foi publicada e seu destino
 foi conferido no GitHub. [PR #65](https://github.com/JoaumPdr/jobpilot-ai/pull/65) · [CI do merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/46714884315) · [Tag `fase-05`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-05)
 
-## Fases 6–7
+## Fase 6 — Dashboard e analytics
 
-*(A serem preenchidas conforme avanço das fases)*
+### F6-T01 — Métricas de candidaturas (2026-12-01 UTC)
+
+O PostgreSQL agrega os marcos do funil por candidato e a API expõe contagens
+e taxas em `GET /analytics/funnel`. O histórico preserva os marcos depois de
+uma mudança de status. Os testes sintéticos verificam o valor de cada
+métrica, o isolamento entre perfis e o denominador vazio.
+A suíte completa passou com 596 testes e cobertura de 97,61% em `app`.
+[Definições](docs/analytics.md) · [Ficha](docs/tasks/FASE-06/F6-T01.md)

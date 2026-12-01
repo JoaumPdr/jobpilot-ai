@@ -912,6 +912,34 @@ sem o novo status retorna `422 invalid_data`.
 {"status": "planejada", "transition_note": "Revisar currículo."}
 ```
 
+## Analytics
+
+`GET /analytics/funnel?candidate_id=<uuid>` retorna as contagens e taxas
+acumuladas do funil para o candidato informado. Um candidato existente recebe
+`200`, inclusive quando o funil está vazio. Candidato ausente retorna
+`404 not_found`. Identificador omitido ou inválido retorna `422`.
+
+```json
+{
+  "counts": {
+    "saved": 7,
+    "planned": 6,
+    "applied": 5,
+    "responded": 3,
+    "interviewed": 2,
+    "offered": 1
+  },
+  "rates": {
+    "response": 0.6,
+    "interview": 0.4,
+    "offer": 0.2
+  }
+}
+```
+
+Quando `counts.applied` é zero, os três campos em `rates` retornam `null`.
+As fórmulas e os critérios de contagem estão em [Analytics](analytics.md).
+
 ## Matching
 
 As rotas usam resultados de `job_matches` de um candidato. A versão padrão
