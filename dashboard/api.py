@@ -1,8 +1,11 @@
-"""Verifica a conexão do painel com o endpoint de saúde do JobPilot."""
+"""Cliente HTTP do painel, com erros da API traduzidos para a interface."""
 
-from typing import Literal
+from collections.abc import Mapping
+from typing import Any, Literal
+from uuid import UUID
 
 import httpx
+from pydantic import TypeAdapter, ValidationError
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -21,12 +24,14 @@ class ApiConnectionError(Exception):
     """Falha de configuração, conexão ou resposta com texto seguro para a tela."""
 
 
-def check_api_health(api_url: str) -> Literal["healthy", "degraded"]:
-    """Consulta a saúde da API e traduz falhas para mensagens da interface.
-
-    A URL é a base HTTP da API. Ela pode incluir um prefixo de caminho.
-    Levanta ApiConnectionError quando a URL ou a resposta não é utilizável.
-    """
+def _request(
+    api_url: str,
+    method: Literal["GET", "PATCH"],
+    path: str,
+    *,
+    params: Mapping[str, str | int | bool] | None = None,
+    body: Mapping[str, str] | None = None,
+) -> httpx.Response:
     try:
         url = httpx.URL(api_url.strip())
     except httpx.InvalidURL as exc:
@@ -46,12 +51,14 @@ def check_api_health(api_url: str) -> Literal["healthy", "degraded"]:
         )
 
     try:
-        response = httpx.get(
-            url.copy_with(path=f"{url.path.rstrip('/')}/health"),
+        response = httpx.request(
+            method,
+            url.copy_with(path=f"{url.path.rstrip('/')}{path}"),
+            params=params,
+            json=body,
             timeout=3.0,
             trust_env=False,
         )
-        response.raise_for_status()
     except httpx.TimeoutException as exc:
         raise ApiConnectionError(
             "A API demorou para responder. Tente novamente."
@@ -61,18 +68,65 @@ def check_api_health(api_url: str) -> Literal["healthy", "degraded"]:
             "Não foi possível conectar à API. Confira se ela está em execução "
             "e verifique JOBPILOT_API_URL."
         ) from exc
-    except httpx.HTTPStatusError as exc:
-        raise ApiConnectionError(
-            f"A API respondeu com HTTP {exc.response.status_code}. Confira JOBPILOT_API_URL."
-        ) from exc
+    if response.is_success:
+        return response
 
+    code = response.status_code
+    if code == 404:
+        raise ApiConnectionError("Registro não encontrado na API (HTTP 404).")
+    if method == "PATCH" and code in {409, 422}:
+        raise ApiConnectionError(
+            "A API recusou a alteração. Consulte o estado atual e tente novamente."
+        )
+    raise ApiConnectionError(f"A API respondeu com HTTP {code}.")
+
+
+def _read_json(response: httpx.Response, path: str) -> Any:
     try:
-        payload = response.json()
+        return response.json()
     except ValueError as exc:
-        raise ApiConnectionError("A resposta de /health é inválida.") from exc
+        raise ApiConnectionError(f"A resposta de {path} é inválida.") from exc
+
+
+def check_api_health(api_url: str) -> Literal["healthy", "degraded"]:
+    """Consulta /health na URL base e informa se a API está operacional.
+
+    Levanta ApiConnectionError quando a URL ou a resposta não é utilizável.
+    """
+    payload = _read_json(_request(api_url, "GET", "/health"), "/health")
     if isinstance(payload, dict) and payload.get("app") == "jobpilot-ai":
         status = payload.get("status")
         if status == "healthy" or status == "degraded":
             return status
 
     raise ApiConnectionError("A resposta de /health é inválida.")
+
+
+def read_api[T](
+    path: str,
+    result_type: type[T],
+    *,
+    params: Mapping[str, str | int | bool] | None = None,
+) -> T:
+    """Lê e valida os dados usados pelo painel ou levanta ApiConnectionError."""
+    response = _request(
+        DashboardSettings().jobpilot_api_url, "GET", path, params=params
+    )
+    try:
+        return TypeAdapter(result_type).validate_python(_read_json(response, path))
+    except ValidationError as exc:
+        raise ApiConnectionError(
+            "A API retornou dados em um formato inesperado."
+        ) from exc
+
+
+def update_application_status(
+    candidate_id: UUID, application_id: UUID, status: str
+) -> None:
+    """Persiste o status escolhido ou levanta ApiConnectionError se a API o recusar."""
+    _request(
+        DashboardSettings().jobpilot_api_url,
+        "PATCH",
+        f"/candidates/{candidate_id}/applications/{application_id}",
+        body={"status": status},
+    )

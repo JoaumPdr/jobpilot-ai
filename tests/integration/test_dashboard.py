@@ -35,16 +35,16 @@ def test_dashboard_navigates_and_retries_after_connection_error(
     available = False
     requests: list[httpx.URL] = []
 
-    def get(url: httpx.URL, *, timeout: float, trust_env: bool) -> httpx.Response:
+    def request(method: str, url: httpx.URL, **kwargs: object) -> httpx.Response:
         requests.append(url)
-        request = httpx.Request("GET", url)
+        api_request = httpx.Request(method, url)
         if not available:
-            raise httpx.ConnectError("conexão recusada", request=request)
+            raise httpx.ConnectError("conexão recusada", request=api_request)
         return httpx.Response(
-            200, json={"app": "jobpilot-ai", "status": "healthy"}, request=request
+            200, json={"app": "jobpilot-ai", "status": "healthy"}, request=api_request
         )
 
-    monkeypatch.setattr(httpx, "get", get)
+    monkeypatch.setattr(httpx, "request", request)
     app = AppTest.from_file(str(APP)).run()
     assert not app.exception
     assert app.title[0].value == "JobPilot AI"
@@ -66,14 +66,14 @@ def test_dashboard_navigates_and_retries_after_connection_error(
 def test_dashboard_shows_degraded_api(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("JOBPILOT_API_URL", "http://api:8000")
 
-    def get(url: httpx.URL, **kwargs: object) -> httpx.Response:
+    def request(method: str, url: httpx.URL, **kwargs: object) -> httpx.Response:
         return httpx.Response(
             200,
             json={"app": "jobpilot-ai", "status": "degraded"},
-            request=httpx.Request("GET", url),
+            request=httpx.Request(method, url),
         )
 
-    monkeypatch.setattr(httpx, "get", get)
+    monkeypatch.setattr(httpx, "request", request)
     app = AppTest.from_file(str(APP)).switch_page(CONNECTION_PAGE).run()
 
     assert not app.exception
@@ -103,18 +103,18 @@ def test_dashboard_rejects_invalid_api_url(url: str) -> None:
 def test_dashboard_reports_unexpected_api_response(
     monkeypatch: pytest.MonkeyPatch, status: int, text: str, message: str
 ) -> None:
-    def get(url: httpx.URL, **kwargs: object) -> httpx.Response:
-        return httpx.Response(status, text=text, request=httpx.Request("GET", url))
+    def request(method: str, url: httpx.URL, **kwargs: object) -> httpx.Response:
+        return httpx.Response(status, text=text, request=httpx.Request(method, url))
 
-    monkeypatch.setattr(httpx, "get", get)
+    monkeypatch.setattr(httpx, "request", request)
     with pytest.raises(ApiConnectionError, match=message):
         check_api_health("http://api:8000")
 
 
 def test_dashboard_reports_api_timeout(monkeypatch: pytest.MonkeyPatch) -> None:
-    def get(url: httpx.URL, **kwargs: object) -> httpx.Response:
-        raise httpx.ReadTimeout("timeout", request=httpx.Request("GET", url))
+    def request(method: str, url: httpx.URL, **kwargs: object) -> httpx.Response:
+        raise httpx.ReadTimeout("timeout", request=httpx.Request(method, url))
 
-    monkeypatch.setattr(httpx, "get", get)
+    monkeypatch.setattr(httpx, "request", request)
     with pytest.raises(ApiConnectionError, match="demorou para responder"):
         check_api_health("http://api:8000")

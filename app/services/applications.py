@@ -18,19 +18,10 @@ from app.repositories.jobs import JobRepository
 from app.repositories.profile import CandidateRepository
 from app.schemas.applications import ApplicationCreate, ApplicationUpdate
 
-_TERMINAIS = {ApplicationStatus.REJEITADA, ApplicationStatus.ENCERRADA}
-_TRANSITIONS = {
-    ApplicationStatus.SALVA: _TERMINAIS | {ApplicationStatus.PLANEJADA},
-    ApplicationStatus.PLANEJADA: _TERMINAIS | {ApplicationStatus.APLICADA},
-    ApplicationStatus.APLICADA: _TERMINAIS | {ApplicationStatus.ENTREVISTA},
-    ApplicationStatus.ENTREVISTA: _TERMINAIS | {ApplicationStatus.OFERTA},
-    ApplicationStatus.OFERTA: _TERMINAIS,
-}
-
 
 def validate_transition(current: ApplicationStatus, target: ApplicationStatus) -> None:
     """Valida uma mudança de estado conforme o PLANO.md §5.1."""
-    if target not in _TRANSITIONS.get(current, set()):
+    if target not in current.next_statuses():
         raise InvalidDataError(f"Transição de '{current}' para '{target}' inválida.")
 
 
