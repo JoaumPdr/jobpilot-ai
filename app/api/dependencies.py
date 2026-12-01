@@ -33,6 +33,7 @@ from app.services.jobs import JobService
 from app.services.matching import MatchingService
 from app.services.pipeline_runs import PipelineRunService
 from app.services.profile import ProfileService
+from app.services.resume_suggestions import ResumeSuggestionService
 from app.services.scoring import load_score_calculator
 from app.services.skills import SkillService
 
@@ -108,3 +109,14 @@ JobServiceDep = Annotated[JobService, Depends(get_job_service)]
 JobImportServiceDep = Annotated[JobImportService, Depends(get_job_import_service)]
 JobDedupServiceDep = Annotated[JobDedupService, Depends(get_job_dedup_service)]
 MatchingServiceDep = Annotated[MatchingService, Depends(get_matching_service)]
+
+
+def get_resume_suggestion_service(
+    profiles: ProfileServiceDep, jobs: JobServiceDep
+) -> ResumeSuggestionService:
+    return ResumeSuggestionService(profiles, jobs, lambda: build_llm_provider(settings))
+
+
+ResumeSuggestionServiceDep = Annotated[
+    ResumeSuggestionService, Depends(get_resume_suggestion_service)
+]

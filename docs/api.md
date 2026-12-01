@@ -179,6 +179,32 @@ Repetir a confirmação da mesma revisão é idempotente. Ao receber `409`,
 consulte e revise a prévia atual. A rota retorna `404` para candidato
 inexistente e `422` para dados inválidos ou currículo base vazio.
 
+### `POST /candidates/{candidate_id}/resume-structure/suggestions`
+
+Gera sugestões para a revisão atual e confirmada do currículo. Envie
+`revision` da prévia confirmada. O campo opcional `job_id` seleciona uma
+vaga do catálogo para priorizar as sugestões.
+
+O corpo `200` devolve `revision`, `job_id`, `prompt_version` e
+`suggestions`. Cada sugestão tem um `type`, uma `proposal` para revisão
+humana e uma `evidence` com o ID, o número e o texto da linha de origem.
+Uma lista vazia indica que o provedor encontrou zero sugestões com respaldo.
+
+| Tipo | Finalidade |
+|------|------------|
+| `reordenar` | Mover um trecho que já existe. |
+| `reescrever` | Melhorar a redação de um trecho preservando seus fatos. |
+| `destacar` | Dar visibilidade a um trecho existente. |
+| `nao_comprovado` | Alertar que o trecho citado oferece contexto, mas é insuficiente para comprovar um detalhe. |
+
+A geração exige um provedor local configurado. A rota retorna `404` para
+candidato ou vaga inexistente, `409` para revisão desatualizada ou ainda sem
+confirmação e `422` para entrada inválida ou maior que 24.000 caracteres no
+JSON preparado para o provedor. Uma resposta fora do contrato ou sem
+evidência válida retorna `502` sem sugestões. O provedor indisponível
+resulta em `503`. O resultado é devolvido para revisão humana e o currículo
+permanece intacto. [Estratégia do provedor local](llm-strategy.md#sugestões-de-currículo)
+
 ---
 
 ## Preferências (1:1)

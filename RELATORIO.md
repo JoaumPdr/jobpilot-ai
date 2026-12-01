@@ -412,6 +412,15 @@ revisão exibida e é invalidada quando o texto muda. Em PostgreSQL, a suíte
 passou de 558 para 561 testes. O ciclo da migração preservou o texto
 de um perfil existente. [Ficha](docs/tasks/FASE-05/F5-T01.md)
 
+### F5-T02 — Sugestões com vínculo de evidência
+
+O gerador recebe a revisão confirmada do currículo e pode priorizar
+uma vaga do catálogo. Cada proposta é classificada e vinculada a uma
+citação literal. O serviço rejeita respostas com evidência inválida
+antes de entregar as sugestões para revisão humana. A suíte passou
+de 561 para 571 testes em PostgreSQL com geração simulada.
+[Ficha](docs/tasks/FASE-05/F5-T02.md)
+
 ## Fases 6–7
 
 *(A serem preenchidas conforme avanço das fases)*

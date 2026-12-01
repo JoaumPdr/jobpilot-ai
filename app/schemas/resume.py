@@ -1,5 +1,6 @@
 """Contrato da conversão e da revisão humana do currículo base."""
 
+from enum import StrEnum
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -36,3 +37,52 @@ class ResumeConfirmation(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     revision: str = Field(min_length=64, max_length=64, pattern=r"^[0-9a-f]{64}$")
+
+
+class ResumeSuggestionRequest(ResumeConfirmation):
+    """Seleciona a versão do currículo e, opcionalmente, uma vaga do catálogo."""
+
+    job_id: UUID | None = None
+
+
+class ResumeSuggestionType(StrEnum):
+    REORDER = "reordenar"
+    REWRITE = "reescrever"
+    HIGHLIGHT = "destacar"
+    UNPROVEN = "nao_comprovado"
+
+
+class ResumeSuggestionDraft(BaseModel):
+    """Formato não confiável recebido do provedor."""
+
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+    type: ResumeSuggestionType
+    excerpt_id: UUID
+    quote: str = Field(min_length=1, max_length=1000)
+    proposal: str = Field(min_length=1, max_length=1000)
+
+
+class ResumeSuggestionOutput(BaseModel):
+    """Lista que o provedor deve devolver. Uma lista vazia é válida."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    suggestions: list[ResumeSuggestionDraft] = Field(max_length=12)
+
+
+class ResumeSuggestion(BaseModel):
+    """O serviço preenche a evidência a partir do currículo original."""
+
+    type: ResumeSuggestionType
+    proposal: str
+    evidence: ResumeExcerpt
+
+
+class ResumeSuggestions(BaseModel):
+    """Sugestões vinculadas à revisão do currículo que as originou."""
+
+    revision: str
+    job_id: UUID | None
+    prompt_version: str
+    suggestions: list[ResumeSuggestion]

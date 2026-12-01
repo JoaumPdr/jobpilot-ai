@@ -279,6 +279,12 @@ revisar as seções e suas linhas de origem. Depois de conferir o texto, envie a
 `PUT /candidates/{candidate_id}/resume-structure/confirmation`. Esse fluxo
 está disponível na branch da Fase 5. [Contrato da API](docs/api.md#get-candidatescandidate_idresume-structure)
 
+Com a revisão confirmada e o Ollama executando um modelo local em modo
+offline, use `POST /candidates/{candidate_id}/resume-structure/suggestions`
+para gerar propostas ligadas às linhas originais. Informe a `revision` e,
+se quiser direcionar as sugestões a uma vaga, o `job_id` do catálogo.
+[Configuração e evidências](docs/llm-strategy.md#sugestões-de-currículo)
+
 ## Testes e Qualidade
 
 ```bash
