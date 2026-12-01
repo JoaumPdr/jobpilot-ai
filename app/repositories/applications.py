@@ -16,6 +16,7 @@ class ApplicationRepository(BaseRepository):
         stmt = (
             select(Application)
             .where(Application.candidate_id == candidate_id)
+            .options(joinedload(Application.job))
             .order_by(Application.created_at.desc(), Application.id.desc())
         )
         return list(self._db.scalars(stmt))
@@ -46,7 +47,9 @@ class ApplicationRepository(BaseRepository):
                 Application.candidate_id == candidate_id,
                 Application.id == application_id,
             )
-            .options(joinedload(Application.status_history))
+            .options(
+                joinedload(Application.job), joinedload(Application.status_history)
+            )
         )
         return self._db.scalars(stmt).unique().one_or_none()
 

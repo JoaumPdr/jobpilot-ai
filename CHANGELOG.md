@@ -1,5 +1,14 @@
 # Changelog
 
+## [fase-06] — Dashboard e analytics — 2026-12-01
+
+### Adicionado
+
+- Painel Streamlit para consultar vagas, explicar o ranking e acompanhar candidaturas com histórico e transições validadas pela API.
+- Métricas de funil, demanda por competência e taxas de resposta, entrevista e oferta por fonte, cargo ou competência, com filtro por período.
+- Registro e visualização de entrevistas vinculadas às candidaturas.
+- Capturas do painel com dados fictícios e exemplo para interpretar as taxas. [Painel](README.md#capturas-do-painel) · [Definições](docs/analytics.md)
+
 ## [fase-05] — Assistente de currículo — 2026-12-01
 
 ### Adicionado
@@ -53,6 +62,7 @@
 - Estrutura inicial da API FastAPI com verificação de saúde, PostgreSQL via Docker Compose e migrações Alembic.
 - Ambiente gerenciado com `uv`, validações locais, GitHub Actions e documentação de arquitetura e privacidade.
 
+[fase-06]: https://github.com/JoaumPdr/jobpilot-ai/tree/fase-06
 [fase-05]: https://github.com/JoaumPdr/jobpilot-ai/tree/fase-05
 [fase-03]: https://github.com/JoaumPdr/jobpilot-ai/tree/fase-03
 [fase-02]: https://github.com/JoaumPdr/jobpilot-ai/tree/fase-02

@@ -26,7 +26,8 @@
   `000000000006_job_matches.py` (resultados de matching),
   `000000000007_llm_cache.py` (cache LLM), `000000000008_pipeline_runs.py`
   (execuções), `000000000009_confirmed_resume_revision.py` (confirmação do
-  currículo base) e `000000000010_resume_versions.py` (versões).
+  currículo base), `000000000010_resume_versions.py` (versões) e
+  `000000000011_interviews.py` (entrevistas).
   Cada revisão tem `upgrade` e `downgrade`.
 
 ## Diagrama
@@ -56,6 +57,7 @@ erDiagram
     candidates ||--o{ job_matches : "recebe avaliação"
     jobs ||--o{ job_matches : "é avaliada"
     applications ||--o{ application_status_history : "registra"
+    applications ||--o{ interviews : "agenda"
     candidates ||--o{ resume_versions : "preserva"
     jobs |o--o{ resume_versions : "contextualiza"
     resume_versions |o--o{ resume_versions : "precede"
@@ -229,6 +231,15 @@ erDiagram
         varchar to_status
         timestamptz changed_at
         text note "opcional"
+    }
+
+    interviews {
+        uuid id PK
+        uuid application_id FK
+        timestamptz scheduled_at
+        varchar type
+        text notes "opcional"
+        text outcome "opcional"
     }
 ```
 
@@ -554,9 +565,20 @@ versão posterior recebe sua própria linha. O downgrade de `000000000010`
 remove a tabela de versões e preserva os perfis e o currículo base.
 [Contrato HTTP](api.md#versões-de-currículo)
 
-## Próximas tabelas
+## Entrevistas (`interviews`, F6-T05)
 
-`interviews` (ver `PLANO.md` §5).
+| Coluna | Tipo | Regra |
+|---|---|---|
+| `id` | `UUID` | Chave primária gerada na aplicação. |
+| `application_id` | `UUID` | FK obrigatória para `applications.id` com `ON DELETE CASCADE`. |
+| `scheduled_at` | `timestamptz` | Instante obrigatório informado com fuso na API. |
+| `type` | `varchar(100)` | Tipo informado pelo usuário. A constraint `ck_interviews_type` recusa texto vazio. |
+| `notes`, `outcome` | `text` | Observações e resultado opcionais. |
+
+O índice `ix_interviews_application_schedule` cobre a consulta por
+candidatura em ordem de horário e ID. O downgrade da revisão
+`000000000011` remove a tabela de entrevistas e preserva as candidaturas.
+[Contrato HTTP](api.md#entrevistas)
 
 ## Pendência registrada
 

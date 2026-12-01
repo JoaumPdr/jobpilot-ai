@@ -14,8 +14,10 @@ from sqlalchemy.orm import Session, sessionmaker
 from app.core.config import settings
 from app.core.database import get_db
 from app.llm.providers import build_llm_provider
+from app.repositories.analytics import AnalyticsRepository
 from app.repositories.applications import ApplicationRepository
 from app.repositories.imports import ImportBatchRepository
+from app.repositories.interviews import InterviewRepository
 from app.repositories.jobs import JobRepository
 from app.repositories.matching import MatchRepository
 from app.repositories.profile import (
@@ -26,8 +28,10 @@ from app.repositories.profile import (
     SkillRepository,
 )
 from app.repositories.resume_versions import ResumeVersionRepository
+from app.services.analytics import AnalyticsService
 from app.services.applications import ApplicationService
 from app.services.experiences import ExperienceService
+from app.services.interviews import InterviewService
 from app.services.job_dedup import JobDedupService
 from app.services.job_import import JobImportService
 from app.services.jobs import JobService
@@ -40,6 +44,14 @@ from app.services.scoring import load_score_calculator
 from app.services.skills import SkillService
 
 DbSession = Annotated[Session, Depends(get_db)]
+
+
+def get_analytics_service(db: DbSession) -> AnalyticsService:
+    """Monta o serviço do funil com os repositórios da requisição."""
+    return AnalyticsService(AnalyticsRepository(db), CandidateRepository(db))
+
+
+AnalyticsServiceDep = Annotated[AnalyticsService, Depends(get_analytics_service)]
 
 
 def get_pipeline_run_service(db: DbSession) -> PipelineRunService:
@@ -84,6 +96,14 @@ def get_job_import_service(db: DbSession) -> JobImportService:
 def get_job_dedup_service(db: DbSession) -> JobDedupService:
     """Monta o serviço de revisão de duplicatas com a sessão da requisição."""
     return JobDedupService(JobRepository(db))
+
+
+def get_interview_service(db: DbSession) -> InterviewService:
+    """Monta os repositórios de entrevistas e candidaturas na mesma sessão."""
+    return InterviewService(InterviewRepository(db), ApplicationRepository(db))
+
+
+InterviewServiceDep = Annotated[InterviewService, Depends(get_interview_service)]
 
 
 def get_application_service(db: DbSession) -> ApplicationService:

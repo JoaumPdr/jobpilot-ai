@@ -140,12 +140,12 @@
 
 | ID | Tarefa | Depende de | Critérios de aceitação |
 |----|--------|-----------|------------------------|
-| [ ] F6-T01 | **Camada de métricas** (consultas SQL/visões) + rotas `/analytics`; **definições formais** das métricas (taxa de resposta, entrevista, etc.) | F4-GATE | Definições em `docs/analytics.md`; testes com dados sintéticos de resultado conhecido |
-| [ ] F6-T02 | **App Streamlit base** consumindo a API (não acessa o banco direto) | F6-T01 | Navegação, configuração de URL da API, tratamento de erro de conexão |
-| [ ] F6-T03 | **Páginas** de vagas/ranking (com explicação do score) e pipeline de candidaturas | F6-T02 | Exibe atendidos/ausentes/não confirmados; permite mudar status respeitando a máquina de estados |
-| [ ] F6-T04 | **Analytics**: funil, competências mais demandadas, desempenho por fonte/cargo/competência | F6-T03 | Gráficos com dados reais do banco de teste; filtros por período |
-| [ ] F6-T05 | **Entrevistas** (`interviews`) — registro e visualização | F6-T03 | CRUD básico; ligadas à candidatura |
-| [ ] F6-T06 | Docs: capturas de tela no README, `analytics.md`, `RELATORIO.md` | F6-T04 | README ilustrado e atualizado |
+| [x] F6-T01 | **Camada de métricas** (consultas SQL/visões) + rotas `/analytics`; **definições formais** das métricas (taxa de resposta, entrevista, etc.) | F4-GATE | Definições em `docs/analytics.md`; testes com dados sintéticos de resultado conhecido |
+| [x] F6-T02 | **App Streamlit base** consumindo a API (não acessa o banco direto) | F6-T01 | Navegação, configuração de URL da API, tratamento de erro de conexão |
+| [x] F6-T03 | **Páginas** de vagas/ranking (com explicação do score) e pipeline de candidaturas | F6-T02 | Exibe atendidos/ausentes/não confirmados; permite mudar status respeitando a máquina de estados |
+| [x] F6-T04 | **Analytics**: funil, competências mais demandadas, desempenho por fonte/cargo/competência | F6-T03 | Gráficos com dados reais do banco de teste; filtros por período |
+| [x] F6-T05 | **Entrevistas** (`interviews`) — registro e visualização | F6-T03 | CRUD básico; ligadas à candidatura |
+| [x] F6-T06 | Docs: capturas de tela no README, `analytics.md`, `RELATORIO.md` | F6-T04 | README ilustrado e atualizado |
 | [ ] F6-GATE | Gate da fase | todas | RF-13; métricas documentadas → `develop`, tag `fase-06` |
 
 ---

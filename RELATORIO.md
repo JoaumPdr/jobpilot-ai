@@ -471,6 +471,64 @@ A Fase 5 foi integrada em `develop` no merge `fefebcc`. O CI aprovou a
 revisão do PR e o merge. A tag anotada `fase-05` foi publicada e seu destino
 foi conferido no GitHub. [PR #65](https://github.com/JoaumPdr/jobpilot-ai/pull/65) · [CI do merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/46714884315) · [Tag `fase-05`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-05)
 
-## Fases 6–7
+## Fase 6 — Dashboard e analytics
 
-*(A serem preenchidas conforme avanço das fases)*
+### F6-T01 — Métricas de candidaturas (2026-12-01 UTC)
+
+O PostgreSQL agrega os marcos do funil por candidato e a API expõe contagens
+e taxas em `GET /analytics/funnel`. O histórico preserva os marcos depois de
+uma mudança de status. Os testes sintéticos verificam o valor de cada
+métrica, o isolamento entre perfis e o denominador vazio.
+A suíte completa passou com 596 testes e cobertura de 97,61% em `app`.
+[Definições](docs/analytics.md) · [Ficha](docs/tasks/FASE-06/F6-T01.md)
+
+### F6-T02 — App Streamlit base (2026-12-01 UTC)
+
+O painel oferece navegação entre início e conexão. A página de conexão
+consulta `GET /health` por HTTP na URL definida por `JOBPILOT_API_URL`.
+O AppTest verifica a indisponibilidade e a recuperação pela interface.
+Uma execução local também confirmou o servidor Streamlit e o acesso à API
+real pelo painel.
+[Execução](README.md#painel-streamlit) · [Ficha](docs/tasks/FASE-06/F6-T02.md)
+
+### F6-T03 — Páginas de vagas, ranking e candidaturas (2026-12-01 UTC)
+
+O painel consulta vagas paginadas e mostra a pontuação registrada e as
+evidências de requisitos atendidos, ausentes e não confirmados. A consulta
+de candidaturas identifica a vaga e expõe as próximas transições da mesma
+regra validada no `PATCH`. Os testes do painel exercitam os endpoints reais
+no PostgreSQL de teste, inclusive a recusa após uma alteração concorrente.
+[Ficha](docs/tasks/FASE-06/F6-T03.md)
+
+### F6-T04 — Analytics no painel (2026-12-01 UTC)
+
+A API agrupa as taxas de resposta, entrevista e oferta por fonte, cargo
+e competência. A seleção por data de cadastro preserva os desfechos
+posteriores das candidaturas, conforme definição aprovada pelo JP. A
+demanda é apurada por data de coleta. Os gráficos e os filtros foram
+validados com dados do PostgreSQL de teste.
+[Definições](docs/analytics.md) · [Ficha](docs/tasks/FASE-06/F6-T04.md)
+
+### F6-T05 — Registro e visualização de entrevistas (2026-12-01 UTC)
+
+A migração acrescenta as entrevistas de cada candidatura. A API aceita
+horários com fuso e devolve UTC. O painel permite registrar, consultar,
+editar e excluir entrevistas pela API. Os testes conferiram o vínculo
+no PostgreSQL, a exclusão em cascata e o ciclo de reversão da migração.
+[Contrato HTTP](docs/api.md#entrevistas) · [Ficha](docs/tasks/FASE-06/F6-T05.md)
+
+### F6-T06 — Documentação e capturas do painel (2026-12-01 UTC)
+
+O README agora mostra Ranking, Candidaturas e Analytics com dados fictícios.
+As imagens vieram do Streamlit em navegador, conectado ao FastAPI e a um
+PostgreSQL temporário. O exemplo de Analytics documenta os denominadores
+das taxas e mostra como interpretar grupos de tamanhos diferentes.
+[Capturas](README.md#capturas-do-painel) · [Exemplo de Analytics](docs/analytics.md#como-ler-os-gráficos)
+
+### F6-GATE — Validação técnica
+
+A revisão `b180010` reúne as seis entregas da fase e atende ao RF-13.
+Os 620 testes locais passaram em PostgreSQL. Na mesma revisão, o CI
+aprovou testes, cobertura e o ciclo da migração de entrevistas. A ficha
+registra as evidências e as etapas de integração em `develop`.
+[Ficha do gate](docs/tasks/FASE-06/F6-GATE.md) · [CI da fase](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/46744282550)

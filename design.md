@@ -40,6 +40,10 @@ Arquitetura: **monólito modular** em Python 3.12+, FastAPI, PostgreSQL, SQLAlch
 └────────────────┘
 ```
 
+O painel Streamlit roda em um processo separado e chama o FastAPI por HTTP.
+Na página de conexão, `GET /health` informa a disponibilidade da API e do
+PostgreSQL. [Execução do painel](README.md#painel-streamlit)
+
 **Regras invioláveis:**
 - Rotas não acessam repositórios diretamente.
 - Serviços não importam FastAPI.

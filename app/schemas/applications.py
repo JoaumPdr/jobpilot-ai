@@ -6,7 +6,7 @@ import uuid
 from datetime import datetime
 from typing import Annotated
 
-from pydantic import AfterValidator, BaseModel, ConfigDict
+from pydantic import AfterValidator, BaseModel, ConfigDict, computed_field
 
 from app.models.application import ApplicationStatus
 
@@ -57,5 +57,26 @@ class ApplicationStatusHistoryRead(BaseModel):
     note: str | None
 
 
-class ApplicationDetail(ApplicationRead):
+class ApplicationJobRead(BaseModel):
+    """Identificação da vaga vinculada para a consulta de candidaturas."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    title: str
+    company: str
+
+
+class ApplicationListItem(ApplicationRead):
+    """Candidatura consultada com identificação da vaga e próximo passo."""
+
+    job: ApplicationJobRead
+
+    @computed_field
+    @property
+    def allowed_next_statuses(self) -> tuple[ApplicationStatus, ...]:
+        """Expõe as opções da mesma regra usada pela operação de escrita."""
+        return self.status.next_statuses()
+
+
+class ApplicationDetail(ApplicationListItem):
     status_history: list[ApplicationStatusHistoryRead]

@@ -104,6 +104,60 @@ uv run uvicorn app.main:app --reload
 # Acessar http://localhost:8000/docs para usar a API
 ```
 
+### Painel Streamlit
+
+Com a API em execução, abra outro terminal na raiz do projeto e inicie o
+painel local.
+
+```bash
+uv run streamlit run streamlit_app.py --server.address 127.0.0.1
+```
+
+Abra `http://127.0.0.1:8501` e selecione **Conexão com a API**. Se a API
+estiver indisponível, confira se o Uvicorn está em execução e clique em
+**Verificar novamente**. Se a API indicar serviço degradado, confira o
+PostgreSQL.
+
+O painel usa `http://127.0.0.1:8000` como URL base da API. Para alterar,
+defina `JOBPILOT_API_URL` no `.env` ou no ambiente do processo, que tem
+precedência. Informe a URL base, como `http://127.0.0.1:9000`.
+
+**Vagas** permite buscar por título, empresa ou descrição e abrir o anúncio.
+Para usar **Ranking** e **Candidaturas**, informe o UUID do perfil na barra
+lateral. O UUID é retornado no [cadastro do candidato](docs/api.md#post-candidates).
+No ranking, selecione uma vaga para ver o cálculo e as evidências. Em
+candidaturas, selecione um registro para ver o histórico e escolha um dos
+próximos status apresentados pela API. [Fluxo de cadastro e candidaturas](#fluxo-da-fase-1)
+
+Na mesma candidatura, a seção **Entrevistas** permite registrar o tipo,
+o horário em UTC, observações e resultado. Selecione um registro para
+editar ou excluir. [Contrato de entrevistas](docs/api.md#entrevistas)
+
+Em **Analytics**, informe o mesmo UUID e, se quiser limitar o período,
+preencha a data inicial, a final ou ambas. O painel mostra o funil, as
+competências mais demandadas e as taxas de resposta, entrevista e oferta
+por fonte, cargo ou competência. [Definições e datas das métricas](docs/analytics.md#período-e-dimensões-do-painel)
+
+#### Capturas do painel
+
+As telas abaixo foram capturadas no painel em execução com dados fictícios.
+
+![Analytics com filtros por data, taxas do funil, demanda por competência e desempenho por fonte](docs/images/dashboard/analytics.png)
+
+<details>
+<summary>Ver a explicação do ranking</summary>
+
+![Ranking com a pontuação de uma vaga e seus requisitos atendidos, ausentes e não confirmados](docs/images/dashboard/ranking.png)
+
+</details>
+
+<details>
+<summary>Ver candidaturas, histórico e entrevista</summary>
+
+![Painel de candidaturas com estados, histórico de transições e dados de uma entrevista técnica](docs/images/dashboard/candidaturas.png)
+
+</details>
+
 ## Fluxo da Fase 1
 
 Com a API em execução, abra [http://localhost:8000/docs](http://localhost:8000/docs).
@@ -310,6 +364,12 @@ simuladas e dados sintéticos.
 uv run pytest tests/integration/test_resume_workflow.py
 ```
 
+## Consultar o funil de candidaturas
+
+No Swagger, execute `GET /analytics/funnel` com o `candidate_id` do perfil.
+A resposta reúne os marcos acumulados e as taxas de resposta, entrevista e
+oferta. [Definições das métricas](docs/analytics.md) · [Contrato HTTP](docs/api.md#analytics)
+
 ## Testes e Qualidade
 
 ```bash
@@ -333,7 +393,7 @@ igual ao banco de desenvolvimento.
 ## Arquitetura Resumida
 
 ```
-Swagger UI → FastAPI
+Swagger UI / Streamlit → FastAPI
                ├─ serviços de perfil, vagas e candidaturas → PostgreSQL
                └─ serviço do pipeline → grafo LangGraph
                                          ├─ importação, filtros e matching → PostgreSQL
@@ -358,6 +418,8 @@ jobpilot-ai/
 │   ├── llm/                # Interface, provedores, prompts, cache
 │   ├── orchestration/      # State, nodes, graph (LangGraph)
 │   └── main.py
+├── dashboard/              # Páginas Streamlit e cliente HTTP da API
+├── streamlit_app.py        # Entrada e navegação do painel
 ├── migrations/             # Alembic
 ├── prompts/                # Prompts versionados
 ├── data/                   # Taxonomia, golden set (anonimizado)

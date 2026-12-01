@@ -896,6 +896,12 @@ A candidatura contém `id`, `candidate_id`, `job_id`, `status`, `notes`,
 `applied_at`, `created_at` e `updated_at`. Para limpar as observações, envie
 `{"notes": null}`. A edição de observações preserva o histórico de status.
 
+Os dois endpoints de consulta também retornam `job` com `title` e
+`company`, inclusive para vagas arquivadas, e
+`allowed_next_statuses` com as transições que o estado atual permite.
+Um estado terminal retorna uma lista vazia. O `PATCH` valida novamente
+a transição com o status atual no banco.
+
 O fluxo principal é `salva` → `planejada` → `aplicada` → `entrevista` → `oferta`.
 De qualquer um desses estados, é possível ir para `rejeitada` ou `encerrada`,
 que são terminais. Ao chegar pela primeira vez a `aplicada`, a API preenche
@@ -911,6 +917,77 @@ sem o novo status retorna `422 invalid_data`.
 ```json
 {"status": "planejada", "transition_note": "Revisar currículo."}
 ```
+
+## Entrevistas
+
+As rotas começam em
+`/candidates/{candidate_id}/applications/{application_id}/interviews`.
+
+| Método e sufixo | Resposta |
+|---|---|
+| `GET` | `200` com a lista ordenada pelo horário agendado. |
+| `POST` | `201` com a entrevista registrada. |
+| `GET /{interview_id}` | `200` com a entrevista. |
+| `PATCH /{interview_id}` | `200` com os campos enviados atualizados. |
+| `DELETE /{interview_id}` | `204`, sem corpo. |
+
+Para registrar, envie `scheduled_at` em ISO 8601 com fuso e `type` com
+texto de até 100 caracteres. `notes` e `outcome` são opcionais. O
+retorno inclui `id` e `application_id` junto com os campos registrados e
+representa `scheduled_at` em UTC.
+
+```json
+{
+  "scheduled_at": "2026-12-03T09:30:00-03:00",
+  "type": "Técnica",
+  "notes": "Revisar Python."
+}
+```
+
+Envie `null` no PATCH para limpar `notes` ou `outcome`. Campos obrigatórios
+nulos, horário sem fuso e tipo vazio retornam `422`. Uma candidatura ou
+entrevista ausente no escopo da rota retorna `404`. O status da
+candidatura é gerenciado pelas [rotas de candidaturas](#candidaturas).
+
+## Analytics
+
+`GET /analytics/funnel?candidate_id=<uuid>` retorna as contagens e taxas
+acumuladas do funil para o candidato informado. Um candidato existente recebe
+`200`, inclusive quando o funil está vazio. Candidato ausente retorna
+`404 not_found`. Identificador omitido ou inválido retorna `422`.
+
+```json
+{
+  "counts": {
+    "saved": 7,
+    "planned": 6,
+    "applied": 5,
+    "responded": 3,
+    "interviewed": 2,
+    "offered": 1
+  },
+  "rates": {
+    "response": 0.6,
+    "interview": 0.4,
+    "offer": 0.2
+  }
+}
+```
+
+Quando `counts.applied` é zero, os três campos em `rates` retornam `null`.
+As fórmulas e os critérios de contagem estão em [Analytics](analytics.md).
+
+`GET /analytics/dashboard?candidate_id=<uuid>&start_date=2026-01-01&end_date=2026-01-31`
+retorna os indicadores do painel para o candidato. Os limites usam
+`AAAA-MM-DD`, são inclusivos em UTC e podem ser omitidos individualmente.
+Um candidato ausente retorna `404`. UUID ou datas inválidas e intervalo
+invertido retornam `422`.
+
+| Campo | Conteúdo |
+|---|---|
+| `funnel` | Mesmo formato de `/analytics/funnel`, para as candidaturas cadastradas no período. |
+| `skill_demand` | Itens com `skill` e `jobs`, ordenados por contagem decrescente e nome no empate. Usa as vagas coletadas no período. |
+| `performance.by_source`, `performance.by_role`, `performance.by_skill` | Grupos com `group`, `counts` e `rates`, calculados sobre as candidaturas cadastradas no período. |
 
 ## Matching
 
