@@ -1,0 +1,31 @@
+# F5-GATE — Validação de saída da Fase 5
+
+## Critérios técnicos
+
+A revisão `8671d1d` de `phase/05-assistente-curriculo` inclui as seis
+tarefas da fase. A base de integração é `develop` em `b2f34aa`.
+[Backlog](../../BACKLOG.md) · [Plano mestre, §11](../../PLANO.md#11-fases-resultados-e-gates-de-saída)
+
+| Critério | Evidência verificada |
+|---|---|
+| RF-12, sugestões com evidência | A API parte da revisão confirmada, confere o ID e a citação literal de cada proposta e apresenta as linhas de origem para revisão. [Geração de sugestões](../../llm-strategy.md#sugestões-de-currículo) · [Teste integrado](../../../tests/integration/test_resume_workflow.py) |
+| Validador anti-invenção ativo | O serviço sinaliza propostas só parcialmente respaldadas. Os testes marcaram as oito alterações sintéticas do conjunto da F5-T03. No fluxo integrado, a API recusa a seleção que acrescenta um fato e conserva o histórico vazio. [Validador](../../../app/services/resume_validation.py) · [Teste da F5-T03](../../../tests/api/test_resume_suggestions_api.py) · [Teste integrado](../../../tests/integration/test_resume_workflow.py) |
+| Aprovação explícita e exportação | Toda versão nasce como rascunho. As decisões preservam o conteúdo e o diff, e o download retorna `409` para rascunhos ou versões rejeitadas. O fluxo integrado verifica os bytes do Markdown após a aprovação. [Testes de versões](../../../tests/api/test_resume_versions_api.py) · [Contrato HTTP](../../api.md#versões-de-currículo) |
+
+Os 589 testes locais passaram em PostgreSQL. Ruff, formatação, OpenAPI,
+tipagem dos módulos de currículo e sincronização do lock também passaram.
+O CI de `8671d1d` registrou 585 testes aprovados e quatro omitidos,
+cobertura de 97,57% em `app` e 96,14% nos serviços, e o ciclo da migração
+`000000000010`. [CI da revisão validada](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/46709899084)
+
+Execução direta com `gpt-6.2-sol` em `high`. O launcher confirmou a
+política Base e o hook passivo do projeto.
+
+## Integração
+
+- [x] Conferir F5-T01 a F5-T06, o RF-12, o bloqueio de fatos novos e a exportação.
+- [ ] Com autorização do JP, abrir o PR de `phase/05-assistente-curriculo` para `develop`.
+- [ ] Mesclar com histórico após o CI verde e conferir o CI em `develop`.
+- [ ] Publicar a tag anotada `fase-05` no merge aprovado e confirmar seu destino no GitHub.
+
+Na verificação inicial, o GitHub ainda não tinha a tag `fase-05`.

@@ -1,5 +1,14 @@
 # Changelog
 
+## [fase-05] — Assistente de currículo
+
+### Adicionado
+
+- Currículo estruturado a partir do texto base, com IDs estáveis, linhas de origem e confirmação explícita da revisão.
+- Sugestões geradas localmente com citação literal e verificação determinística. A criação do rascunho recusa propostas sem respaldo no trecho.
+- Histórico de versões com diff e decisão explícita de aprovar ou rejeitar. A exportação em Markdown entrega o conteúdo armazenado da versão aprovada.
+- Roteiro de uso no Swagger UI e teste integrado em PostgreSQL com provedor simulado. [Roteiro](README.md#revisar-a-estrutura-do-currículo-base) · [Contrato HTTP](docs/api.md#versões-de-currículo)
+
 ## [v0.1.0] — MVP da Fase 4 — 2026-11-27
 
 ### Adicionado

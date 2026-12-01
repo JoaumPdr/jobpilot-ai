@@ -459,6 +459,14 @@ a aprovação explícita. O README reúne os passos no Swagger UI e o comando
 para reproduzir o teste. A suíte passou com 589 testes, 97,57% de cobertura
 na aplicação e 96,14% nos serviços. [Teste de integração](tests/integration/test_resume_workflow.py) · [Roteiro de uso](README.md#revisar-a-estrutura-do-currículo-base) · [Ficha](docs/tasks/FASE-05/F5-T06.md)
 
+### F5-GATE — Validação técnica
+
+Na revisão `8671d1d`, o fluxo valida a evidência das sugestões, bloqueia
+fatos novos antes de materializar a versão e exige aprovação explícita para
+exportar. A suíte local passou com 589 testes em PostgreSQL. O CI da mesma
+revisão aprovou os testes, os limites de cobertura e o ciclo da migração.
+[Ficha do gate](docs/tasks/FASE-05/F5-GATE.md) · [CI da fase](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/46709899084)
+
 ## Fases 6–7
 
 *(A serem preenchidas conforme avanço das fases)*
