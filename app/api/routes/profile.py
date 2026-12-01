@@ -19,6 +19,7 @@ from app.schemas.profile import (
     PreferencesPut,
     PreferencesRead,
 )
+from app.schemas.resume import ResumeConfirmation, ResumeStructure
 
 router = APIRouter(tags=["perfil"])
 
@@ -76,6 +77,26 @@ def delete_candidate(
     """Remove o candidato e seus dependentes (CASCADE)."""
     service.delete_candidate(candidate_id)
     return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+@router.get(
+    "/candidates/{candidate_id}/resume-structure",
+    summary="Mostra a estrutura do currículo para revisão",
+)
+def get_resume_structure(
+    candidate_id: uuid.UUID, service: ProfileServiceDep
+) -> ResumeStructure:
+    return service.get_resume_structure(candidate_id)
+
+
+@router.put(
+    "/candidates/{candidate_id}/resume-structure/confirmation",
+    summary="Confirma a revisão exibida do currículo",
+)
+def confirm_resume_structure(
+    candidate_id: uuid.UUID, payload: ResumeConfirmation, service: ProfileServiceDep
+) -> ResumeStructure:
+    return service.confirm_resume_structure(candidate_id, payload.revision)
 
 
 @router.get(

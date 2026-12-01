@@ -2,7 +2,7 @@
 
 > Estado do esquema criado pelas migrações Alembic. Atualizar sempre que uma
 > migração criar/alterar tabelas (gatilho A.2 do `GUIA_DOCS_E_GIT.md`).
-> Revisado na F4-T05. A revisão Alembic atual é `000000000008`.
+> Revisado na F5-T01. A revisão Alembic atual é `000000000009`.
 
 ## Visão geral
 
@@ -23,9 +23,10 @@
   `000000000003_job_tables.py` (vagas), seguidas por
   `000000000004_application_tables.py` (candidaturas) e
   `000000000005_job_skills.py` (requisitos extraídos),
-  `000000000006_job_matches.py` (resultados de matching) e
-  `000000000007_llm_cache.py` (cache LLM) e `000000000008_pipeline_runs.py`
-  (execuções). Cada revisão tem `upgrade` e `downgrade`.
+  `000000000006_job_matches.py` (resultados de matching),
+  `000000000007_llm_cache.py` (cache LLM), `000000000008_pipeline_runs.py`
+  (execuções) e `000000000009_confirmed_resume_revision.py` (confirmação do
+  currículo base). Cada revisão tem `upgrade` e `downgrade`.
 
 ## Diagrama
 
@@ -60,6 +61,7 @@ erDiagram
         varchar name
         varchar email "único (lower), opcional"
         text resume_text
+        varchar confirmed_resume_revision
         varchar headline
         jsonb education
         jsonb languages
@@ -224,6 +226,7 @@ Perfil principal; no MVP é single-user, mas o esquema já é multiusuário.
 | `name` | `varchar(200)` | obrigatório |
 | `email` | `varchar(320)` | opcional; normalizado (trim + minúsculas) antes de gravar |
 | `resume_text` | `text` | obrigatório |
+| `confirmed_resume_revision` | `varchar(64)` | SHA-256 hexadecimal da revisão confirmada. `NULL` até a confirmação |
 | `headline` | `varchar(200)` | opcional |
 | `education` | `jsonb` | obrigatório, default `[]` |
 | `languages` | `jsonb` | obrigatório, default `[]` |
@@ -233,6 +236,12 @@ Perfil principal; no MVP é single-user, mas o esquema já é multiusuário.
 (`@validates`) e o banco garante a unicidade pelo índice funcional
 `uq_candidates_email_lower` em `lower(email)`. `Joao@email.com` e
 `joao@email.com` colidem. `NULL` é permitido e pode repetir.
+
+A revisão vincula a confirmação ao candidato, ao texto armazenado e à versão
+da conversão. O serviço invalida a confirmação ao editar o texto. A edição e
+a confirmação adquirem o bloqueio da mesma linha para manter a decisão
+consistente em requisições concorrentes. O downgrade de `000000000009` remove
+o registro de confirmação e preserva `resume_text`.
 
 ### `candidate_preferences` (1:1)
 

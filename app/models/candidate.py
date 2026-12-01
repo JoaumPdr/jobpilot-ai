@@ -34,6 +34,7 @@ class Candidate(Base):
     name: Mapped[str] = mapped_column(String(200), nullable=False)
     email: Mapped[str | None] = mapped_column(String(320), nullable=True)
     resume_text: Mapped[str] = mapped_column(Text, nullable=False)
+    confirmed_resume_revision: Mapped[str | None] = mapped_column(String(64))
     headline: Mapped[str | None] = mapped_column(String(200), nullable=True)
 
     # JSONB porque a estrutura interna é validada por Pydantic na camada de

@@ -10,17 +10,17 @@
 
 | Campo | Valor |
 |-------|-------|
-| **Última atualização** | 2026-11-27 (UTC) |
-| **Fase atual** | Fase 4 concluída. O backlog segue com a Fase 5 — Assistente de currículo |
-| **Branch base para retomada** | `develop`, com o F4-GATE integrado |
+| **Última atualização** | 2026-12-01 (UTC) |
+| **Fase atual** | Fase 5 — Assistente de currículo |
+| **Branch base para retomada** | `phase/05-assistente-curriculo`, criada de `develop` em `b2f34aa` |
 | **Última tarefa integrada** | [F4-GATE — integração da Fase 4 e publicação do MVP](tasks/FASE-04/F4-GATE.md) |
-| **Próxima tarefa** | F5-T01 — Currículo estruturado com seções e IDs estáveis |
-| **Estado da próxima tarefa** | A iniciar |
+| **Tarefa atual** | [F5-T01 — Currículo estruturado com seções e IDs estáveis](tasks/FASE-05/F5-T01.md) |
+| **Estado da tarefa** | Implementada e validada localmente em `feat/f5-t01-curriculo-estruturado`. Aguarda o PR e o CI |
 | **Último merge de fase** | `be137b1` em `develop` pelo PR #56. Publicação em `main` no merge `b36000c` pelo PR #57 |
-| **Testes** | **558 testes aprovados** com PostgreSQL. Cobertura de 97,51% em `app` e 96,00% nos serviços. Ruff, formatação e OpenAPI aprovados. Tipagem dos cinco módulos da integração aprovada. O JP aceitou os dois avisos preexistentes de `on_event` em `app/main.py` |
+| **Testes** | **561 testes aprovados** com PostgreSQL. Cobertura de 97,55% em `app` e 96,11% nos serviços. Ruff, formatação, OpenAPI e ciclo da migração `000000000009` aprovados. Diagnósticos preexistentes de tipagem registrados na §5 |
 | **CI da versão** | Aprovado nos dois PRs e nos dois merges. [CI em develop](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919679044) · [CI em main](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919956283) |
 | **Repositório remoto** | `https://github.com/JoaumPdr/jobpilot-ai` |
-| **Sincronização com o remoto** | Merges recebidos por fast-forward. Tags anotadas conferidas no GitHub contra os commits de destino |
+| **Sincronização com o remoto** | Base `develop` conferida em `b2f34aa`. A entrega está em `feat/f5-t01-curriculo-estruturado` com destino a `phase/05-assistente-curriculo` |
 | **Merges confirmados no remoto** | 2026-11-27 às 00h56 UTC em `develop` e às 00h59 UTC em `main` |
 | **PRs da fase e da versão** | [PR #56](https://github.com/JoaumPdr/jobpilot-ai/pull/56) · [PR #57](https://github.com/JoaumPdr/jobpilot-ai/pull/57) |
 | **Tags e release** | [`fase-04`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-04) → `be137b1` · [`v0.1.0` e notas da versão](https://github.com/JoaumPdr/jobpilot-ai/releases/tag/v0.1.0) → `b36000c` |
@@ -28,11 +28,13 @@
 
 ### Próxima ação exata (uma frase, imperativa)
 
-> Na retomada, sincronize `develop`, leia a F5-T01 no backlog e avalie o modelo e o esforço do líder antes de iniciar a Fase 5.
+> Com autorização do JP, abra o PR de `feat/f5-t01-curriculo-estruturado` para `phase/05-assistente-curriculo` e confira o CI antes da integração.
 
 ---
 
 ## 2. O que foi feito na última sessão
+
+- **F5-T01 implementada e validada (2026-12-01 UTC).** A prévia local preserva as linhas originais e identifica cada trecho. A confirmação fica vinculada à revisão exibida e é invalidada ao editar o texto. A suíte passou com 561 testes após o ajuste autorizado no teste histórico do cache. A migração preservou o texto no ciclo de ida e volta. Execução direta com `gpt-6.2-sol` em `high`, política Base e hook passivo confirmados. [Ficha](tasks/FASE-05/F5-T01.md)
 
 - **F4-GATE concluído (2026-11-27 UTC).** As tags anotadas apontam para os merges aprovados em `develop` e `main`. A release do primeiro MVP está disponível com as notas do changelog. [Ficha](tasks/FASE-04/F4-GATE.md) · [Release v0.1.0](https://github.com/JoaumPdr/jobpilot-ai/releases/tag/v0.1.0)
 
@@ -154,7 +156,11 @@
 ## 3. O que falta na tarefa atual (lista concreta)
 
 **Última tarefa integrada.** F4-GATE, PRs #56 e #57. [Ficha de publicação](tasks/FASE-04/F4-GATE.md)
-**Próxima tarefa.** F5-T01, conforme o [backlog](BACKLOG.md).
+**Tarefa atual.** F5-T01, conforme o [backlog](BACKLOG.md) e a [ficha](tasks/FASE-05/F5-T01.md).
+
+- [x] Converter o texto base em seções e trechos rastreáveis.
+- [x] Validar a confirmação explícita, a revisão desatualizada e a migração.
+- [ ] Abrir o PR da F5-T01, verificar o CI e integrar com autorização do JP.
 
 - [x] Integrar a fase em `develop`, conferir o CI e publicar a tag anotada `fase-04`
 - [x] Integrar `develop` em `main`, conferir o CI e publicar a tag anotada e a release `v0.1.0`
@@ -298,8 +304,8 @@
 | 1 — Núcleo sem IA | concluída | `fase-01` (`bbea363`) | PR #26 mesclado com CI verde em `develop` |
 | 2 — Matching | concluída | `fase-02` (`d30f0fc`) | PR #37 mesclado com CI verde em `develop` |
 | 3 — Camada LLM | concluída | `fase-03` (`b7348cc`) | PR #46 mesclado com CI verde em `develop` |
-| 4 — Orquestração (MVP v0.1.0) | em andamento | — | F4-T04 integrada |
-| 5 — Assistente de currículo | não iniciada | — | — |
+| 4 — Orquestração (MVP v0.1.0) | concluída | `fase-04` (`be137b1`) | PR #56 mesclado com CI verde em `develop` |
+| 5 — Assistente de currículo | em andamento | — | F5-T01 validada localmente, com integração pendente |
 | 6 — Dashboard e analytics | não iniciada | — | — |
 | 7 — Hardening e release (v1.0.0) | não iniciada | — | — |
 
@@ -313,6 +319,7 @@
 |------|-----------------------------------|-----------|--------|----------|
 | 2026-11-14 | processo | PRs #5 e #6 foram abertos com base `main` em vez de `develop` (o GitHub mantém `main` como base padrão); corrigido por fast-forward de `develop` até `main`. **Mitigação:** abrir PRs sempre pela URL com base explícita (`/compare/develop...branch`) | F0-GATE | resolvido |
 | 2026-11-14 | dívida | `app/main.py` usa `@app.on_event` (depreciado no FastAPI); migrar para `lifespan` | F1 | aberto |
+| 2026-12-01 | dívida | O `ty` aponta cinco retornos ORM anotados como schemas em `app/api/routes/profile.py` e a anotação `list[Skill]` sombreada pelo método homônimo em `app/repositories/profile.py`. As seis declarações já existiam em `b2f34aa`. O JP autorizou registrar a dívida após a verificação da F5-T01. | F5-T01 | aberto |
 | 2026-11-14 | dívida | `.agents/skills/alethe` versionado (~1,5 MB de assets) infla o repositório; reavaliar se precisa ficar versionado | — | aberto |
 | 2026-11-17 | dívida | `skills.canonical_name` é único case-sensitive no banco; a API compara em minúsculas, mas concorrência ainda pode criar variações de caixa | F2-T01 | aberto |
 | 2026-11-17 | dívida | `CandidateRepository.get` carrega preferências, skills e experiências em toda leitura de candidato; separar consultas se virar gargalo | F1-T03+ | aberto |
@@ -356,6 +363,8 @@
 ---
 
 ## 8. Observações
+
+- **Divergência na retomada da Fase 5:** a tabela da §4 ainda marcava a Fase 4 em andamento na F4-T04. O GitHub confirmou as tags `fase-04` em `be137b1` e `v0.1.0` em `b36000c`. O JP autorizou corrigir a tabela e iniciar a F5-T01 de `develop` sincronizada em `b2f34aa`.
 
 - **Base da Fase 2 (2026-11-23):** a tag `fase-01` continua apontando para o merge do gate em `bbea363`. A ponta de `develop` avançou para `e8d65d2` com o encerramento documental do [PR #27](https://github.com/JoaumPdr/jobpilot-ai/pull/27). Esse merge manteve a F2-T01 como ponto de retomada.
 - **Divergência corrigida em 2026-11-18:** o §1 dizia último commit `396e851` (merge do PR #12) e push às 22:34 UTC; o Git/GitHub mostravam `05f69aa` ("docs(status): encerrar sessao...") com push às 22:35 UTC e CI verde (run `44191524901`). Era só documentação posterior ao merge; campos corrigidos. Nenhuma outra divergência.

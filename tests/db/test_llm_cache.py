@@ -286,7 +286,11 @@ def test_migracao_cache_remove_so_o_cache_e_pode_reaplicar(
         command.upgrade(config, "000000000007")
         assert inspect(test_engine).has_table("llm_cache")
         with sessions() as db:
-            assert db.get(Candidate, candidate_id) is not None
+            # O modelo atual pode mapear colunas criadas após a revisão 007.
+            resume_text = db.scalar(
+                select(Candidate.resume_text).where(Candidate.id == candidate_id)
+            )
+            assert resume_text == "Texto sintético"
     finally:
         command.upgrade(config, "head")
         with sessions.begin() as db:

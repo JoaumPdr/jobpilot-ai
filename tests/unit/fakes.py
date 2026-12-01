@@ -29,7 +29,14 @@ class FakeCandidateRepository:
         self.commits = 0
         self.rollbacks = 0
 
-    def get(self, candidate_id: uuid.UUID) -> Candidate | None:
+    def get(
+        self, candidate_id: uuid.UUID, *, for_update: bool = False
+    ) -> Candidate | None:
+        return self.items.get(candidate_id)
+
+    def get_resume_candidate(
+        self, candidate_id: uuid.UUID, *, for_update: bool = False
+    ) -> Candidate | None:
         return self.items.get(candidate_id)
 
     def get_by_email(self, email: str) -> Candidate | None:
