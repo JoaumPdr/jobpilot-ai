@@ -14,14 +14,14 @@
 | **Fase atual** | Fase 5 — Assistente de currículo |
 | **Branch base para retomada** | `phase/05-assistente-curriculo`, criada de `develop` em `b2f34aa` |
 | **Última tarefa integrada** | [F5-T02 — Gerador de sugestões com vínculo de evidência](tasks/FASE-05/F5-T02.md), em `7d66d19` pelo PR #60 |
-| **Próxima tarefa** | F5-T03 — Validador anti-invenção determinístico |
-| **Estado da próxima tarefa** | A iniciar |
+| **Tarefa atual** | [F5-T03 — Validador anti-invenção determinístico](tasks/FASE-05/F5-T03.md) |
+| **Estado da tarefa** | Implementada e validada localmente em `feat/f5-t03-validador-anti-invencao`. Aguarda PR e CI |
 | **Último merge de fase** | `be137b1` em `develop` pelo PR #56. Publicação em `main` no merge `b36000c` pelo PR #57 |
-| **Testes** | **571 testes aprovados** com PostgreSQL, incluindo dez casos da F5-T02. Cobertura de 97,61% em `app` e 96,33% nos serviços. Ruff, formatação, OpenAPI e tipagem dos novos contratos, serviço e dependências aprovados |
-| **CI da tarefa** | Aprovado na revisão `bb0182c` do PR #60 e no merge `7d66d19`. [CI do PR](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/46696514986) · [CI do merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/46696787383) |
+| **Testes** | **573 testes aprovados** em PostgreSQL. O conjunto sintético marcou 8 de 8 propostas. Cobertura de 97,63% em `app` e 96,37% nos serviços. Ruff, formatação, OpenAPI e tipagem dos módulos alterados aprovados |
+| **CI da tarefa** | A F5-T03 aguarda o PR. A base `75864b5` passou no CI da branch da fase. [CI da base](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/46697197089) |
 | **CI da versão** | Aprovado nos dois PRs e nos dois merges. [CI em develop](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919679044) · [CI em main](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919956283) |
 | **Repositório remoto** | `https://github.com/JoaumPdr/jobpilot-ai` |
-| **Sincronização com o remoto** | `phase/05-assistente-curriculo` recebeu o merge do PR #60 por fast-forward. A branch `feat/f5-t02-sugestoes-curriculo` foi preservada no GitHub |
+| **Sincronização com o remoto** | Base da Fase 5 conferida em `75864b5`. A entrega está em `feat/f5-t03-validador-anti-invencao` com destino a `phase/05-assistente-curriculo` |
 | **Merges confirmados no remoto** | 2026-11-27 às 00h56 UTC em `develop` e às 00h59 UTC em `main` |
 | **PRs da fase e da versão** | [PR #56](https://github.com/JoaumPdr/jobpilot-ai/pull/56) · [PR #57](https://github.com/JoaumPdr/jobpilot-ai/pull/57) |
 | **Tags e release** | [`fase-04`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-04) → `be137b1` · [`v0.1.0` e notas da versão](https://github.com/JoaumPdr/jobpilot-ai/releases/tag/v0.1.0) → `b36000c` |
@@ -29,11 +29,13 @@
 
 ### Próxima ação exata (uma frase, imperativa)
 
-> Sincronize `phase/05-assistente-curriculo`, leia a F5-T03 no backlog e avalie o modelo e o esforço do líder antes de iniciar a tarefa.
+> Com autorização do JP, abra o PR de `feat/f5-t03-validador-anti-invencao` para `phase/05-assistente-curriculo` e confira o CI antes da integração.
 
 ---
 
 ## 2. O que foi feito na última sessão
+
+- **F5-T03 implementada e validada (2026-12-01 UTC).** O fluxo de sugestões passou a devolver a validação da proposta contra o trecho citado. Todas as oito propostas do conjunto sintético foram sinalizadas para revisão. A suíte passou com 573 testes em PostgreSQL. Execução direta com `gpt-6.2-sol` em `high`, política Base e hook passivo confirmados. [Ficha](tasks/FASE-05/F5-T03.md)
 
 - **F5-T02 integrada (2026-12-01 UTC).** O PR #60 foi mesclado com histórico em `7d66d19` às 16h54 UTC. O CI passou no PR e no merge. A retomada segue na F5-T03. [PR #60](https://github.com/JoaumPdr/jobpilot-ai/pull/60)
 
@@ -163,7 +165,11 @@
 ## 3. O que falta na tarefa atual (lista concreta)
 
 **Última tarefa integrada.** F5-T02, PR #60. [Ficha](tasks/FASE-05/F5-T02.md)
-**Próxima tarefa.** F5-T03, conforme o [backlog](BACKLOG.md).
+**Tarefa atual.** F5-T03, conforme o [backlog](BACKLOG.md) e a [ficha](tasks/FASE-05/F5-T03.md).
+
+- [x] Acrescentar a validação determinística ao fluxo de sugestões.
+- [x] Conferir o tratamento de todos os casos sintéticos de invenção.
+- [ ] Abrir o PR da F5-T03, conferir o CI e integrar com autorização do JP.
 
 - [x] Gerar propostas classificadas para uma revisão confirmada.
 - [x] Testar o vínculo literal, as rejeições e as falhas do provedor.
@@ -316,7 +322,7 @@
 | 2 — Matching | concluída | `fase-02` (`d30f0fc`) | PR #37 mesclado com CI verde em `develop` |
 | 3 — Camada LLM | concluída | `fase-03` (`b7348cc`) | PR #46 mesclado com CI verde em `develop` |
 | 4 — Orquestração (MVP v0.1.0) | concluída | `fase-04` (`be137b1`) | PR #56 mesclado com CI verde em `develop` |
-| 5 — Assistente de currículo | em andamento | — | F5-T02 integrada |
+| 5 — Assistente de currículo | em andamento | — | F5-T02 integrada e F5-T03 validada localmente |
 | 6 — Dashboard e analytics | não iniciada | — | — |
 | 7 — Hardening e release (v1.0.0) | não iniciada | — | — |
 

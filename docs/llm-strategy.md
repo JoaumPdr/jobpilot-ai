@@ -92,7 +92,7 @@ currículo base. Use `LLM_PROVIDER=ollama` com um modelo instalado localmente
 e `OLLAMA_NO_CLOUD=1` no servidor. O adaptador usa o endereço de loopback.
 Os testes usam respostas falsas e currículos sintéticos.
 
-O prompt versionado `resume-suggestions-v1` recebe um objeto JSON com as
+O prompt versionado `resume-suggestions-v2` recebe um objeto JSON com as
 seções, os identificadores e os trechos da revisão confirmada. Quando uma
 vaga é selecionada, a entrada inclui seu título e os nomes e tipos dos
 requisitos extraídos. O serviço limita o JSON de entrada a 24.000
@@ -103,4 +103,13 @@ A aplicação valida a resposta completa e monta a evidência a partir do
 currículo armazenado. Uma referência ausente, desconhecida ou divergente
 invalida o resultado inteiro. O texto e a resposta permanecem fora dos
 logs operacionais e as sugestões são devolvidas diretamente à revisão
-humana. [Prompt](../prompts/resume-suggestions-v1.txt) · [API](api.md#post-candidatescandidate_idresume-structuresuggestions)
+humana. [Prompt v2](../prompts/resume-suggestions-v2.txt) · [API](api.md#post-candidatescandidate_idresume-structuresuggestions)
+
+Depois de conferir a citação, o serviço calcula `validation` sem chamar o
+provedor. Reordenação e destaque preservam a evidência quando usam a
+instrução fixa do respectivo tipo. Na reescrita, apenas variações de espaços
+e tabulações no trecho original são aceitas como conteúdo preservado.
+Manter a ordem e a pontuação impede que uma troca de palavras conhecidas
+ou uma alteração de números passe pela regra. Alertas e demais propostas
+recebem `requer_revisao`. O resultado verifica consistência com o
+trecho citado. [Validador](../app/services/resume_validation.py)

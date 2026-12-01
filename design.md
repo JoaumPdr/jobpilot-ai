@@ -137,8 +137,9 @@ exige uma solicitação explícita do usuário à operação de candidaturas.
 
 A API parte da revisão confirmada e pode incluir os requisitos de uma vaga
 cadastrada como contexto. O serviço envia as seções ao provedor local e
-confere a citação e o ID de origem de cada proposta. A resposta é entregue
-para revisão humana. [Contrato da API](docs/api.md#post-candidatescandidate_idresume-structuresuggestions)
+confere a citação e o ID de origem de cada proposta. Uma regra determinística
+verifica a preservação do conteúdo antes de devolver as propostas para
+revisão humana. [Contrato da API](docs/api.md#post-candidatescandidate_idresume-structuresuggestions)
 
 ## 6. Segurança e Privacidade
 
