@@ -467,6 +467,10 @@ exportar. A suíte local passou com 589 testes em PostgreSQL. O CI da mesma
 revisão aprovou os testes, os limites de cobertura e o ciclo da migração.
 [Ficha do gate](docs/tasks/FASE-05/F5-GATE.md) · [CI da fase](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/46709899084)
 
+A Fase 5 foi integrada em `develop` no merge `fefebcc`. O CI aprovou a
+revisão do PR e o merge. A tag anotada `fase-05` foi publicada e seu destino
+foi conferido no GitHub. [PR #65](https://github.com/JoaumPdr/jobpilot-ai/pull/65) · [CI do merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/46714884315) · [Tag `fase-05`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-05)
+
 ## Fases 6–7
 
 *(A serem preenchidas conforme avanço das fases)*

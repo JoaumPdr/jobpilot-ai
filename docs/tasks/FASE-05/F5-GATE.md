@@ -24,8 +24,6 @@ política Base e o hook passivo do projeto.
 ## Integração
 
 - [x] Conferir F5-T01 a F5-T06, o RF-12, o bloqueio de fatos novos e a exportação.
-- [ ] Com autorização do JP, abrir o PR de `phase/05-assistente-curriculo` para `develop`.
-- [ ] Mesclar com histórico após o CI verde e conferir o CI em `develop`.
-- [ ] Publicar a tag anotada `fase-05` no merge aprovado e confirmar seu destino no GitHub.
-
-Na verificação inicial, o GitHub ainda não tinha a tag `fase-05`.
+- [x] Abrir com autorização do JP o PR #65 para `develop` e conferir o CI da revisão `4848486`. [PR #65](https://github.com/JoaumPdr/jobpilot-ai/pull/65) · [CI do PR](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/46714618988)
+- [x] Mesclar com histórico em `fefebcc` em 1º de dezembro de 2026 às 18h27 UTC, após o CI verde. O CI do merge confirmou testes, cobertura e migração. [CI em develop](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/46714884315)
+- [x] Publicar a tag anotada `fase-05` (objeto `e65a365`). O GitHub confirmou o destino `fefebcc`. [Tag publicada](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-05)

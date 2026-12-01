@@ -28,6 +28,8 @@ LLM é opcional. O MVP corresponde à versão `v0.1.0`.
 
 **Fase 3 — Camada LLM** concluída e integrada em `develop`. O serviço Python gera análises opcionais com evidências verificadas e cache em PostgreSQL. O matching determinístico continua como padrão. [Uso da análise](#fluxo-da-fase-3) · [Comparação no golden set](docs/evaluation.md#avaliação-com-llm) · [Marco `fase-03`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-03)
 
+**Fase 5 — Assistente de currículo** concluída e integrada em `develop`. A API gera sugestões com evidência e permite revisar, aprovar e exportar versões em Markdown. [Roteiro de currículo](#revisar-a-estrutura-do-currículo-base) · [Marco `fase-05`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-05)
+
 ### Roadmap
 
 - [x] Fase 0: Fundação (repo, CI, Docker, FastAPI `/health`, Alembic, docs-base)
@@ -35,7 +37,7 @@ LLM é opcional. O MVP corresponde à versão `v0.1.0`.
 - [x] Fase 2: Matching (taxonomia, extração, score explicável, golden set)
 - [x] Fase 3: Camada LLM (provedor abstrato, cache, análise validada)
 - [x] Fase 4: Orquestração (LangGraph pipeline) → **MVP v0.1.0**
-- [ ] Fase 5: Assistente de currículo → v0.2.0
+- [x] Fase 5: Assistente de currículo · marco `fase-05` · versão prevista `v0.2.0`
 - [ ] Fase 6: Dashboard e analytics → v0.3.0
 - [ ] Fase 7: Hardening e release → **v1.0.0** com distribuição local por Docker Compose, interface no navegador, configuração documentada, dados persistentes e backup/restauração testados em instalação limpa
 
@@ -273,8 +275,8 @@ que falharam. [Configuração do provedor](#provedor-llm-opcional) · [Contrato 
 
 ## Revisar a estrutura do currículo base
 
-Na branch da Fase 5, aplique as migrações e abra o Swagger UI local para
-seguir o fluxo com um perfil fictício.
+Em `develop` ou no marco `fase-05`, aplique as migrações e abra o Swagger
+UI local para seguir o fluxo com um perfil fictício.
 
 1. Cadastre um perfil em `POST /candidates` com
    `{"name":"Perfil sintético","resume_text":"## Experiência\n- Automatizei rotinas com Python."}`

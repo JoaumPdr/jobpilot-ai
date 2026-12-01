@@ -132,7 +132,7 @@
 | [x] [F5-T04](tasks/FASE-05/F5-T04.md) | **Revisão e aprovação** (rascunho → aprovada/rejeitada), diff e versões (`resume_versions`) | F5-T03 | Nada é aprovado sem ação explícita; histórico de versões preservado |
 | [x] F5-T05 | **Exportação** de versões aprovadas (Markdown; PDF/DOCX opcional) | F5-T04 | Impossível exportar versão não aprovada (teste) |
 | [x] [F5-T06](tasks/FASE-05/F5-T06.md) | Testes e docs da fase | F5-T05 | `RELATORIO.md`, README, `llm-strategy.md` atualizados |
-| [ ] [F5-GATE](tasks/FASE-05/F5-GATE.md) | Gate da fase | todas | RF-12; validador anti-invenção ativo → `develop`, tag `fase-05` |
+| [x] [F5-GATE](tasks/FASE-05/F5-GATE.md) | Gate da fase | todas | RF-12; validador anti-invenção ativo → `develop`, tag `fase-05` |
 
 ---
 
