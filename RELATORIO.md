@@ -499,3 +499,12 @@ de candidaturas identifica a vaga e expõe as próximas transições da mesma
 regra validada no `PATCH`. Os testes do painel exercitam os endpoints reais
 no PostgreSQL de teste, inclusive a recusa após uma alteração concorrente.
 [Ficha](docs/tasks/FASE-06/F6-T03.md)
+
+### F6-T04 — Analytics no painel (2026-12-01 UTC)
+
+A API agrupa as taxas de resposta, entrevista e oferta por fonte, cargo
+e competência. A seleção por data de cadastro preserva os desfechos
+posteriores das candidaturas, conforme definição aprovada pelo JP. A
+demanda é apurada por data de coleta. Os gráficos e os filtros foram
+validados com dados do PostgreSQL de teste.
+[Definições](docs/analytics.md) · [Ficha](docs/tasks/FASE-06/F6-T04.md)
