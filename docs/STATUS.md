@@ -12,27 +12,31 @@
 |-------|-------|
 | **Última atualização** | 2026-12-01 (UTC) |
 | **Fase atual** | Fase 6 — Dashboard e analytics, em andamento |
-| **Branch base para retomada** | `docs/f6-t06-capturas-dashboard`, criada de `phase/06-dashboard` em `5e7e983` |
-| **Última tarefa integrada** | [F6-T05 — Registro e visualização de entrevistas](tasks/FASE-06/F6-T05.md), em `4bd751e` pelo PR #71 |
-| **Tarefa atual** | [F6-T06 — Documentação e capturas de tela do painel](tasks/FASE-06/F6-T06.md) |
-| **Estado da tarefa atual** | Documentação e capturas prontas para integração |
+| **Branch base para retomada** | `phase/06-dashboard` |
+| **Última tarefa integrada** | [F6-T06 — Documentação e capturas de tela do painel](tasks/FASE-06/F6-T06.md), em `6c8f5e8` pelo PR #72 |
+| **Próxima tarefa** | F6-GATE — Validação de saída da Fase 6 |
+| **Estado da próxima tarefa** | A iniciar |
 | **Último merge de fase** | `fefebcc` em `develop` pelo PR #65 |
 | **Testes** | **620 testes aprovados**, incluindo nove novos casos de entrevistas. Ruff, formatação, tipagem, OpenAPI e lock aprovados |
-| **CI da última tarefa** | Aprovado na revisão `7a3c9d2` e no merge `4bd751e`. [CI do PR](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/46741290597) · [CI do merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/46741608500) |
+| **CI da última tarefa** | Aprovado na revisão `959b8e4` e no merge `6c8f5e8`. [CI do PR](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/46743625786) · [CI do merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/46743908011) |
 | **CI do MVP v0.1.0** | [CI em develop](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919679044) · [CI em main](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919956283) |
 | **Repositório remoto** | `https://github.com/JoaumPdr/jobpilot-ai` |
-| **Sincronização com o remoto** | Publicação da tarefa em `origin/docs/f6-t06-capturas-dashboard`, com destino `origin/phase/06-dashboard` |
+| **Sincronização com o remoto** | A branch da fase recebeu o merge do PR #72 por fast-forward e é a base da retomada |
 | **Último merge de fase no remoto** | Fase 5, em 2026-12-01 às 18h27 UTC em `develop`. [PR #65](https://github.com/JoaumPdr/jobpilot-ai/pull/65) |
 | **Tags e release** | [`fase-05`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-05) → `fefebcc` · [MVP `v0.1.0`](https://github.com/JoaumPdr/jobpilot-ai/releases/tag/v0.1.0) → `b36000c` |
-| **GitHub** | A integração do PR #71 usou `gh` autenticado devido à restrição de permissão do conector constatada no PR #67 |
+| **GitHub** | A integração do PR #72 usou `gh` autenticado devido à restrição de permissão do conector constatada no PR #67 |
 
 ### Próxima ação exata (uma frase, imperativa)
 
-> Com autorização, abra o PR de `docs/f6-t06-capturas-dashboard` para `phase/06-dashboard` e confira o CI antes do merge com histórico.
+> Sincronize `phase/06-dashboard`, leia o F6-GATE no backlog e avalie o modelo e o esforço do líder antes de iniciar o gate.
 
 ---
 
 ## 2. O que foi feito na última sessão
+
+- **F6-T06 integrada (2026-12-01 UTC).** O PR #72 foi mesclado com histórico
+  em `6c8f5e8` às 20h59 UTC. O CI passou no PR e no merge.
+  [PR #72](https://github.com/JoaumPdr/jobpilot-ai/pull/72) · [CI do merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/46743908011)
 
 - **F6-T06 documentada (2026-12-01 UTC).** README ilustrado com as telas
   reais de Ranking, Candidaturas e Analytics usando dados fictícios.
@@ -236,12 +240,12 @@
 
 ## 3. O que falta na tarefa atual (lista concreta)
 
-**Última tarefa integrada.** F6-T05, PR #71. [Ficha](tasks/FASE-06/F6-T05.md)
-**Tarefa atual.** [F6-T06](tasks/FASE-06/F6-T06.md).
+**Última tarefa integrada.** F6-T06, PR #72. [Ficha](tasks/FASE-06/F6-T06.md)
+**Próxima tarefa.** F6-GATE, conforme o [backlog](BACKLOG.md).
 
 - [x] Capturar e conferir as telas reais com dados fictícios.
 - [x] Atualizar o README, `analytics.md` e o relatório técnico.
-- [ ] Abrir o PR e integrar na branch da fase após CI verde.
+- [x] Abrir o PR e integrar na branch da fase após CI verde.
 
 - [x] Criar a tabela de entrevistas e verificar o downgrade e o upgrade.
 - [x] Registrar, consultar, editar e excluir entrevistas pelo painel e pela API.
@@ -434,7 +438,7 @@
 | 3 — Camada LLM | concluída | `fase-03` (`b7348cc`) | PR #46 mesclado com CI verde em `develop` |
 | 4 — Orquestração (MVP v0.1.0) | concluída | `fase-04` (`be137b1`) | PR #56 mesclado com CI verde em `develop` |
 | 5 — Assistente de currículo | concluída | `fase-05` (`fefebcc`) | PR #65 mesclado com CI verde em `develop` |
-| 6 — Dashboard e analytics | em andamento na F6-T06 | — | — |
+| 6 — Dashboard e analytics | gate pendente | — | — |
 | 7 — Hardening e release (v1.0.0) | não iniciada | — | — |
 
 *(Estados: não iniciada · em andamento · gate pendente · concluída)*
