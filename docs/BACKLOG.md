@@ -128,7 +128,7 @@
 |----|--------|-----------|------------------------|
 | [x] [F5-T01](tasks/FASE-05/F5-T01.md) | **Currículo estruturado** com seções e IDs estáveis + conversão do texto base (com revisão humana) | F4-GATE | Cada trecho tem ID rastreável; usuário confirma a estrutura |
 | [x] [F5-T02](tasks/FASE-05/F5-T02.md) | **Gerador de sugestões** com vínculo de evidência (cada sugestão aponta para o trecho original) e classificação (reordenar, reescrever, destacar, *não comprovado*) | F5-T01 | Sugestão sem evidência é rejeitada; tipos de sugestão documentados |
-| [ ] [F5-T03](tasks/FASE-05/F5-T03.md) | **Validador anti-invenção** determinístico (empresas, datas, números, tecnologias, cargos ausentes do original) | F5-T02 | Teste com conjunto de "alucinações plantadas" é 100% bloqueado ou marcado |
+| [x] [F5-T03](tasks/FASE-05/F5-T03.md) | **Validador anti-invenção** determinístico (empresas, datas, números, tecnologias, cargos ausentes do original) | F5-T02 | Teste com conjunto de "alucinações plantadas" é 100% bloqueado ou marcado |
 | [ ] F5-T04 | **Revisão e aprovação** (rascunho → aprovada/rejeitada), diff e versões (`resume_versions`) | F5-T03 | Nada é aprovado sem ação explícita; histórico de versões preservado |
 | [ ] F5-T05 | **Exportação** de versões aprovadas (Markdown; PDF/DOCX opcional) | F5-T04 | Impossível exportar versão não aprovada (teste) |
 | [ ] F5-T06 | Testes e docs da fase | F5-T05 | `RELATORIO.md`, README, `llm-strategy.md` atualizados |
