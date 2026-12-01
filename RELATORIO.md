@@ -516,3 +516,11 @@ horários com fuso e devolve UTC. O painel permite registrar, consultar,
 editar e excluir entrevistas pela API. Os testes conferiram o vínculo
 no PostgreSQL, a exclusão em cascata e o ciclo de reversão da migração.
 [Contrato HTTP](docs/api.md#entrevistas) · [Ficha](docs/tasks/FASE-06/F6-T05.md)
+
+### F6-T06 — Documentação e capturas do painel (2026-12-01 UTC)
+
+O README agora mostra Ranking, Candidaturas e Analytics com dados fictícios.
+As imagens vieram do Streamlit em navegador, conectado ao FastAPI e a um
+PostgreSQL temporário. O exemplo de Analytics documenta os denominadores
+das taxas e mostra como interpretar grupos de tamanhos diferentes.
+[Capturas](README.md#capturas-do-painel) · [Exemplo de Analytics](docs/analytics.md#como-ler-os-gráficos)

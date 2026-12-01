@@ -138,6 +138,26 @@ preencha a data inicial, a final ou ambas. O painel mostra o funil, as
 competências mais demandadas e as taxas de resposta, entrevista e oferta
 por fonte, cargo ou competência. [Definições e datas das métricas](docs/analytics.md#período-e-dimensões-do-painel)
 
+#### Capturas do painel
+
+As telas abaixo foram capturadas no painel em execução com dados fictícios.
+
+![Analytics com filtros por data, taxas do funil, demanda por competência e desempenho por fonte](docs/images/dashboard/analytics.png)
+
+<details>
+<summary>Ver a explicação do ranking</summary>
+
+![Ranking com a pontuação de uma vaga e seus requisitos atendidos, ausentes e não confirmados](docs/images/dashboard/ranking.png)
+
+</details>
+
+<details>
+<summary>Ver candidaturas, histórico e entrevista</summary>
+
+![Painel de candidaturas com estados, histórico de transições e dados de uma entrevista técnica](docs/images/dashboard/candidaturas.png)
+
+</details>
+
 ## Fluxo da Fase 1
 
 Com a API em execução, abra [http://localhost:8000/docs](http://localhost:8000/docs).
