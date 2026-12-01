@@ -11,7 +11,7 @@ import uuid
 
 from fastapi import APIRouter, Response, status
 
-from app.api.dependencies import ProfileServiceDep
+from app.api.dependencies import ProfileServiceDep, ResumeSuggestionServiceDep
 from app.schemas.profile import (
     CandidateCreate,
     CandidateRead,
@@ -19,7 +19,12 @@ from app.schemas.profile import (
     PreferencesPut,
     PreferencesRead,
 )
-from app.schemas.resume import ResumeConfirmation, ResumeStructure
+from app.schemas.resume import (
+    ResumeConfirmation,
+    ResumeStructure,
+    ResumeSuggestionRequest,
+    ResumeSuggestions,
+)
 
 router = APIRouter(tags=["perfil"])
 
@@ -97,6 +102,18 @@ def confirm_resume_structure(
     candidate_id: uuid.UUID, payload: ResumeConfirmation, service: ProfileServiceDep
 ) -> ResumeStructure:
     return service.confirm_resume_structure(candidate_id, payload.revision)
+
+
+@router.post(
+    "/candidates/{candidate_id}/resume-structure/suggestions",
+    summary="Gera sugestões vinculadas ao currículo confirmado",
+)
+def generate_resume_suggestions(
+    candidate_id: uuid.UUID,
+    payload: ResumeSuggestionRequest,
+    service: ResumeSuggestionServiceDep,
+) -> ResumeSuggestions:
+    return service.generate(candidate_id, payload)
 
 
 @router.get(
