@@ -4,7 +4,7 @@ import re
 
 from app.schemas.resume import (
     ResumeExcerpt,
-    ResumeSuggestionDraft,
+    ResumeSuggestionSelection,
     ResumeSuggestionType,
     ResumeSuggestionValidation,
 )
@@ -17,7 +17,7 @@ _HORIZONTAL_SPACING = re.compile(r"[ \t]+")
 
 
 def assess_resume_suggestion(
-    draft: ResumeSuggestionDraft, evidence: ResumeExcerpt
+    draft: ResumeSuggestionSelection, evidence: ResumeExcerpt
 ) -> ResumeSuggestionValidation:
     """Reconhece alterações mecânicas e sinaliza todo conteúdo livre."""
     if draft.type is ResumeSuggestionType.REWRITE:

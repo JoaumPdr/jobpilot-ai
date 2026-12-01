@@ -287,6 +287,13 @@ A resposta marca com `requer_revisao` as propostas cujo conteúdo precisa
 ser conferido pelo usuário.
 [Configuração e evidências](docs/llm-strategy.md#sugestões-de-currículo)
 
+Para guardar um rascunho, envie a revisão confirmada e as propostas
+selecionadas para `POST /candidates/{candidate_id}/resume-versions`.
+Confira o conteúdo e o diff retornados. Use
+`PUT /candidates/{candidate_id}/resume-versions/{version_id}/decision` para
+aprovar ou rejeitar explicitamente aquela versão. O histórico fica
+disponível na consulta de versões. [Campos e exemplos](docs/api.md#versões-de-currículo)
+
 ## Testes e Qualidade
 
 ```bash
