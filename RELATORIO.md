@@ -532,3 +532,7 @@ Os 620 testes locais passaram em PostgreSQL. Na mesma revisão, o CI
 aprovou testes, cobertura e o ciclo da migração de entrevistas. A ficha
 registra as evidências e as etapas de integração em `develop`.
 [Ficha do gate](docs/tasks/FASE-06/F6-GATE.md) · [CI da fase](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/46744282550)
+
+A Fase 6 foi integrada em `develop` no merge `1ca8b93`. O CI aprovou
+o PR e o merge, que recebeu a tag anotada `fase-06`.
+[PR #73](https://github.com/JoaumPdr/jobpilot-ai/pull/73) · [CI do merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/46746111242) · [Tag `fase-06`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-06)

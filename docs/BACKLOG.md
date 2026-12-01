@@ -146,7 +146,7 @@
 | [x] F6-T04 | **Analytics**: funil, competências mais demandadas, desempenho por fonte/cargo/competência | F6-T03 | Gráficos com dados reais do banco de teste; filtros por período |
 | [x] F6-T05 | **Entrevistas** (`interviews`) — registro e visualização | F6-T03 | CRUD básico; ligadas à candidatura |
 | [x] F6-T06 | Docs: capturas de tela no README, `analytics.md`, `RELATORIO.md` | F6-T04 | README ilustrado e atualizado |
-| [ ] F6-GATE | Gate da fase | todas | RF-13; métricas documentadas → `develop`, tag `fase-06` |
+| [x] F6-GATE | Gate da fase | todas | RF-13; métricas documentadas → `develop`, tag `fase-06` |
 
 ---
 

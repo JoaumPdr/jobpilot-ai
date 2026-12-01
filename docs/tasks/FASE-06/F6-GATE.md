@@ -25,6 +25,6 @@ o perfil Base e o hook passivo do projeto.
 ## Integração
 
 - [x] Conferir as seis entregas da fase, o RF-13 e as definições das métricas.
-- [ ] Abrir com autorização o PR de `phase/06-dashboard` para `develop`.
-- [ ] Mesclar com histórico após o CI verde, e conferir o CI no merge.
-- [ ] Publicar a tag anotada `fase-06` no merge aprovado.
+- [x] Abrir com autorização o PR #73 de `phase/06-dashboard` para `develop`. [PR #73](https://github.com/JoaumPdr/jobpilot-ai/pull/73) · [CI do PR](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/46745780666)
+- [x] Mesclar com histórico em `1ca8b93` em 2026-12-01 às 21h11 UTC após CI verde. [CI em develop](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/46746111242)
+- [x] Publicar a tag anotada `fase-06` (objeto `6540a82`) com destino em `1ca8b93`, confirmado no GitHub. [Tag publicada](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-06)

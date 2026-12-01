@@ -30,6 +30,8 @@ LLM é opcional. O MVP corresponde à versão `v0.1.0`.
 
 **Fase 5 — Assistente de currículo** concluída e integrada em `develop`. A API gera sugestões com evidência e permite revisar, aprovar e exportar versões em Markdown. [Roteiro de currículo](#revisar-a-estrutura-do-currículo-base) · [Marco `fase-05`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-05)
 
+**Fase 6 — Dashboard e analytics** concluída e integrada em `develop`. O painel reúne vagas, ranking, candidaturas, entrevistas e métricas de funil. [Execução e capturas](#painel-streamlit) · [Marco `fase-06`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-06)
+
 ### Roadmap
 
 - [x] Fase 0: Fundação (repo, CI, Docker, FastAPI `/health`, Alembic, docs-base)
@@ -38,7 +40,7 @@ LLM é opcional. O MVP corresponde à versão `v0.1.0`.
 - [x] Fase 3: Camada LLM (provedor abstrato, cache, análise validada)
 - [x] Fase 4: Orquestração (LangGraph pipeline) → **MVP v0.1.0**
 - [x] Fase 5: Assistente de currículo · marco `fase-05` · versão prevista `v0.2.0`
-- [ ] Fase 6: Dashboard e analytics → v0.3.0
+- [x] Fase 6: Dashboard e analytics · marco `fase-06` · versão prevista `v0.3.0`
 - [ ] Fase 7: Hardening e release → **v1.0.0** com distribuição local por Docker Compose, interface no navegador, configuração documentada, dados persistentes e backup/restauração testados em instalação limpa
 
 ## Pré-requisitos
