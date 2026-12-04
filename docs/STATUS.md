@@ -13,26 +13,28 @@
 | **Última atualização** | 2026-12-04 (UTC) |
 | **Fase atual** | Fase 7 — Hardening e release |
 | **Branch base para retomada** | `phase/07-hardening-release`, criada de `develop` em `b83ca6b` |
-| **Última tarefa integrada** | [F6-GATE — Validação de saída da Fase 6](tasks/FASE-06/F6-GATE.md), em `1ca8b93` pelo PR #73 |
-| **Próxima tarefa** | F7-T01 — Revisão de segurança e privacidade |
-| **Estado da próxima tarefa** | Validação local concluída. Integração da F7-T01 em andamento |
+| **Última tarefa integrada** | [F7-T01 — Revisão de segurança e privacidade](tasks/FASE-07/F7-T01.md), em `951f035` pelo PR #75 |
+| **Próxima tarefa** | F7-T02 — Desempenho |
+| **Estado da próxima tarefa** | A iniciar |
 | **Último merge de fase** | `1ca8b93` em `develop` pelo PR #73 |
 | **Testes** | **625 testes aprovados** em PostgreSQL na F7-T01 |
-| **CI da tarefa** | Pendente de integração da F7-T01 |
+| **CI da tarefa** | Aprovado na revisão `5b8aed2` e no merge `951f035`. [CI do PR](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47449126486) · [CI do merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47449371066) |
 | **CI do MVP v0.1.0** | [CI em develop](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919679044) · [CI em main](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919956283) |
 | **Repositório remoto** | `https://github.com/JoaumPdr/jobpilot-ai` |
-| **Sincronização com o remoto** | A fase partiu de `develop` sincronizada após o PR #74 |
+| **Sincronização com o remoto** | A branch local `phase/07-hardening-release` recebeu por fast-forward o merge do PR #75 |
 | **Último merge de fase no remoto** | Fase 6, em 2026-12-01 às 21h11 UTC em `develop`. [PR #73](https://github.com/JoaumPdr/jobpilot-ai/pull/73) |
 | **Tags e release** | [`fase-06`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-06) → `1ca8b93` · [`fase-05`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-05) → `fefebcc` · [MVP `v0.1.0`](https://github.com/JoaumPdr/jobpilot-ai/releases/tag/v0.1.0) → `b36000c` |
-| **GitHub** | A integração do PR #73 usou `gh` autenticado devido à restrição de permissão do conector constatada no PR #67 |
+| **GitHub** | O conector retornou HTTP 403 na abertura do PR #75. O JP autorizou usar `gh` autenticado para o PR, o CI e a integração |
 
 ### Próxima ação exata (uma frase, imperativa)
 
-> Confira o CI da F7-T01 e integre a tarefa em `phase/07-hardening-release` após aprovação.
+> Sincronize `phase/07-hardening-release`, leia a F7-T02 no backlog e avalie o modelo e o esforço do líder antes de iniciar a tarefa.
 
 ---
 
 ## 2. O que foi feito na última sessão
+
+- **F7-T01 integrada.** O PR #75 foi mesclado na branch da fase em 4 de dezembro de 2026 às 23h46 UTC. O CI passou no PR e no merge. [PR #75](https://github.com/JoaumPdr/jobpilot-ai/pull/75)
 
 - **F7-T01 validada localmente.** A suíte passou com 625 testes. O JP confirmou a visibilidade pública do repositório e autorizou publicar a tarefa. [Checklist](security.md) · [Ficha](tasks/FASE-07/F7-T01.md) · [ADR 0009](adr/0009-sincronizacao-github.md)
 
@@ -253,8 +255,8 @@
 
 ## 3. O que falta na tarefa atual (lista concreta)
 
-**Última tarefa integrada.** F6-GATE, PR #73. [Ficha](tasks/FASE-06/F6-GATE.md)
-**Próxima tarefa.** F7-T01, conforme o [backlog](BACKLOG.md).
+**Última tarefa integrada.** F7-T01, PR #75. [Ficha](tasks/FASE-07/F7-T01.md)
+**Próxima tarefa.** F7-T02, conforme o [backlog](BACKLOG.md).
 
 - [x] Conferir o RF-13, as seis entregas e a documentação das métricas.
 - [x] Registrar o gate, a suíte e a evidência do CI da fase.
