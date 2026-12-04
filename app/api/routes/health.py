@@ -45,11 +45,11 @@ def _check_database() -> dict[str, Any]:
         conn = connect(_psycopg_url(settings.database_url), connect_timeout=2)
         conn.close()
         return {"status": "healthy"}
-    except OperationalError as exc:
-        logger.warning("database_unavailable", error=str(exc))
+    except OperationalError:
+        logger.warning("database_unavailable")
         return {"status": "unhealthy", "error": "database_connection_failed"}
     except Exception as exc:  # noqa: BLE001 - qualquer falha de conexão é reportada
-        logger.warning("database_unexpected_error", error=str(exc))
+        logger.warning("database_unexpected_error", error_type=type(exc).__name__)
         return {"status": "unhealthy", "error": "unexpected_error"}
 
 

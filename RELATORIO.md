@@ -536,3 +536,12 @@ registra as evidências e as etapas de integração em `develop`.
 A Fase 6 foi integrada em `develop` no merge `1ca8b93`. O CI aprovou
 o PR e o merge, que recebeu a tag anotada `fase-06`.
 [PR #73](https://github.com/JoaumPdr/jobpilot-ai/pull/73) · [CI do merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/46746111242) · [Tag `fase-06`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-06)
+
+## Fase 7 — Hardening e release
+
+### F7-T01 — Revisão de segurança e privacidade
+
+As rotas CSV passaram a limitar o corpo antes de interpretar o multipart.
+A API recusa origens externas e omite mensagens de exceções e URLs dos logs de acesso.
+A revisão dos 93 pacotes do lock e a varredura de segredos no histórico foram concluídas.
+Os 625 testes passaram em PostgreSQL. [Checklist e evidências](docs/security.md)

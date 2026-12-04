@@ -9,10 +9,12 @@ formato único (JSON com `error`, `message` e `request_id`).
 from __future__ import annotations
 
 import uuid
+from collections.abc import Awaitable, Callable
 
 import structlog
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
+from starlette.responses import Response
 
 from app.api.routes import (
     analytics,
@@ -27,6 +29,7 @@ from app.api.routes import (
     resume_versions,
     skills,
 )
+from app.api.upload_limits import CsvUploadLimit
 from app.core.config import settings
 from app.core.errors import register_exception_handlers
 from app.core.logging import configure_logging, get_logger
@@ -54,10 +57,13 @@ app.include_router(analytics.router)
 app.include_router(matching.router, prefix="")
 app.include_router(pipeline.router)
 app.include_router(resume_versions.router)
+app.add_middleware(CsvUploadLimit)
 
 
 @app.middleware("http")
-async def request_id_middleware(request: Request, call_next):
+async def request_id_middleware(
+    request: Request, call_next: Callable[[Request], Awaitable[Response]]
+) -> Response:
     """Injeta um `request_id` único em cada requisição e nos logs estruturados.
 
     O `request_id` é gerado automaticamente, salvo nos `contextvars` do structlog
@@ -75,43 +81,35 @@ async def request_id_middleware(request: Request, call_next):
     structlog.contextvars.bind_contextvars(request_id=request_id)
 
     try:
-        response = await call_next(request)
+        origin = request.headers.get("origin")
+        if origin is not None and origin != str(request.base_url.replace(path="")):
+            response = JSONResponse(
+                status_code=403,
+                content={
+                    "error": "forbidden",
+                    "message": "Origem não permitida.",
+                    "request_id": request_id,
+                },
+            )
+        else:
+            response = await call_next(request)
+    except Exception as exc:  # noqa: BLE001 - última barreira contra dados privados nos logs
+        # Dentro da middleware o servidor recebe a resposta, sem imprimir
+        # exceções que podem incluir parâmetros SQL ou conteúdo do currículo.
+        logger.error("unhandled_exception", error_type=type(exc).__name__)
+        response = JSONResponse(
+            status_code=500,
+            content={
+                "error": "internal_server_error",
+                "message": "Ocorreu um erro inesperado. Tente novamente mais tarde.",
+                "request_id": request_id,
+            },
+        )
     finally:
         structlog.contextvars.clear_contextvars()
 
     response.headers["X-Request-ID"] = request_id
     return response
-
-
-@app.exception_handler(Exception)
-async def global_exception_handler(request: Request, exc: Exception):
-    """Handler global de exceções para formato de erro único.
-
-    Qualquer exceção não tratada retorna HTTP 500 com corpo JSON padronizado,
-    incluindo o `request_id` para correlação com os logs.
-
-    Args:
-        request: Requisição que gerou a exceção.
-        exc: Exceção capturada.
-
-    Returns:
-        Resposta JSON com formato de erro padronizado.
-    """
-    request_id = structlog.contextvars.get_contextvars().get("request_id", "unknown")
-    logger.exception(
-        "unhandled_exception",
-        error_type=type(exc).__name__,
-        error_message=str(exc),
-        path=request.url.path,
-    )
-    return JSONResponse(
-        status_code=500,
-        content={
-            "error": "internal_server_error",
-            "message": "Ocorreu um erro inesperado. Tente novamente mais tarde.",
-            "request_id": request_id,
-        },
-    )
 
 
 @app.on_event("startup")

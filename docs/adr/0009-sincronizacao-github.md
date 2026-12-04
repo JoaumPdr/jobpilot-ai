@@ -6,7 +6,9 @@
 O projeto precisa de um repositório remoto para backup, colaboração e CI. É necessário definir a estratégia de sincronização com o GitHub.
 
 ## Decisão
-O repositório remoto no GitHub (`JoaumPdr/jobpilot-ai`, privado) é o **backup e a fonte da verdade** do projeto. Operado pelo MCP do GitHub no VS Code (repositório, branches, PRs, CI) e pelo git local (commits e push). Push após cada commit significativo; nenhum trabalho confirmado fica só local; sem force push em branches compartilhadas; tags publicadas no remoto.
+O repositório remoto no GitHub (`JoaumPdr/jobpilot-ai`) é o **backup e a fonte da verdade** do projeto. Operado pelo MCP do GitHub no VS Code (repositório, branches, PRs, CI) e pelo git local (commits e push). Push após cada commit significativo; nenhum trabalho confirmado fica só local; sem force push em branches compartilhadas; tags publicadas no remoto.
+
+O projeto começou em um repositório privado. Em 4 de dezembro de 2026, o JP confirmou que a visibilidade pública observada no GitHub era intencional e autorizou publicar a F7-T01 nesse repositório. [Revisão de segurança e privacidade](../security.md)
 
 ## Alternativas consideradas
 - **Git local apenas:** Sem backup, sem CI, sem possibilidade de colaboração.

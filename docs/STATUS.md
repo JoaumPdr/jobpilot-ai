@@ -10,29 +10,31 @@
 
 | Campo | Valor |
 |-------|-------|
-| **Última atualização** | 2026-12-01 (UTC) |
-| **Fase atual** | Fase 6 concluída. O backlog segue com a Fase 7 — Hardening e release |
-| **Branch base para retomada** | `develop`, com o F6-GATE integrado |
+| **Última atualização** | 2026-12-04 (UTC) |
+| **Fase atual** | Fase 7 — Hardening e release |
+| **Branch base para retomada** | `phase/07-hardening-release`, criada de `develop` em `b83ca6b` |
 | **Última tarefa integrada** | [F6-GATE — Validação de saída da Fase 6](tasks/FASE-06/F6-GATE.md), em `1ca8b93` pelo PR #73 |
 | **Próxima tarefa** | F7-T01 — Revisão de segurança e privacidade |
-| **Estado da próxima tarefa** | A iniciar |
+| **Estado da próxima tarefa** | Validação local concluída. Integração da F7-T01 em andamento |
 | **Último merge de fase** | `1ca8b93` em `develop` pelo PR #73 |
-| **Testes** | **620 testes aprovados** em PostgreSQL na revisão `b180010` |
-| **CI da tarefa** | Aprovado na revisão `5c6c1c1` do PR #73 e no merge `1ca8b93`. [CI do PR](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/46745780666) · [CI do merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/46746111242) |
+| **Testes** | **625 testes aprovados** em PostgreSQL na F7-T01 |
+| **CI da tarefa** | Pendente de integração da F7-T01 |
 | **CI do MVP v0.1.0** | [CI em develop](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919679044) · [CI em main](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919956283) |
 | **Repositório remoto** | `https://github.com/JoaumPdr/jobpilot-ai` |
-| **Sincronização com o remoto** | `develop` recebeu o merge do PR #73 por fast-forward. A tag anotada `fase-06` foi conferida no GitHub |
+| **Sincronização com o remoto** | A fase partiu de `develop` sincronizada após o PR #74 |
 | **Último merge de fase no remoto** | Fase 6, em 2026-12-01 às 21h11 UTC em `develop`. [PR #73](https://github.com/JoaumPdr/jobpilot-ai/pull/73) |
 | **Tags e release** | [`fase-06`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-06) → `1ca8b93` · [`fase-05`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-05) → `fefebcc` · [MVP `v0.1.0`](https://github.com/JoaumPdr/jobpilot-ai/releases/tag/v0.1.0) → `b36000c` |
 | **GitHub** | A integração do PR #73 usou `gh` autenticado devido à restrição de permissão do conector constatada no PR #67 |
 
 ### Próxima ação exata (uma frase, imperativa)
 
-> Sincronize `develop`, leia a F7-T01 no backlog e avalie o modelo e o esforço do líder antes de iniciar a Fase 7.
+> Confira o CI da F7-T01 e integre a tarefa em `phase/07-hardening-release` após aprovação.
 
 ---
 
 ## 2. O que foi feito na última sessão
+
+- **F7-T01 validada localmente.** A suíte passou com 625 testes. O JP confirmou a visibilidade pública do repositório e autorizou publicar a tarefa. [Checklist](security.md) · [Ficha](tasks/FASE-07/F7-T01.md) · [ADR 0009](adr/0009-sincronizacao-github.md)
 
 - **F6-GATE concluído (2026-12-01 UTC).** O PR #73 integrou a Fase 6 em
   `1ca8b93` às 21h11 UTC. O CI passou no PR e no merge. A tag anotada
@@ -455,7 +457,7 @@
 | 4 — Orquestração (MVP v0.1.0) | concluída | `fase-04` (`be137b1`) | PR #56 mesclado com CI verde em `develop` |
 | 5 — Assistente de currículo | concluída | `fase-05` (`fefebcc`) | PR #65 mesclado com CI verde em `develop` |
 | 6 — Dashboard e analytics | concluída | `fase-06` (`1ca8b93`) | PR #73 mesclado com CI verde em `develop` |
-| 7 — Hardening e release (v1.0.0) | não iniciada | — | — |
+| 7 — Hardening e release (v1.0.0) | em andamento | — | — |
 
 *(Estados: não iniciada · em andamento · gate pendente · concluída)*
 
@@ -486,6 +488,7 @@
 | 2026-12-01 | Analytics usa cadastro da candidatura para o funil e desempenho, e coleta da vaga para a demanda | O JP aprovou acompanhar os desfechos das candidaturas registradas no período e contar as vagas coletadas por competência. [Definições](analytics.md#período-e-dimensões-do-painel) | — |
 | 2026-11-24 | Adiar embeddings multilíngues | A avaliação da F2-T06 fornece a linha de base determinística. A adoção exige evidência comparativa de ganho | [0012](adr/0012-adiar-embeddings-multilingues.md) |
 | 2026-11-10 | Repositório GitHub: `JoaumPdr/jobpilot-ai` privado | Nome sugerido no PLANO.md, conta do JP | — |
+| 2026-12-04 | Visibilidade pública confirmada pelo JP | Publicação da F7-T01 autorizada no repositório público | [0009](adr/0009-sincronizacao-github.md) |
 | 2026-11-10 | Branch strategy: `main` → `develop` → `phase/*` | Modularidade, resiliência, gates por fase | 0009 (sincronização GitHub) |
 | 2026-11-13 | Gerenciador de dependências: `uv` | Performance, lock file, grupos de dependências | 0008 |
 | 2026-11-14 | Skills de agentes: versionar apenas o Alethe; skills de terceiros ficam fora do repo (`.gitignore`) | plugin de terceiros criava repositórios **públicos** por padrão e fixava outra conta do GitHub, inadequado a repo privado | — |

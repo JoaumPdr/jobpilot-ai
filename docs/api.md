@@ -14,6 +14,14 @@
 
 ## Convenções
 
+Requisições com `Origin` devem usar a mesma origem da API. Uma origem diferente
+recebe `403 forbidden` antes do processamento. O painel consulta a API pelo
+servidor Python e pode omitir esse cabeçalho.
+
+Em `POST /jobs/import` e `POST /pipeline/runs`, o arquivo tem limite de 5 MiB
+e o formulário multipart completo admite 64 KiB adicionais. O excesso produz
+`422 invalid_data`, inclusive em corpos enviados sem `Content-Length`.
+
 ### `request_id`
 
 Toda resposta inclui o cabeçalho `X-Request-ID`. O mesmo valor aparece no corpo
