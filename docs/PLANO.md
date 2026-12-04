@@ -157,7 +157,7 @@ A primeira distribuição da `v1.0.0` será local e reproduzível. O pacote Dock
 | 0005 | LLM atrás de interface `LLMProvider`; provedor configurável por `.env`. |
 | 0006 | Matching determinístico primeiro; embeddings só se o golden set provar ganho. |
 | 0007 | Single-user no MVP; `candidate_id` mantido nas tabelas. |
-| 0009 | **GitHub é o remoto e a fonte da verdade.** Repositório privado na conta do JP (nome sugerido `JoaumPdr/jobpilot-ai`), operado pelo MCP do GitHub no VS Code (repositório, branches, PRs, CI) e pelo git local (commits e push). Push após cada commit significativo; nenhum trabalho confirmado fica só local; sem force push em branches compartilhadas; tags publicadas no remoto. |
+| 0009 | **GitHub é o remoto e a fonte da verdade.** Repositório público `JoaumPdr/jobpilot-ai`, conforme o [ADR 0009](adr/0009-sincronizacao-github.md), operado pelo MCP do GitHub (repositório, branches, PRs, CI) e pelo git local (commits e push). Push após cada commit significativo; nenhum trabalho confirmado fica só local; sem force push em branches compartilhadas; tags publicadas no remoto. |
 | 0008 | **`uv` é o único gerenciador de ambiente e dependências, desde a Fase 0.** Cria e usa `.venv` automaticamente; dependências declaradas no `pyproject.toml`; versões exatas fixadas em `uv.lock` (versionado). Proibido `pip install` direto e `requirements.txt` paralelo. Dependências de desenvolvimento (pytest, Ruff, pre-commit) ficam em grupo separado das de produção. |
 
 ---

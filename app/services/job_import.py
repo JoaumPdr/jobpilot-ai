@@ -116,6 +116,12 @@ class JobImportService:
         Levanta `InvalidDataError` (422) quando o problema é do arquivo inteiro
         (tamanho, codificação, cabeçalho) — nesse caso nenhum lote é criado.
         """
+        if filename and (len(filename) > 255 or "\x00" in filename):
+            raise InvalidDataError("Nome do arquivo inválido.")
+        if b"\x00" in content or (source and "\x00" in source):
+            raise InvalidDataError(
+                "O CSV e a origem devem conter texto sem caracteres nulos."
+            )
         text = self._decode(content)
         reader = csv.DictReader(io.StringIO(text))
         self._normalize_header(reader)
@@ -160,7 +166,7 @@ class JobImportService:
 
             try:
                 payload = self._build_payload(values, row_source)
-                data = JobCreate(**payload)
+                data = JobCreate.model_validate(payload)
             except ValidationError as exc:
                 for error in exc.errors():
                     location = ".".join(str(part) for part in error.get("loc", ()))

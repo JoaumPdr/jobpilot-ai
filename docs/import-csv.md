@@ -9,7 +9,8 @@
 - **Separador:** vírgula (`,`). Arquivos com `;` são rejeitados com erro claro.
 - **Cabeçalho:** obrigatório na primeira linha. Nomes sem diferenciar caixa e
   com espaços nas pontas são aceitos (`" Title "` vira `title`).
-- **Tamanho máximo:** 5 MB.
+- **Tamanho máximo:** 5 MiB para o arquivo e 5 MiB + 64 KiB para o formulário completo.
+- **Metadados do lote:** até 100 caracteres em `source` e 255 no nome do arquivo. Caracteres nulos no nome, na origem ou no conteúdo invalidam o lote.
 - **Linhas em branco:** o leitor de CSV as ignora; uma linha só com separadores
   é tratada como linha inválida.
 - **Colunas desconhecidas:** ignoradas (planilhas costumam trazer colunas extras).

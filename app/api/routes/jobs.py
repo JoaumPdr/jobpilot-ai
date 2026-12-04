@@ -18,6 +18,7 @@ from app.api.dependencies import (
     JobImportServiceDep,
     JobServiceDep,
 )
+from app.models import ImportBatch, Job
 from app.schemas.applications import ApplicationCreate, ApplicationRead
 from app.schemas.dedup import (
     DuplicateConfirm,
@@ -36,6 +37,7 @@ from app.schemas.jobs import (
     JobPage,
     JobRead,
 )
+from app.services.job_import import MAX_CSV_BYTES
 
 router = APIRouter(tags=["vagas"])
 
@@ -94,16 +96,18 @@ def import_jobs(
     ],
     source: Annotated[
         str | None,
-        Form(description="Origem usada quando a linha não traz a coluna source."),
+        Form(
+            max_length=100, description="Origem usada quando a linha não traz source."
+        ),
     ] = None,
-) -> ImportBatchRead:
+) -> ImportBatch:
     """Importa o lote e devolve contadores e erros por linha.
 
     Linha inválida é rejeitada com motivo e número da linha, sem abortar o
     restante. Reimportar o mesmo arquivo não insere nada (dedup por
     identificador externo e URL canônica).
     """
-    content = file.file.read()
+    content = file.file.read(MAX_CSV_BYTES + 1)
     return service.import_csv(
         filename=file.filename,
         content=content,
@@ -154,7 +158,7 @@ def confirm_duplicate_job(
     job_id: uuid.UUID,
     payload: DuplicateConfirm,
     service: JobDedupServiceDep,
-) -> JobRead:
+) -> Job:
     """Grava a decisão humana em `duplicate_of_job_id`; nada é apagado."""
     return service.confirm_duplicate(job_id, payload.duplicate_of_job_id)
 
