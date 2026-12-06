@@ -13,23 +13,23 @@
 | **Última atualização** | 2026-12-06 (UTC) |
 | **Fase atual** | Fase 7 — Hardening e release |
 | **Branch base para retomada** | `phase/07-hardening-release`, criada de `develop` em `b83ca6b` |
-| **Última tarefa integrada** | [F7-T02 — Desempenho](tasks/FASE-07/F7-T02.md), em `c9f1dad` pelo PR #76 |
-| **Tarefa atual** | [F7-T03-a — Infraestrutura compartilhada e Remotive](tasks/FASE-07/F7-T03-a.md) |
-| **Estado** | F7-T03-a em revisão no [PR #77](https://github.com/JoaumPdr/jobpilot-ai/pull/77). O [CI da implementação](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47689400634) passou em `1f15ef1`. Integração na fase pendente |
+| **Última tarefa integrada** | [F7-T03-a — Infraestrutura compartilhada e Remotive](tasks/FASE-07/F7-T03-a.md), em `93ce2a7` pelo [PR #77](https://github.com/JoaumPdr/jobpilot-ai/pull/77) |
+| **Tarefa atual** | F7-T03-b — Jooble |
+| **Estado** | CI aprovado na [revisão final da F7-T03-a](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47689608009) e no [merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47690009202). A elegibilidade para uso local da API Jooble continua pendente na matriz de fontes |
 | **Último merge de fase** | `1ca8b93` em `develop` pelo PR #73 |
-| **Suíte de partida** | 630 testes aprovados em PostgreSQL na retomada da F7-T03-a. Após a primeira verificação, 633 aprovados |
+| **Suíte de partida** | F7-T03-b iniciou no merge da F7-T03-a com 648 testes aprovados em PostgreSQL e quatro avisos conhecidos do FastAPI |
 | **CI da F7-T02** | Aprovado na revisão `08dbac3` e no merge `c9f1dad`. [CI do PR](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674740055) · [CI do merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674889394) |
 | **CI do MVP v0.1.0** | [CI em develop](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919679044) · [CI em main](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919956283) |
 | **Repositório remoto** | `https://github.com/JoaumPdr/jobpilot-ai` |
-| **Base da tarefa** | `600c989` publicado em `phase/07-hardening-release` após a limpeza. Inclui a F7-T02 |
-| **Branch de retomada da preparação** | `feat/f7-t03-a-fontes`. O PR de implementação para a fase cabe ao fechamento da subtarefa |
+| **Base da tarefa** | `phase/07-hardening-release` com o merge `93ce2a7` |
+| **Branch da próxima tarefa** | `feat/f7-t03-b-jooble` |
 | **Último merge de fase no remoto** | Fase 6, em 2026-12-01 às 21h11 UTC em `develop`. [PR #73](https://github.com/JoaumPdr/jobpilot-ai/pull/73) |
 | **Tags e release** | [`fase-06`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-06) → `1ca8b93` · [`fase-05`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-05) → `fefebcc` · [MVP `v0.1.0`](https://github.com/JoaumPdr/jobpilot-ai/releases/tag/v0.1.0) → `b36000c` |
 | **GitHub** | Após o conector retornar HTTP 403, o JP autorizou usar o `gh` autenticado para abrir o PR #77 e acompanhar o CI |
 
 ### Próxima ação exata (uma frase, imperativa)
 
-> Revise o [PR #77](https://github.com/JoaumPdr/jobpilot-ai/pull/77) e confira os checks da revisão que será integrada a `phase/07-hardening-release`. [Validação](tasks/FASE-07/F7-T03-a.md#execução)
+> Prepare a ficha da F7-T03-b e implemente a busca Jooble brasileira com HTTP simulado, chave fictícia, paginação limitada e quota por chave e país. [Matriz de permissões](privacy-and-sources.md)
 
 ---
 
@@ -281,8 +281,8 @@
 
 ## 3. O que falta na tarefa atual (lista concreta)
 
-**Última tarefa integrada.** F7-T02, PR #76. [Ficha](tasks/FASE-07/F7-T02.md)
-**Tarefa atual.** F7-T03-a, conforme o [backlog](BACKLOG.md).
+**Última tarefa integrada.** F7-T03-a, PR #77. [Ficha](tasks/FASE-07/F7-T03-a.md)
+**Tarefa atual.** F7-T03-b, conforme o [backlog](BACKLOG.md).
 
 - [x] Confirmar a base sincronizada, a suíte de partida e a política do projeto.
 - [x] Medir os dois fluxos do RNF-09, conferir os planos e proteger as contagens de consultas.
@@ -292,7 +292,7 @@
 - [x] Registrar o planejamento aprovado da F7-T03 e os critérios da primeira subtarefa.
 - [x] Implementar o contrato e validar as capacidades com fixtures sintéticas.
 - [x] Integrar a importação estruturada e validar Remotive sob as condições documentadas.
-- [ ] Integrar a F7-T03-a na branch da fase com CI verde.
+- [x] Integrar a F7-T03-a na branch da fase com CI verde.
 
 - [x] Conferir o RF-13, as seis entregas e a documentação das métricas.
 - [x] Registrar o gate, a suíte e a evidência do CI da fase.
