@@ -554,3 +554,7 @@ levou 3,54 s. Os dois testes do RNF-09 passaram a registrar os tempos e
 a verificar o número de consultas de leitura. Os planos e os tempos de
 referência sustentaram a decisão de manter os índices existentes.
 [Medições e reprodução](docs/tasks/FASE-07/F7-T02.md)
+
+### F7-T03-a — Busca transitória e quota da Remotive
+
+A API local ganhou busca explícita na Remotive com atribuição e link original. A instalação reserva a quota no PostgreSQL antes de cada tentativa HTTP. Seis chamadas concorrentes respeitaram o limite de duas reservas no minuto. O adaptador foi validado com HTTP simulado, inclusive para anúncios parciais, erros do fornecedor e retomada após timeout. A importação estruturada foi exercitada com fontes sintéticas. [Ficha e validação](docs/tasks/FASE-07/F7-T03-a.md#execução) · [Decisão da quota](docs/adr/0014-quota-das-fontes.md)

@@ -28,6 +28,7 @@ from app.api.routes import (
     profile,
     resume_versions,
     skills,
+    sources,
 )
 from app.api.upload_limits import CsvUploadLimit
 from app.core.config import settings
@@ -51,6 +52,7 @@ app.include_router(profile.router, prefix="")
 app.include_router(skills.router, prefix="")
 app.include_router(experiences.router, prefix="")
 app.include_router(jobs.router, prefix="")
+app.include_router(sources.router)
 app.include_router(applications.router, prefix="")
 app.include_router(interviews.router)
 app.include_router(analytics.router)

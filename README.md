@@ -95,9 +95,9 @@ No pipeline, a análise opcional recebe até dez vagas com score ≥ 0,80 por lo
 
 Hoje você pode cadastrar vagas manualmente ou importar uma planilha CSV. Essas opções funcionam na sua instalação sem conta externa, chave ou assinatura paga. [Como cadastrar e importar vagas](#fluxo-da-fase-1)
 
-As três fontes abaixo estão **em preparação para a v1.0.0**. A tabela ajuda a conhecer as opções. A busca nesses serviços pelo JobPilot AI ainda não está disponível.
+A API local oferece busca opcional na Remotive. Jooble e Adzuna estão em preparação para a v1.0.0.
 
-| Fonte pretendida | Cobertura | Cadastro e credenciais | Acesso gratuito e limites |
+| Fonte | Cobertura | Cadastro e credenciais | Acesso gratuito e limites |
 |---|---|---|---|
 | Remotive | Vagas remotas internacionais, com possíveis restrições de país | API pública sem cadastro ou chave | Atraso de 24 h. A Remotive recomenda até quatro consultas diárias. [Documentação e limites](https://github.com/remotive-com/remote-jobs-api) |
 | Jooble | Vagas por país, começando pelo Brasil | Solicitação de chave no site do país. O formulário pede um site. A elegibilidade para instalação pessoal está em confirmação | A documentação indica 100 buscas por chave e país por dia. [Cadastro brasileiro](https://br.jooble.org/api/about) · [Condições e limites](https://help.jooble.org/en/support/solutions/articles/60001448238) |
@@ -106,6 +106,20 @@ As três fontes abaixo estão **em preparação para a v1.0.0**. A tabela ajuda 
 O JobPilot AI tem distribuição oficial gratuita e não comercial. Cada pessoa executa o cliente no próprio computador. A licença MIT permite reutilizar o código. Cada fornecedor define os direitos sobre seus anúncios, as condições de exibição e os limites de acesso, que podem mudar. A distribuição do aplicativo não inclui um banco público de vagas. [Licença do código](LICENSE)
 
 Nas integrações autenticadas, você obterá suas próprias credenciais no site do fornecedor e as configurará na instalação local. É isso que significa **BYOK**. A instalação usará a chave diretamente com o serviço escolhido e as consultas consumirão a quota da sua conta. Guarde suas chaves em local privado. O projeto não fornece chaves compartilhadas nem opera um servidor de coleta.
+
+### Primeira busca na Remotive
+
+1. Na instalação local, aplique as migrações com `uv run alembic upgrade head`.
+2. No `.env`, defina `REMOTIVE_ENABLED=true` e reinicie a API. A fonte vem desligada e dispensa cadastro e chave.
+3. Em `http://127.0.0.1:8000/docs`, abra **POST /sources/search**, selecione **Try it out** e execute o exemplo. Cada busca autorizada pela quota consulta o fornecedor.
+
+```json
+{"sources":["remotive"],"query":{"search":"python","limit":5}}
+```
+
+Confira o crédito à Remotive e abra o anúncio pelo campo `url`. As vagas chegam com atraso de 24 horas. O campo `location` indica a região elegível quando informada pelo fornecedor. Se `items` estiver vazio, confira também o contador `rejected`.
+
+A instalação admite duas tentativas por minuto e quatro em uma janela móvel de 24 horas. Para reduzir o limite diário, ajuste `REMOTIVE_DAILY_LIMIT` entre 1 e 4. O timeout padrão é de 5 segundos (`REMOTIVE_TIMEOUT`). O padrão de `REMOTIVE_RETRIES` é 0 e o máximo é 1. A tentativa adicional também consome quota. Para desativar a busca, defina `REMOTIVE_ENABLED=false` e reinicie a API. [Respostas e diagnóstico](docs/api.md#busca-em-fontes-externas)
 
 ## Execução
 

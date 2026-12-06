@@ -6,7 +6,7 @@ import pytest
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from app.api.dependencies import get_job_import_service
+from app.api.dependencies import get_job_dedup_service, get_job_import_service
 from app.collectors.base import SourceOperation, SourcePage, SourceQuery, SourceVacancy
 from app.models import ImportBatch, Job
 from app.services.analytics import AnalyticsService
@@ -110,3 +110,32 @@ def test_same_url_from_two_sources_creates_one_job(db_session: Session) -> None:
     assert second.source == "fonte-b"
     job = db_session.scalars(select(Job)).one()
     assert (job.source, job.import_batch_id) == ("fonte-a", first.id)
+
+
+def test_partial_import_preserves_jobs_and_flags_probable_duplicates(
+    db_session: Session,
+) -> None:
+    importer = get_job_import_service(db_session)
+    original = SyntheticSource().search(SourceQuery()).items[0]
+    similar = original.model_copy(
+        update={"url": "https://example.org/vagas/2", "external_id": "2"}
+    )
+    incomplete = SourceVacancy(title="Sem empresa", url="https://example.org/vagas/3")
+    batch = importer.import_page(
+        "teste", SourcePage(items=[original, similar, incomplete])
+    )
+    assert (batch.total_rows, batch.inserted, batch.duplicates, batch.rejected) == (
+        3,
+        2,
+        0,
+        1,
+    )
+    assert batch.errors[0]["field"] == "company"
+    repeated = importer.import_page("teste", SourcePage(items=[similar]))
+    assert repeated.duplicates == 1
+    jobs = db_session.scalars(select(Job)).all()
+    assert len(jobs) == 2 and all(not job.is_archived for job in jobs)
+    groups = get_job_dedup_service(db_session).list_groups().groups
+    assert any(
+        {job.id for job in group.jobs} == {job.id for job in jobs} for group in groups
+    )

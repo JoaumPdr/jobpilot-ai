@@ -15,7 +15,7 @@
 | **Branch base para retomada** | `phase/07-hardening-release`, criada de `develop` em `b83ca6b` |
 | **Última tarefa integrada** | [F7-T02 — Desempenho](tasks/FASE-07/F7-T02.md), em `c9f1dad` pelo PR #76 |
 | **Tarefa atual** | [F7-T03-a — Infraestrutura compartilhada e Remotive](tasks/FASE-07/F7-T03-a.md) |
-| **Estado** | Marco A publicado em `22eade4`. Primeira verificação da F7-T03-a concluída com fontes sintéticas. Decisão de armazenamento da quota da Remotive pendente |
+| **Estado** | F7-T03-a validada localmente. Migração da quota autorizada, busca transitória Remotive implementada e 648 testes aprovados em PostgreSQL. Integração na fase pendente |
 | **Último merge de fase** | `1ca8b93` em `develop` pelo PR #73 |
 | **Suíte de partida** | 630 testes aprovados em PostgreSQL na retomada da F7-T03-a. Após a primeira verificação, 633 aprovados |
 | **CI da F7-T02** | Aprovado na revisão `08dbac3` e no merge `c9f1dad`. [CI do PR](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674740055) · [CI do merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674889394) |
@@ -29,11 +29,13 @@
 
 ### Próxima ação exata (uma frase, imperativa)
 
-> Confirme com o JP onde registrar a quota de consultas da instalação antes de implementar e testar o adaptador Remotive com HTTP simulado. [Ficha da F7-T03-a](tasks/FASE-07/F7-T03-a.md#primeira-verificação)
+> Confira o PR de `feat/f7-t03-a-fontes` para `phase/07-hardening-release` e o CI da revisão publicada antes de integrar. [Validação](tasks/FASE-07/F7-T03-a.md#execução)
 
 ---
 
 ## 2. O que foi feito na última sessão
+
+- **F7-T03-a validada localmente.** O JP autorizou a migração da quota. O modelo usa a diretiva de nome de tabela de `Base`. A busca Remotive descarta itens inválidos e apresenta as vagas válidas com atribuição. O ciclo de migração, os limites sob concorrência e os retries passaram em PostgreSQL. Suíte completa de 648 testes, quatro avisos conhecidos, Ruff, formatação, Pyright e lock aprovados. A cobertura atingiu 97,74% na aplicação e 96,23% nos serviços. Execução direta com o perfil Base do projeto. [Medições do RNF-09](tasks/FASE-07/F7-T03-a.md#execução) · [Quota](adr/0014-quota-das-fontes.md)
 
 - **F7-T03-a em andamento.** O serviço devolveu uma vaga sintética com atribuição sem acionar os consumidores de dados. A importação autorizada usou lote `api` e a repetição contou uma duplicata. Duas fontes com a mesma URL produziram uma vaga. Somente o primeiro lote ficou vinculado à vaga. A persistência real segue bloqueada. Execução direta com `gpt-6.2-astra` em esforço alto e perfil Base do projeto. [Ficha e decisão pendente](tasks/FASE-07/F7-T03-a.md#primeira-verificação)
 - **Validação do ciclo.** 633 testes passaram em PostgreSQL, com os quatro avisos conhecidos do FastAPI. Ruff, formatação e Pyright aprovados nos arquivos alterados. Com 10 mil vagas, a primeira página levou 33,75 ms e a página filtrada profunda 59,57 ms, com um SELECT cada. A importação CSV de 5 mil vagas levou 3,42 s e fez 20 consultas de pré-carga.
@@ -288,8 +290,9 @@
 - [x] Publicar a branch e abrir o PR após autorização.
 - [x] Conferir o CI, integrar e marcar a F7-T02 no backlog.
 - [x] Registrar o planejamento aprovado da F7-T03 e os critérios da primeira subtarefa.
-- [ ] Implementar o contrato e validar as capacidades com fixtures sintéticas.
-- [ ] Integrar a importação estruturada e validar Remotive sob as condições documentadas.
+- [x] Implementar o contrato e validar as capacidades com fixtures sintéticas.
+- [x] Integrar a importação estruturada e validar Remotive sob as condições documentadas.
+- [ ] Integrar a F7-T03-a na branch da fase com CI verde.
 
 - [x] Conferir o RF-13, as seis entregas e a documentação das métricas.
 - [x] Registrar o gate, a suíte e a evidência do CI da fase.

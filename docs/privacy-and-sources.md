@@ -48,7 +48,7 @@ currículos, nomes, contatos, locais e links de anúncio.
 
 ### Permissões por operação para a v1.0.0
 
-Revisão documental de 6 de dezembro de 2026. As três fontes estão em planejamento. A matriz orienta o desenvolvimento local com fixtures sintéticas. Uma conta habilitada no fornecedor dá acesso técnico à API. A aplicação também precisa cumprir as condições da operação solicitada. Cada usuário utiliza a própria conta quando exigida.
+Revisão documental de 6 de dezembro de 2026. A integração Remotive permite busca e exibição transitórias por ação explícita. A quota registra apenas metadados de acesso. Jooble e Adzuna seguem em planejamento. Uma conta habilitada no fornecedor dá acesso técnico à API. A aplicação também precisa cumprir as condições da operação solicitada. Cada usuário utiliza a própria conta quando exigida.
 
 | Operação | Remotive | Jooble | Adzuna |
 |---|---|---|---|
