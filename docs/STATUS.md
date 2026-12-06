@@ -21,7 +21,7 @@
 | **CI da tarefa** | Aprovado na revisão `08dbac3` e no merge `c9f1dad`. [CI do PR](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674740055) · [CI do merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674889394) |
 | **CI do MVP v0.1.0** | [CI em develop](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919679044) · [CI em main](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919956283) |
 | **Repositório remoto** | `https://github.com/JoaumPdr/jobpilot-ai` |
-| **Sincronização com o remoto** | A branch da fase recebeu `c9f1dad` por fast-forward. A branch publicada da F7-T02 aponta para `08dbac3` |
+| **Sincronização com o remoto** | A F7-T02 está no histórico da fase pelo merge `c9f1dad`. A auditoria posterior ao encerramento conferiu a base `e674e93` local e remota |
 | **Último merge de fase no remoto** | Fase 6, em 2026-12-01 às 21h11 UTC em `develop`. [PR #73](https://github.com/JoaumPdr/jobpilot-ai/pull/73) |
 | **Tags e release** | [`fase-06`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-06) → `1ca8b93` · [`fase-05`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-05) → `fefebcc` · [MVP `v0.1.0`](https://github.com/JoaumPdr/jobpilot-ai/releases/tag/v0.1.0) → `b36000c` |
 | **GitHub** | O JP autorizou publicar e integrar a F7-T02. O conector retornou HTTP 403 na abertura do PR #76. A abertura, o CI e a integração usaram `gh` autenticado |
@@ -33,6 +33,8 @@
 ---
 
 ## 2. O que foi feito na última sessão
+
+- **Administração Git — 2026-12-06.** Na base `e674e93`, o JP aprovou a exclusão das 47 candidatas auditadas e de três referências adicionais. As 43 branches de tarefas e as sete de fases encerradas foram excluídas localmente e no GitHub em dois lotes. A verificação por ponta cobriu PR mesclado, ancestralidade, proteção e worktree. Depois da limpeza, as 50 pontas continuavam alcançáveis em `main`, `develop` ou `phase/07-hardening-release`. As três referências coincidiam com o remoto. As oito tags e o release `v0.1.0` foram conferidos. [ADR 0009](adr/0009-sincronizacao-github.md)
 
 - **F7-T02 integrada.** O PR #76 foi mesclado com histórico em `c9f1dad`
   às 16h44 UTC de 6 de dezembro de 2026. O CI passou no PR e no merge.
@@ -530,7 +532,7 @@
 ## 7. Perguntas pendentes para o JP
 
 - [ ] Confirmar se deseja configurar proteção de branch no GitHub (requer plano pago ou settings de admin) ou seguir por disciplina registrada no STATUS.md
-- [ ] Decidir se `phase/00-fundacao` deve ser apagada após o gate (hoje preservada no remoto)
+- [x] O JP autorizou excluir `phase/00-fundacao` após a conferência da ponta em `develop` e na tag `fase-00`. Limpeza concluída em 2026-12-06.
 
 ---
 
