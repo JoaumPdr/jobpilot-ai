@@ -38,6 +38,8 @@ O JobPilot AI obtém vagas das seguintes fontes, em ordem de preferência:
 | APIs oficiais | Coletor autorizado (Fase 7) | ⚠️ Condicional | Somente com API oficial/feed permitido, respeitando termos de uso e rate limits |
 | Scraping | Extração automática de sites | ❌ Não | **Não é feito.** Nunca contornar login, CAPTCHA ou proteções. |
 
+O adaptador brasileiro da Jooble é exercitado com HTTP simulado. Em 6 de dezembro de 2026 o JP confirmou que a resposta sobre a instalação pessoal seguia pendente. O registro da aplicação bloqueia consulta e exibição antes da rede. A chave fica em `SecretStr` e entra somente no caminho HTTPS da chamada autorizada. A quota no PostgreSQL usa um resumo da chave por país. [Cadastro e gestão da chave](../README.md#jooble-brasil)
+
 ### Fonte do golden set
 
 A avaliação da F2-T06 usa fatos técnicos expurgados de uma edição aberta
@@ -48,7 +50,7 @@ currículos, nomes, contatos, locais e links de anúncio.
 
 ### Permissões por operação para a v1.0.0
 
-Revisão documental de 6 de dezembro de 2026. A integração Remotive permite busca e exibição transitórias por ação explícita. A quota registra apenas metadados de acesso. Jooble e Adzuna seguem em planejamento. Uma conta habilitada no fornecedor dá acesso técnico à API. A aplicação também precisa cumprir as condições da operação solicitada. Cada usuário utiliza a própria conta quando exigida.
+Revisão documental de 6 de dezembro de 2026. A integração Remotive permite busca e exibição transitórias por ação explícita. A quota registra apenas metadados de acesso. O adaptador Jooble foi validado com dados sintéticos. A elegibilidade para a instalação pessoal continua pendente. Uma conta habilitada no fornecedor dá acesso técnico à API. A aplicação também precisa cumprir as condições da operação solicitada. Cada usuário utiliza a própria conta quando exigida.
 
 | Operação | Remotive | Jooble | Adzuna |
 |---|---|---|---|

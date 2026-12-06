@@ -121,6 +121,15 @@ Confira o crédito à Remotive e abra o anúncio pelo campo `url`. As vagas cheg
 
 A instalação admite duas tentativas por minuto e quatro em uma janela móvel de 24 horas. Para reduzir o limite diário, ajuste `REMOTIVE_DAILY_LIMIT` entre 1 e 4. O timeout padrão é de 5 segundos (`REMOTIVE_TIMEOUT`). O padrão de `REMOTIVE_RETRIES` é 0 e o máximo é 1. A tentativa adicional também consome quota. Para desativar a busca, defina `REMOTIVE_ENABLED=false` e reinicie a API. [Respostas e diagnóstico](docs/api.md#busca-em-fontes-externas)
 
+### Jooble Brasil
+
+O adaptador está em validação com dados fictícios. O cadastro regional é destinado a portais e buscadores. O JP consultou o fornecedor sobre busca e exibição na instalação pessoal. Enquanto a resposta está pendente, a política da aplicação bloqueia o acesso à Jooble antes da chamada de rede, inclusive com uma chave configurada. [Cadastro regional](https://br.jooble.org/api/about) · [Matriz de permissões](docs/privacy-and-sources.md)
+
+1. **Cadastro.** Para uma integração elegível, solicite a chave no portal brasileiro com os dados reais da instalação. O formulário pede nome, cargo, e-mail, website e telefone. A Jooble envia a chave regional por e-mail. Se a instalação não possui site, confirme a elegibilidade com o fornecedor. [Guia de conexão](https://help.jooble.org/en/support/solutions/articles/60000922689-how-to-connect-to-the-jooble-rest-api)
+2. **Configuração.** As variáveis locais são `JOOBLE_COUNTRY=BR`, `JOOBLE_API_KEY` e `JOOBLE_ENABLED`, que vem desativada. Guarde a chave no `.env` privado e reinicie a API após mudanças. A habilitação local continua sujeita à matriz de permissões.
+3. **Busca de referência.** O contrato testado usa `POST /sources/search` com `{"sources":["jooble"],"query":{"search":"dados","location":"Recife","page":1,"limit":10}}`. Uma nova página requer nova ação e consome quota. O trecho da descrição, a data de atualização, o publicador e o link original acompanham o resultado. Com a política atual, a resposta da fonte habilitada é `source_operation_denied`. [Contrato e erros](docs/api.md#busca-em-fontes-externas)
+4. **Troca ou revogação.** Para desativar localmente, defina `JOOBLE_ENABLED=false`, remova a chave e reinicie a API. Para invalidar a credencial junto ao fornecedor, solicite a revogação ou substituição pelo suporte da Jooble, na categoria de REST API. Após receber uma substituta, atualize o `.env` privado. [Suporte Jooble](https://help.jooble.org/en/support/tickets/new)
+
 ## Execução
 
 ```bash

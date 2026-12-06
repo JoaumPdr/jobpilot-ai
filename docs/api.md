@@ -1073,9 +1073,14 @@ envie o novo CSV com um novo UUID.
 
 A resposta 200 contém um resultado por fonte e o cabeçalho `Cache-Control: no-store`. No sucesso, cada entrada inclui `source`, `attribution`, `publication_delay_hours` e `page`. Apresente `items` como texto, dê crédito à Remotive e mantenha o link de cada anúncio. `rejected` conta itens descartados. Com ambos os contadores de vagas válidas e rejeitadas em zero, o fornecedor retornou uma lista vazia. A Remotive oferece consulta e exibição transitórias.
 
+No contrato Jooble validado com HTTP simulado, `search` e `location` são obrigatórios. A numeração de `page` vai de 1 a 5 por busca, e `limit` seleciona de 1 a 100 resultados por página. O adaptador retorna `next_page` quando a contagem do fornecedor indica outra página dentro do limite local. `publisher` é a origem informada no anúncio, `description_partial` identifica o trecho de descrição e `updated_at` é a data de atualização. A consulta real depende da permissão da Jooble para uso local. A Remotive aceita apenas a primeira página e seus próprios filtros.
+
 | Erro por fonte | Como proceder |
 |---|---|
 | `not_found` | Confira o identificador e se a fonte foi habilitada no ambiente da API. |
+| `source_operation_denied` | A política da instalação bloqueou a operação antes do HTTP. Confira a matriz vigente. |
+| `source_filter` | Confira os filtros exigidos e aceitos pela fonte selecionada. |
+| `source_config` | Confira se a chave regional está configurada e o mercado é BR. |
 | `source_quota` | Aguarde o fim da janela local ou do prazo indicado pelo fornecedor. |
 | `source_quota_unavailable` | Confira o PostgreSQL e a migração `000000000012`. |
 | `source_access_denied` | O fornecedor respondeu 401 ou 403. Verifique as condições de acesso. |

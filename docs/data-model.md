@@ -584,6 +584,8 @@ candidatura em ordem de horário e ID. O downgrade da revisão
 
 A revisão `000000000012` cria `source_quotas`. Cada fornecedor tem um registro com `id` UUID, `source` único, `attempts` (array de instantes com fuso) e `retry_after` (instante opcional com fuso). A reserva bloqueia a linha, descarta horários fora da janela ao gravar uma tentativa e confirma a transação antes do HTTP. Os processos da instalação compartilham o mesmo orçamento após reinícios. O downgrade remove a tabela e seu histórico de quota. [Decisão](adr/0014-quota-das-fontes.md)
 
+O adaptador Jooble reutiliza `source_quotas` por país e resumo SHA-256 da chave regional. O PostgreSQL armazena o identificador de orçamento, os horários das tentativas e o fim da espera. A Jooble conta as tentativas desde a meia-noite UTC, enquanto a Remotive usa uma janela móvel de 24 horas. [Políticas de acesso](privacy-and-sources.md)
+
 ## Pendência registrada
 
 O `PLANO.md` §5.1 previa `years` em `candidate_skills`; a decisão de

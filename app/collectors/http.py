@@ -45,9 +45,10 @@ class SourceHttp:
         source: str,
         host: str,
         per_day: int,
-        per_minute: int,
+        per_minute: int | None,
         timeout: float,
         retries: int,
+        reset_at_midnight: bool = False,
     ) -> None:
         self.quota = quota
         self.source = source
@@ -56,14 +57,28 @@ class SourceHttp:
         self.per_minute = per_minute
         self.timeout = timeout
         self.retries = retries
+        self.reset_at_midnight = reset_at_midnight
 
     def get_json(self, path: str, params: dict[str, str | int]) -> object:
         # Host e caminho são constantes do adaptador. http.client não segue redirects
         # nem registra a URL da pesquisa nas mensagens de INFO do cliente HTTP.
-        target = path + "?" + urlencode(params)
+        return self._request_json("GET", path + "?" + urlencode(params))
+
+    def post_json(self, path: str, params: dict[str, str | int]) -> object:
+        return self._request_json("POST", path, json.dumps(params).encode("utf-8"))
+
+    def _request_json(
+        self, method: str, target: str, request_body: bytes | None = None
+    ) -> object:
+        headers = {"Accept": "application/json"}
+        if request_body is not None:
+            headers["Content-Type"] = "application/json"
         for attempt in range(self.retries + 1):
             if not self.quota.reserve(
-                self.source, per_day=self.per_day, per_minute=self.per_minute
+                self.source,
+                per_day=self.per_day,
+                per_minute=self.per_minute,
+                reset_at_midnight=self.reset_at_midnight,
             ):
                 raise SourceFailure(
                     "source_quota",
@@ -71,7 +86,7 @@ class SourceHttp:
                 )
             conn = HTTPSConnection(self.host, timeout=self.timeout)
             try:
-                conn.request("GET", target, headers={"Accept": "application/json"})
+                conn.request(method, target, body=request_body, headers=headers)
                 with conn.getresponse() as response:
                     status = response.status
                     if status == 200:
@@ -89,10 +104,16 @@ class SourceHttp:
                             ) from None
                     until = _retry_at(response.getheader("Retry-After"))
                     if status == 429 or (status == 503 and until is not None):
-                        self.quota.defer(
-                            self.source,
-                            until or datetime.now(UTC) + timedelta(minutes=1),
-                        )
+                        if until is None:
+                            now = datetime.now(UTC)
+                            until = (
+                                (now + timedelta(days=1)).replace(
+                                    hour=0, minute=0, second=0, microsecond=0
+                                )
+                                if self.reset_at_midnight
+                                else now + timedelta(minutes=1)
+                            )
+                        self.quota.defer(self.source, until)
                         raise SourceFailure(
                             "source_quota", "A fonte solicitou uma pausa nas consultas."
                         )

@@ -23,6 +23,8 @@ class SourceQuery(BaseModel):
     search: str | None = Field(default=None, min_length=1, max_length=300)
     category: str | None = Field(default=None, min_length=1, max_length=100)
     company_name: str | None = Field(default=None, min_length=1, max_length=200)
+    location: str | None = Field(default=None, min_length=1, max_length=200)
+    page: int = Field(default=1, ge=1, le=5)
     limit: int = Field(default=50, ge=1, le=100)
 
 
@@ -33,6 +35,7 @@ class SourceVacancy(BaseModel):
 
     title: str = Field(min_length=1)
     company: str | None = None
+    publisher: str | None = None
     url: str
     external_id: str | None = None
     description: str | None = None

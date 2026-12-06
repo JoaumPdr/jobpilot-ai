@@ -6,6 +6,7 @@ from fastapi import APIRouter, Depends, Response
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 from app.api.dependencies import DbSession
+from app.collectors import jooble
 from app.collectors.base import SourceOperation, SourceQuery
 from app.collectors.http import SourceHttp
 from app.collectors.remotive import RemotiveSource
@@ -32,6 +33,16 @@ class SourceSearch(BaseModel):
 
 def get_source_service(db: DbSession) -> JobSourceService:
     registry: dict[str, RegisteredSource] = {}
+    if settings.jooble_enabled:
+        registry["jooble"] = RegisteredSource(
+            jooble.JoobleSource(
+                SourceQuotaRepository(db.get_bind().engine),
+                key=settings.jooble_api_key,
+                country=settings.jooble_country,
+            ),
+            "Jooble",
+            jooble.LOCAL_OPERATIONS,
+        )
     if settings.remotive_enabled:
         http = SourceHttp(
             SourceQuotaRepository(db.get_bind().engine),

@@ -8,10 +8,12 @@ from urllib.parse import parse_qs, urlsplit
 
 import pytest
 from fastapi.testclient import TestClient
+from pydantic import SecretStr
 from sqlalchemy import Engine, func, select
 from sqlalchemy.orm import Session
 
-from app.collectors import http
+from app.collectors import http, jooble
+from app.collectors.base import SourceOperation
 from app.core.config import settings
 from app.models import ImportBatch, Job, SourceQuota
 
@@ -172,3 +174,170 @@ def test_timeout_retry_consumes_separate_reservation(
         == "source_quota"
     )
     assert connection.call_count == 2
+
+
+JOOBLE_QUERY = {"search": "dados", "location": "Recife", "limit": 2}
+
+
+@pytest.fixture
+def regional_key(monkeypatch: pytest.MonkeyPatch) -> str:
+    value = "credencial-ficticia-local"
+    monkeypatch.setattr(settings, "jooble_enabled", True)
+    monkeypatch.setattr(settings, "jooble_country", "BR")
+    monkeypatch.setattr(settings, "jooble_api_key", SecretStr(value))
+    return value
+
+
+@pytest.fixture
+def simulated_rights(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(
+        jooble,
+        "LOCAL_OPERATIONS",
+        frozenset({SourceOperation.SEARCH, SourceOperation.DISPLAY}),
+    )
+
+
+def test_jooble_configuration_cannot_grant_rights(
+    api_client: TestClient,
+    test_engine: Engine,
+    connection: MagicMock,
+    regional_key: str,
+) -> None:
+    result = api_client.post(
+        "/sources/search", json={"sources": ["jooble"], "query": JOOBLE_QUERY}
+    )
+    assert result.json()[0]["error"] == "source_operation_denied"
+    connection.assert_not_called()
+    with Session(test_engine) as db:
+        assert db.scalar(select(func.count()).select_from(SourceQuota)) == 0
+
+
+def test_jooble_regional_request_and_partial_page(
+    api_client: TestClient,
+    test_engine: Engine,
+    connection: MagicMock,
+    regional_key: str,
+    simulated_rights: None,
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    link = "https://br.jooble.org/jdp/-321?ref=exemplo"
+    job = {
+        "id": 321,
+        "title": "Vaga fictícia",
+        "link": link,
+        "source": "Publicador fictício",
+        "snippet": "<b>Dados</b> e testes",
+        "updated": "2026-12-01T10:30:00Z",
+    }
+    connection.return_value.getresponse.return_value = response(
+        200,
+        json.dumps(
+            {
+                "totalCount": 20,
+                "jobs": [job, {**job, "link": "https://exemplo.org/jdp/321"}],
+            }
+        ).encode(),
+    )
+
+    def search(page: int):
+        return api_client.post(
+            "/sources/search",
+            json={"sources": ["jooble"], "query": {**JOOBLE_QUERY, "page": page}},
+        )
+
+    result = search(2)
+    assert result.status_code == 200 and result.headers["cache-control"] == "no-store"
+    method, path = connection.return_value.request.call_args.args
+    assert method == "POST" and path == f"/api/{regional_key}"
+    assert json.loads(connection.return_value.request.call_args.kwargs["body"]) == {
+        "keywords": "dados",
+        "location": "Recife",
+        "page": 2,
+        "ResultOnPage": 2,
+    }
+    connection.assert_called_once_with("br.jooble.org", timeout=5)
+    source = result.json()[0]
+    assert source["source"] == "jooble" and source["attribution"] == "Jooble"
+    page = source["page"]
+    assert page["next_page"] == 3 and page["rejected"] == 1
+    (item,) = page["items"]
+    assert (
+        item["url"],
+        item["publisher"],
+        item["description"],
+        item["description_partial"],
+    ) == (link, job["source"], "Dados e testes", True)
+    assert item["posted_at"] is None and item["updated_at"] == job["updated"]
+    assert search(5).json()[0]["page"]["next_page"] is None
+    assert search(6).status_code == 422 and connection.call_count == 2
+    assert regional_key not in result.text + caplog.text
+    with Session(test_engine) as db:
+        quota = db.scalars(select(SourceQuota)).one()
+        assert (
+            quota.source.startswith("jooble:BR:") and regional_key not in quota.source
+        )
+        assert (
+            len(quota.attempts) == 2
+            and db.scalar(select(func.count()).select_from(Job)) == 0
+        )
+
+
+@pytest.mark.parametrize(
+    ("country", "key", "query", "code"),
+    [
+        ("US", "ficticia", JOOBLE_QUERY, "source_config"),
+        ("BR", None, JOOBLE_QUERY, "source_config"),
+        ("BR", "ficticia", {"search": "dados"}, "source_filter"),
+    ],
+)
+def test_jooble_invalid_input_stops_before_http(
+    api_client: TestClient,
+    connection: MagicMock,
+    regional_key: str,
+    simulated_rights: None,
+    monkeypatch: pytest.MonkeyPatch,
+    country: str,
+    key: str | None,
+    query: dict,
+    code: str,
+) -> None:
+    monkeypatch.setattr(settings, "jooble_country", country)
+    monkeypatch.setattr(settings, "jooble_api_key", SecretStr(key) if key else None)
+    result = api_client.post(
+        "/sources/search", json={"sources": ["jooble"], "query": query}
+    )
+    assert result.json()[0]["error"] == code
+    connection.assert_not_called()
+
+
+def test_jooble_quota_rotation_and_private_errors(
+    api_client: TestClient,
+    test_engine: Engine,
+    connection: MagicMock,
+    regional_key: str,
+    simulated_rights: None,
+    monkeypatch: pytest.MonkeyPatch,
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    connection.return_value.getresponse.side_effect = [
+        response(429),
+        response(403, regional_key.encode()),
+        OSError(f"/api/{regional_key}"),
+    ]
+    request = {"sources": ["jooble"], "query": JOOBLE_QUERY}
+
+    def error_code() -> str:
+        result = api_client.post("/sources/search", json=request)
+        assert regional_key not in result.text and regional_key not in caplog.text
+        return result.json()[0]["error"]
+
+    assert error_code() == error_code() == "source_quota"
+    assert connection.call_count == 1
+    monkeypatch.setattr(settings, "jooble_api_key", SecretStr("segunda-chave-ficticia"))
+    assert error_code() == "source_access_denied"
+    assert error_code() == "source_unavailable"
+    with Session(test_engine) as db:
+        quotas = db.scalars(select(SourceQuota)).all()
+        assert len(quotas) == 2 and sorted(len(q.attempts) for q in quotas) == [1, 2]
+        (until,) = [q.retry_after for q in quotas if q.retry_after]
+        assert until.astimezone(UTC).time().isoformat() == "00:00:00"
