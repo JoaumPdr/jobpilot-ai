@@ -15,7 +15,7 @@
 | **Branch base para retomada** | `phase/07-hardening-release`, criada de `develop` em `b83ca6b` |
 | **Última tarefa integrada** | [F7-T02 — Desempenho](tasks/FASE-07/F7-T02.md), em `c9f1dad` pelo PR #76 |
 | **Tarefa atual** | [F7-T03-a — Infraestrutura compartilhada e Remotive](tasks/FASE-07/F7-T03-a.md) |
-| **Estado** | F7-T03-a validada localmente. Migração da quota autorizada, busca transitória Remotive implementada e 648 testes aprovados em PostgreSQL. Integração na fase pendente |
+| **Estado** | F7-T03-a em revisão no [PR #77](https://github.com/JoaumPdr/jobpilot-ai/pull/77). O [CI da implementação](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47689400634) passou em `1f15ef1`. Integração na fase pendente |
 | **Último merge de fase** | `1ca8b93` em `develop` pelo PR #73 |
 | **Suíte de partida** | 630 testes aprovados em PostgreSQL na retomada da F7-T03-a. Após a primeira verificação, 633 aprovados |
 | **CI da F7-T02** | Aprovado na revisão `08dbac3` e no merge `c9f1dad`. [CI do PR](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674740055) · [CI do merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674889394) |
@@ -25,11 +25,11 @@
 | **Branch de retomada da preparação** | `feat/f7-t03-a-fontes`. O PR de implementação para a fase cabe ao fechamento da subtarefa |
 | **Último merge de fase no remoto** | Fase 6, em 2026-12-01 às 21h11 UTC em `develop`. [PR #73](https://github.com/JoaumPdr/jobpilot-ai/pull/73) |
 | **Tags e release** | [`fase-06`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-06) → `1ca8b93` · [`fase-05`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-05) → `fefebcc` · [MVP `v0.1.0`](https://github.com/JoaumPdr/jobpilot-ai/releases/tag/v0.1.0) → `b36000c` |
-| **GitHub** | O JP autorizou publicar e integrar a F7-T02. O conector retornou HTTP 403 na abertura do PR #76. A abertura, o CI e a integração usaram `gh` autenticado |
+| **GitHub** | Após o conector retornar HTTP 403, o JP autorizou usar o `gh` autenticado para abrir o PR #77 e acompanhar o CI |
 
 ### Próxima ação exata (uma frase, imperativa)
 
-> Confira o PR de `feat/f7-t03-a-fontes` para `phase/07-hardening-release` e o CI da revisão publicada antes de integrar. [Validação](tasks/FASE-07/F7-T03-a.md#execução)
+> Revise o [PR #77](https://github.com/JoaumPdr/jobpilot-ai/pull/77) e confira os checks da revisão que será integrada a `phase/07-hardening-release`. [Validação](tasks/FASE-07/F7-T03-a.md#execução)
 
 ---
 
