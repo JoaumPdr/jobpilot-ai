@@ -14,15 +14,15 @@ from __future__ import annotations
 
 import os
 import re
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from pathlib import Path
 
 import pytest
 from alembic import command
 from alembic.config import Config
 from fastapi.testclient import TestClient
-from sqlalchemy import Engine, create_engine, text
-from sqlalchemy.engine import URL, make_url
+from sqlalchemy import Engine, create_engine, event, text
+from sqlalchemy.engine import URL, Connection, ExecutionContext, make_url
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.core.config import settings
@@ -202,3 +202,30 @@ def api_client(test_engine: Engine) -> Iterator[TestClient]:
             connection.execute(
                 text(f"TRUNCATE TABLE {', '.join(_RESET_TABLES)} CASCADE")
             )
+
+
+@pytest.fixture
+def select_count(test_engine: Engine) -> Iterator[Callable[[], int]]:
+    """Conta os SELECTs do cliente sem capturar os parâmetros das consultas."""
+    count = 0
+
+    def on_execute(
+        _connection: Connection,
+        _cursor: object,
+        statement: str,
+        _parameters: object,
+        _context: ExecutionContext | None,
+        _executemany: bool,
+    ) -> None:
+        nonlocal count
+        if statement.lstrip().upper().startswith("SELECT"):
+            count += 1
+
+    def current_count() -> int:
+        return count
+
+    event.listen(test_engine, "before_cursor_execute", on_execute)
+    try:
+        yield current_count
+    finally:
+        event.remove(test_engine, "before_cursor_execute", on_execute)
