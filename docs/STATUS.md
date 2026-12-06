@@ -15,9 +15,9 @@
 | **Branch base para retomada** | `phase/07-hardening-release`, criada de `develop` em `b83ca6b` |
 | **Última tarefa integrada** | [F7-T02 — Desempenho](tasks/FASE-07/F7-T02.md), em `c9f1dad` pelo PR #76 |
 | **Tarefa atual** | [F7-T03-a — Infraestrutura compartilhada e Remotive](tasks/FASE-07/F7-T03-a.md) |
-| **Estado** | Marco A validado. Os dois hooks da Alethe persistiram como confiáveis em sessões novas. Cinco leituras concorrentes produziram cinco PostToolUse concluídos com o prazo de 20 s |
+| **Estado** | Marco A publicado em `22eade4`. Primeira verificação da F7-T03-a concluída com fontes sintéticas. Decisão de armazenamento da quota da Remotive pendente |
 | **Último merge de fase** | `1ca8b93` em `develop` pelo PR #73 |
-| **Suíte de partida** | 625 testes aprovados em PostgreSQL antes da preparação da F7-T03-a |
+| **Suíte de partida** | 630 testes aprovados em PostgreSQL na retomada da F7-T03-a. Após a primeira verificação, 633 aprovados |
 | **CI da F7-T02** | Aprovado na revisão `08dbac3` e no merge `c9f1dad`. [CI do PR](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674740055) · [CI do merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674889394) |
 | **CI do MVP v0.1.0** | [CI em develop](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919679044) · [CI em main](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919956283) |
 | **Repositório remoto** | `https://github.com/JoaumPdr/jobpilot-ai` |
@@ -29,11 +29,14 @@
 
 ### Próxima ação exata (uma frase, imperativa)
 
-> Retome a [primeira verificação da F7-T03-a](tasks/FASE-07/F7-T03-a.md#primeira-verificação).
+> Confirme com o JP onde registrar a quota de consultas da instalação antes de implementar e testar o adaptador Remotive com HTTP simulado. [Ficha da F7-T03-a](tasks/FASE-07/F7-T03-a.md#primeira-verificação)
 
 ---
 
 ## 2. O que foi feito na última sessão
+
+- **F7-T03-a em andamento.** O serviço devolveu uma vaga sintética com atribuição sem acionar os consumidores de dados. A importação autorizada usou lote `api` e a repetição contou uma duplicata. Duas fontes com a mesma URL produziram uma vaga. Somente o primeiro lote ficou vinculado à vaga. A persistência real segue bloqueada. Execução direta com `gpt-6.2-astra` em esforço alto e perfil Base do projeto. [Ficha e decisão pendente](tasks/FASE-07/F7-T03-a.md#primeira-verificação)
+- **Validação do ciclo.** 633 testes passaram em PostgreSQL, com os quatro avisos conhecidos do FastAPI. Ruff, formatação e Pyright aprovados nos arquivos alterados. Com 10 mil vagas, a primeira página levou 33,75 ms e a página filtrada profunda 59,57 ms, com um SELECT cada. A importação CSV de 5 mil vagas levou 3,42 s e fez 20 consultas de pré-carga.
 
 - **Marco A validado em 2026-12-06 (UTC).** Na sessão `01a24c88-7ca6-7632-82bf-f2755cfc3633`, o primeiro prompt produziu o aviso passivo às 18h05. `Get-Location` confirmou a raiz do checkout e `check-session` retornou 0 no contexto do usuário, com perfil `base` e estado `passive-observed`. Na sessão `01a24c8b-a76d-7373-b44a-57c9ad683b88`, iniciada pelo launcher, o Codex informou `completed` para UserPromptSubmit às 18:09:14 (1,246 s, aviso passivo) e PostToolUse após `Get-Location` às 18:09:18 (0,934 s, saída vazia). O registro mostrou os dois handlers de origem `user` como `trusted`, com prazos de 10 e 20 s, respectivamente.
 - **Repetição sob concorrência.** Na sessão `01a24c8c-5f89-7e70-b623-90904c92cc1f`, o launcher carregou o mesmo registro. O prompt concluiu às 18:10:01. As cinco leituras simultâneas cobriram o código do launcher, os manifestos e o cache do plugin, as referências Git e os metadados da configuração. Todas retornaram 0. Entre 18:10:14 e 18:10:18, o Codex informou `completed` para os cinco PostToolUse, com durações de 3,154 a 5,609 s. O mais lento ultrapassou o prazo antigo de 5 s. As três sessões gravaram estado passivo no diretório do projeto. [Procedimento e histórico do timeout](ALETHE_INSTRUCOES.md#7a-ativação-da-política-do-projeto)
