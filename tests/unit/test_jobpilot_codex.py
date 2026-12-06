@@ -1,5 +1,6 @@
 """Regressões da configuração local do launcher e do hook da Alethe."""
 
+import asyncio
 import json
 import os
 import shutil
@@ -115,14 +116,65 @@ def run_passive_hook(project: Path) -> Path:
     return next((project / "orchestrations/passive").glob(f"{SESSION}-*.json"))
 
 
-def test_check_confirms_real_hook_with_inferred_paths(project):
+def test_prompt_only_proves_passive_state_with_inferred_paths(project):
     state = run_passive_hook(project)
     result = jobpilot_codex.validate_session(project, check_hooks=True)
-    assert result["hooks"]["status"] == "confirmed"
+    assert result["hooks"]["status"] == "passive-observed"
     assert str(state) in result["hooks"]["detail"]
 
 
-@pytest.mark.parametrize("scenario", ["stale", "foreign_playbooks", "global_state"])
+@pytest.mark.parametrize(
+    ("trust", "active", "expected"),
+    [
+        ("trusted", True, "passive-observed"),
+        ("modified", True, "pending"),
+        ("trusted", False, "pending"),
+    ],
+)
+def test_check_requires_both_registered_events(trust, active, expected):
+    evidence = {"status": "passive-observed", "detail": "estado local"}
+    prompt = {
+        "eventName": "userPromptSubmit",
+        "command": "python Alethe/hook.py",
+        "enabled": True,
+        "trustStatus": "trusted",
+    }
+    post = {
+        **prompt,
+        "eventName": "postToolUse",
+        "trustStatus": trust,
+        "enabled": active,
+    }
+    handlers = [
+        prompt,
+        post,
+        {**post, "enabled": False, "pluginId": "alethe-orchestrate@alethe"},
+    ]
+    assert (
+        jobpilot_codex.check_hook_registration(evidence, handlers)["status"] == expected
+    )
+
+
+def test_reads_registration_without_starting_a_turn(tmp_path):
+    server = tmp_path / "servidor simulado.py"
+    server.write_text(
+        "import json, sys\n"
+        "for expected in ('initialize', 'initialized', 'hooks/list'):\n"
+        "    request = json.loads(sys.stdin.readline())\n"
+        "    assert request['method'] == expected\n"
+        "    if 'id' in request:\n"
+        "        result = {'data': [{'hooks': [{'key':'example'}], 'errors': []}]}\n"
+        "        print(json.dumps({'id': request['id'], 'result': result}), flush=True)\n",
+        encoding="utf-8",
+    )
+    assert asyncio.run(
+        jobpilot_codex.list_hook_handlers([sys.executable, str(server)])
+    ) == [{"key": "example"}]
+
+
+@pytest.mark.parametrize(
+    "scenario", ["stale", "touched_after_resume", "foreign_playbooks", "global_state"]
+)
 def test_check_does_not_confirm_unrelated_hook_evidence(project, monkeypatch, scenario):
     if scenario == "foreign_playbooks":
         books = project / "alethe-playbooks.yaml"
@@ -138,6 +190,12 @@ def test_check_does_not_confirm_unrelated_hook_evidence(project, monkeypatch, sc
     if scenario == "stale":
         cutoff = float(os.environ["JOBPILOT_CODEX_STARTED_AT"])
         os.utime(state, (cutoff - 1, cutoff - 1))
+    elif scenario == "touched_after_resume":
+        data = json.loads(state.read_text(encoding="utf-8"))
+        data["check"]["lastPrinted"] = (
+            float(os.environ["JOBPILOT_CODEX_STARTED_AT"]) - 1
+        )
+        state.write_text(json.dumps(data), encoding="utf-8")
     elif scenario == "foreign_playbooks":
         monkeypatch.delenv(PLAYBOOKS)
     else:
@@ -145,7 +203,9 @@ def test_check_does_not_confirm_unrelated_hook_evidence(project, monkeypatch, sc
         global_passive.mkdir(parents=True)
         shutil.copyfile(state, global_passive / state.name)
     evidence = jobpilot_codex.validate_session(project, check_hooks=True)["hooks"]
-    assert evidence["status"] == ("pending" if scenario == "stale" else "wrong")
+    assert evidence["status"] == (
+        "pending" if scenario in ("stale", "touched_after_resume") else "wrong"
+    )
 
 
 @pytest.mark.skipif(os.name != "nt", reason="O launcher usa PowerShell no Windows.")
@@ -154,9 +214,13 @@ def test_launcher_check_session_preserves_inherited_resolution(project, monkeypa
     assert pending.returncode == 2, pending.stderr
     assert "Hook Alethe (pending)" in pending.stderr
     run_passive_hook(project)
-    confirmed = powershell("check-session")
-    assert confirmed.returncode == 0, confirmed.stderr
-    assert "Hook Alethe (confirmed)" in confirmed.stderr
+    # O runner de CI não precisa ter Codex, plugins ou uma conta real.
+    shell = shutil.which("powershell.exe")
+    assert shell is not None
+    monkeypatch.setenv("PATH", str(Path(shell).parent))
+    unverified = powershell("check-session")
+    assert unverified.returncode == 2, unverified.stderr
+    assert "hooks/list" in unverified.stderr
     monkeypatch.delenv(POLICY)
     assert powershell("check-session").returncode == 1
 

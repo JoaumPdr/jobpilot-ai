@@ -15,7 +15,7 @@
 | **Branch base para retomada** | `phase/07-hardening-release`, criada de `develop` em `b83ca6b` |
 | **Última tarefa integrada** | [F7-T02 — Desempenho](tasks/FASE-07/F7-T02.md), em `c9f1dad` pelo PR #76 |
 | **Tarefa atual** | [F7-T03-a — Infraestrutura compartilhada e Remotive](tasks/FASE-07/F7-T03-a.md) |
-| **Estado** | Planejamento a–d aprovado. Ficha de partida preparada em `feat/f7-t03-a-fontes`. Implementação pendente |
+| **Estado** | Marco A de infraestrutura: PostToolUse passou de 5 para 20 s com autorização do JP. O Codex marcou o registro como `modified`. Aguardando revisão em `/hooks` e validação interativa em sessão nova antes dos coletores |
 | **Último merge de fase** | `1ca8b93` em `develop` pelo PR #73 |
 | **Suíte de partida** | 625 testes aprovados em PostgreSQL antes da preparação da F7-T03-a |
 | **CI da F7-T02** | Aprovado na revisão `08dbac3` e no merge `c9f1dad`. [CI do PR](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674740055) · [CI do merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674889394) |
@@ -29,11 +29,15 @@
 
 ### Próxima ação exata (uma frase, imperativa)
 
-> Abra a [primeira verificação da ficha](tasks/FASE-07/F7-T03-a.md#primeira-verificação) e teste com a fonte sintética que uma consulta autorizada para exibição transitória deixa o catálogo, os lotes e os serviços de análise intactos.
+> Inicie `.\scripts\JobPilot-Codex.ps1 start`, revise em `/hooks` o PostToolUse da Alethe de origem `user` com prazo de 20 s e valide prompt e ferramenta conforme a [§7A](ALETHE_INSTRUCOES.md#7a-ativação-da-política-do-projeto). Após confirmar os eventos reais e sua persistência em outra sessão, retome a [primeira verificação da ficha](tasks/FASE-07/F7-T03-a.md#primeira-verificação).
 
 ---
 
 ## 2. O que foi feito na última sessão
+
+- **Infraestrutura de desenvolvimento, separada da F7-T03-a.** Codex 0.174.0, plugin 24.0.0, CLI versionada v24, Python 3.12.14 do projeto e Windows PowerShell 5.1. O JP mostrou quatro timeouts de 5 s em ferramentas concorrentes. O registro Windows ativo funciona isoladamente. Oito eventos de teste sob carga exigiram até 10,73 s. O JP autorizou alterar apenas o prazo do PostToolUse de usuário para 20 s, com backup privado ao lado do TOML. A consulta oficial após o ajuste indicou UserPromptSubmit confiável e PostToolUse modificado, aguardando revisão humana. Ambos os comandos passaram isoladamente com estado no projeto. O novo diagnóstico distingue aviso passivo, confiança e validação real dos eventos. [Diagnóstico e reversão](ALETHE_INSTRUCOES.md#7a-ativação-da-política-do-projeto)
+- O JP já consultou Remotive, Jooble e Adzuna por e-mail. Respostas pendentes. As permissões documentadas continuam sendo as de referência.
+- **Validação de infraestrutura.** Partida com 625 testes. Após as regressões do launcher, 630 testes passaram em PostgreSQL, com quatro avisos conhecidos do FastAPI. Ruff, formatação, tipagem dos arquivos alterados e lockfile aprovados. No contexto do usuário, `check-session` retornou 2 para `postToolUse: confiança modified`. As validações de execução interativa após a mudança de prazo e de persistência após reiniciar continuam pendentes.
 
 - **Preparação da F7-T03.** O JP aprovou as subtarefas a–d e a meta mínima de uma fonte funcional e autorizada no painel. O líder confirmou a política e o hook da Alethe do projeto e usou `gpt-6.2-astra` com esforço alto, em execução direta. A infraestrutura pode avançar com dados sintéticos enquanto o JP esclarece as permissões pendentes dos fornecedores. [Decisão](adr/0013-fontes-locais-por-capacidade.md) · [Matriz de permissões](privacy-and-sources.md) · [Ficha de partida](tasks/FASE-07/F7-T03-a.md)
 

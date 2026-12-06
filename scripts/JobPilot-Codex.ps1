@@ -126,7 +126,7 @@ try {
     if ($Action -eq 'check-session') {
         $evidence = $effective.hooks
         switch ($evidence.status) {
-            'confirmed' { $result = 0 }
+            'passive-observed' { $result = 0 }
             'wrong' { $result = 1 }
             'pending' { $result = 2 }
         }
