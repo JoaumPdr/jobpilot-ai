@@ -1,5 +1,6 @@
 """Diagnóstico local da Alethe e inicialização isolada do Codex no Windows."""
 
+import asyncio
 import json
 import math
 import os
@@ -128,9 +129,23 @@ def hook_evidence(
                         "status": "wrong",
                         "detail": "O intervalo registrado pelo hook diverge dos playbooks do projeto.",
                     }
+                # Uma sessão retomada pode tocar o arquivo sem emitir um novo aviso.
+                printed = check.get("lastPrinted")
+                if (
+                    type(printed) not in (int, float)
+                    or not cutoff <= printed <= time.time()
+                ):
+                    return {
+                        "status": "pending",
+                        "detail": "O estado não contém um aviso passivo emitido desde a inicialização.",
+                    }
                 return {
-                    "status": "confirmed",
-                    "detail": f"Estado do hook passivo desta execução: {project_state}.",
+                    "status": "passive-observed",
+                    "detail": (
+                        f"Estado passivo desta sessão: {project_state}. "
+                        "Resultados individuais de UserPromptSubmit e PostToolUse "
+                        "precisam ser conferidos no Codex."
+                    ),
                 }
     except (AttributeError, OSError, ValueError) as error:
         return {
@@ -156,6 +171,92 @@ def codex_command(executable: Path) -> list[str]:
         )
     # Evita a reinterpretação das aspas e dos argumentos vazios pelo cmd.exe.
     return [node, str(entry)]
+
+
+async def list_hook_handlers(command: list[str]) -> list[dict]:
+    """Consulta o registro oficial sem iniciar um turno nem aprovar handlers."""
+    process = await asyncio.create_subprocess_exec(
+        *command,
+        "--no-daemon",
+        "app-server",
+        stdin=asyncio.subprocess.PIPE,
+        stdout=asyncio.subprocess.PIPE,
+        limit=2**20,
+    )
+    assert process.stdin is not None and process.stdout is not None
+    writer, reader = process.stdin, process.stdout
+
+    async def send(message: dict) -> None:
+        writer.write(json.dumps(message).encode() + b"\n")
+        await writer.drain()
+
+    async def response(request_id: int) -> dict:
+        while line := await reader.readline():
+            message = json.loads(line)
+            if message.get("id") == request_id:
+                if "error" in message:
+                    raise ValueError("O app-server recusou a consulta de diagnóstico.")
+                return message["result"]
+        raise ValueError("O app-server encerrou antes de responder ao diagnóstico.")
+
+    try:
+        async with asyncio.timeout(20):
+            await send(
+                {
+                    "id": 1,
+                    "method": "initialize",
+                    "params": {
+                        "clientInfo": {"name": "jobpilot_diagnostico", "version": "1"},
+                        "capabilities": {"experimentalApi": True},
+                    },
+                }
+            )
+            await response(1)
+            await send({"method": "initialized"})
+            await send(
+                {"id": 2, "method": "hooks/list", "params": {"cwds": [os.getcwd()]}}
+            )
+            result = await response(2)
+            if len(result["data"]) != 1 or result["data"][0].get("errors"):
+                raise ValueError("O registro de hooks do diretório está incompleto.")
+            return [hook for entry in result["data"] for hook in entry["hooks"]]
+    finally:
+        writer.close()
+        try:
+            await asyncio.wait_for(process.wait(), timeout=5)
+        except TimeoutError:
+            process.kill()
+            await process.wait()
+
+
+def check_hook_registration(evidence: dict, handlers: list[dict]) -> dict:
+    """Um estado passivo anterior não atesta a confiança no registro atual."""
+    for event in ("userPromptSubmit", "postToolUse"):
+        enabled = [
+            hook
+            for hook in handlers
+            if hook["eventName"] == event
+            and hook["enabled"]
+            and (
+                "alethe-orchestrate" in str(hook.get("pluginId", ""))
+                or (
+                    "alethe" in str(hook.get("command", "")).lower()
+                    and "hook.py" in str(hook.get("command", "")).lower()
+                )
+            )
+        ]
+        if len(enabled) != 1:
+            return {
+                "status": "pending",
+                "detail": f"{event}: encontrados {len(enabled)} handlers ativos da Alethe. Confira /hooks.",
+            }
+        trust = enabled[0]["trustStatus"]
+        if trust != "trusted":
+            return {
+                "status": "pending",
+                "detail": f"{event}: confiança {trust}. Revise o comando em /hooks e valide em uma sessão nova.",
+            }
+    return evidence
 
 
 def start_codex(executable: Path, arguments: list[str]) -> int:
@@ -194,11 +295,25 @@ def main() -> int:
         if action == "start":
             arguments = json.loads(os.environ.pop("JOBPILOT_CODEX_ARGUMENTS"))
             return start_codex(Path(target), arguments)
-        print(
-            json.dumps(
-                validate_session(Path(target), check_hooks=action == "check-session")
-            )
-        )
+        result = validate_session(Path(target), check_hooks=action == "check-session")
+        if (
+            action == "check-session"
+            and result["hooks"]["status"] == "passive-observed"
+        ):
+            try:
+                executable = shutil.which("codex")
+                if not executable:
+                    raise ValueError("Codex ausente no PATH.")
+                handlers = asyncio.run(
+                    list_hook_handlers(codex_command(Path(executable)))
+                )
+                result["hooks"] = check_hook_registration(result["hooks"], handlers)
+            except (KeyError, TypeError, OSError, ValueError):
+                result["hooks"] = {
+                    "status": "pending",
+                    "detail": "Não foi possível verificar o registro por hooks/list. Confira a versão e /hooks.",
+                }
+        print(json.dumps(result))
         return 0
     except (OSError, ValueError) as error:
         print(f"JobPilot AI: {error}", file=sys.stderr)

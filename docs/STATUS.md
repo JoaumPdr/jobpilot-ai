@@ -14,25 +14,38 @@
 | **Fase atual** | Fase 7 — Hardening e release |
 | **Branch base para retomada** | `phase/07-hardening-release`, criada de `develop` em `b83ca6b` |
 | **Última tarefa integrada** | [F7-T02 — Desempenho](tasks/FASE-07/F7-T02.md), em `c9f1dad` pelo PR #76 |
-| **Próxima entrada do backlog** | F7-T03 — Primeiro coletor autorizado (opcional) |
-| **Estado da próxima entrada** | Aguardando decisão do JP sobre executar a tarefa opcional e qual fonte avaliar |
+| **Tarefa atual** | [F7-T03-a — Infraestrutura compartilhada e Remotive](tasks/FASE-07/F7-T03-a.md) |
+| **Estado** | F7-T03-a em revisão no [PR #77](https://github.com/JoaumPdr/jobpilot-ai/pull/77). O [CI da implementação](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47689400634) passou em `1f15ef1`. Integração na fase pendente |
 | **Último merge de fase** | `1ca8b93` em `develop` pelo PR #73 |
-| **Testes** | **625 testes aprovados** em PostgreSQL na F7-T02 |
-| **CI da tarefa** | Aprovado na revisão `08dbac3` e no merge `c9f1dad`. [CI do PR](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674740055) · [CI do merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674889394) |
+| **Suíte de partida** | 630 testes aprovados em PostgreSQL na retomada da F7-T03-a. Após a primeira verificação, 633 aprovados |
+| **CI da F7-T02** | Aprovado na revisão `08dbac3` e no merge `c9f1dad`. [CI do PR](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674740055) · [CI do merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674889394) |
 | **CI do MVP v0.1.0** | [CI em develop](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919679044) · [CI em main](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919956283) |
 | **Repositório remoto** | `https://github.com/JoaumPdr/jobpilot-ai` |
-| **Sincronização com o remoto** | A F7-T02 está no histórico da fase pelo merge `c9f1dad`. A auditoria posterior ao encerramento conferiu a base `e674e93` local e remota |
+| **Base da tarefa** | `600c989` publicado em `phase/07-hardening-release` após a limpeza. Inclui a F7-T02 |
+| **Branch de retomada da preparação** | `feat/f7-t03-a-fontes`. O PR de implementação para a fase cabe ao fechamento da subtarefa |
 | **Último merge de fase no remoto** | Fase 6, em 2026-12-01 às 21h11 UTC em `develop`. [PR #73](https://github.com/JoaumPdr/jobpilot-ai/pull/73) |
 | **Tags e release** | [`fase-06`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-06) → `1ca8b93` · [`fase-05`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-05) → `fefebcc` · [MVP `v0.1.0`](https://github.com/JoaumPdr/jobpilot-ai/releases/tag/v0.1.0) → `b36000c` |
-| **GitHub** | O JP autorizou publicar e integrar a F7-T02. O conector retornou HTTP 403 na abertura do PR #76. A abertura, o CI e a integração usaram `gh` autenticado |
+| **GitHub** | Após o conector retornar HTTP 403, o JP autorizou usar o `gh` autenticado para abrir o PR #77 e acompanhar o CI |
 
 ### Próxima ação exata (uma frase, imperativa)
 
-> Confirme com o JP se a F7-T03 opcional será executada e qual fonte autorizada poderá ser avaliada antes de abrir outra branch.
+> Revise o [PR #77](https://github.com/JoaumPdr/jobpilot-ai/pull/77) e confira os checks da revisão que será integrada a `phase/07-hardening-release`. [Validação](tasks/FASE-07/F7-T03-a.md#execução)
 
 ---
 
 ## 2. O que foi feito na última sessão
+
+- **F7-T03-a validada localmente.** O JP autorizou a migração da quota. O modelo usa a diretiva de nome de tabela de `Base`. A busca Remotive descarta itens inválidos e apresenta as vagas válidas com atribuição. O ciclo de migração, os limites sob concorrência e os retries passaram em PostgreSQL. Suíte completa de 648 testes, quatro avisos conhecidos, Ruff, formatação, Pyright e lock aprovados. A cobertura atingiu 97,74% na aplicação e 96,23% nos serviços. Execução direta com o perfil Base do projeto. [Medições do RNF-09](tasks/FASE-07/F7-T03-a.md#execução) · [Quota](adr/0014-quota-das-fontes.md)
+
+- **F7-T03-a em andamento.** O serviço devolveu uma vaga sintética com atribuição sem acionar os consumidores de dados. A importação autorizada usou lote `api` e a repetição contou uma duplicata. Duas fontes com a mesma URL produziram uma vaga. Somente o primeiro lote ficou vinculado à vaga. A persistência real segue bloqueada. Execução direta com `gpt-6.2-astra` em esforço alto e perfil Base do projeto. [Ficha e decisão pendente](tasks/FASE-07/F7-T03-a.md#primeira-verificação)
+- **Validação do ciclo.** 633 testes passaram em PostgreSQL, com os quatro avisos conhecidos do FastAPI. Ruff, formatação e Pyright aprovados nos arquivos alterados. Com 10 mil vagas, a primeira página levou 33,75 ms e a página filtrada profunda 59,57 ms, com um SELECT cada. A importação CSV de 5 mil vagas levou 3,42 s e fez 20 consultas de pré-carga.
+
+- **Marco A validado em 2026-12-06 (UTC).** Na sessão `01a24c88-7ca6-7632-82bf-f2755cfc3633`, o primeiro prompt produziu o aviso passivo às 18h05. `Get-Location` confirmou a raiz do checkout e `check-session` retornou 0 no contexto do usuário, com perfil `base` e estado `passive-observed`. Na sessão `01a24c8b-a76d-7373-b44a-57c9ad683b88`, iniciada pelo launcher, o Codex informou `completed` para UserPromptSubmit às 18:09:14 (1,246 s, aviso passivo) e PostToolUse após `Get-Location` às 18:09:18 (0,934 s, saída vazia). O registro mostrou os dois handlers de origem `user` como `trusted`, com prazos de 10 e 20 s, respectivamente.
+- **Repetição sob concorrência.** Na sessão `01a24c8c-5f89-7e70-b623-90904c92cc1f`, o launcher carregou o mesmo registro. O prompt concluiu às 18:10:01. As cinco leituras simultâneas cobriram o código do launcher, os manifestos e o cache do plugin, as referências Git e os metadados da configuração. Todas retornaram 0. Entre 18:10:14 e 18:10:18, o Codex informou `completed` para os cinco PostToolUse, com durações de 3,154 a 5,609 s. O mais lento ultrapassou o prazo antigo de 5 s. As três sessões gravaram estado passivo no diretório do projeto. [Procedimento e histórico do timeout](ALETHE_INSTRUCOES.md#7a-ativação-da-política-do-projeto)
+- O JP já consultou Remotive, Jooble e Adzuna por e-mail. Respostas pendentes. As permissões documentadas continuam sendo as de referência.
+- **Validação anterior do launcher.** Partida com 625 testes. Após as regressões do launcher, 630 testes passaram em PostgreSQL, com quatro avisos conhecidos do FastAPI. Ruff, formatação, tipagem dos arquivos alterados e lockfile aprovados. Logo após o ajuste de prazo autorizado pelo JP, `check-session` retornou 2 enquanto o PostToolUse tinha confiança `modified`.
+
+- **Preparação da F7-T03.** O JP aprovou as subtarefas a–d e a meta mínima de uma fonte funcional e autorizada no painel. O líder confirmou a política e o hook da Alethe do projeto e usou `gpt-6.2-astra` com esforço alto, em execução direta. A infraestrutura pode avançar com dados sintéticos enquanto o JP esclarece as permissões pendentes dos fornecedores. [Decisão](adr/0013-fontes-locais-por-capacidade.md) · [Matriz de permissões](privacy-and-sources.md) · [Ficha de partida](tasks/FASE-07/F7-T03-a.md)
 
 - **Administração Git — 2026-12-06.** Na base `e674e93`, o JP aprovou a exclusão das 47 candidatas auditadas e de três referências adicionais. As 43 branches de tarefas e as sete de fases encerradas foram excluídas localmente e no GitHub em dois lotes. A verificação por ponta cobriu PR mesclado, ancestralidade, proteção e worktree. Depois da limpeza, as 50 pontas continuavam alcançáveis em `main`, `develop` ou `phase/07-hardening-release`. As três referências coincidiam com o remoto. As oito tags e o release `v0.1.0` foram conferidos. [ADR 0009](adr/0009-sincronizacao-github.md)
 
@@ -269,14 +282,17 @@
 ## 3. O que falta na tarefa atual (lista concreta)
 
 **Última tarefa integrada.** F7-T02, PR #76. [Ficha](tasks/FASE-07/F7-T02.md)
-**Próxima entrada.** F7-T03 opcional, conforme o [backlog](BACKLOG.md).
+**Tarefa atual.** F7-T03-a, conforme o [backlog](BACKLOG.md).
 
 - [x] Confirmar a base sincronizada, a suíte de partida e a política do projeto.
 - [x] Medir os dois fluxos do RNF-09, conferir os planos e proteger as contagens de consultas.
 - [x] Conferir o Ruff, a tipagem e a suíte completa.
 - [x] Publicar a branch e abrir o PR após autorização.
 - [x] Conferir o CI, integrar e marcar a F7-T02 no backlog.
-- [ ] Confirmar com o JP se a F7-T03 opcional será executada.
+- [x] Registrar o planejamento aprovado da F7-T03 e os critérios da primeira subtarefa.
+- [x] Implementar o contrato e validar as capacidades com fixtures sintéticas.
+- [x] Integrar a importação estruturada e validar Remotive sob as condições documentadas.
+- [ ] Integrar a F7-T03-a na branch da fase com CI verde.
 
 - [x] Conferir o RF-13, as seis entregas e a documentação das métricas.
 - [x] Registrar o gate, a suíte e a evidência do CI da fase.

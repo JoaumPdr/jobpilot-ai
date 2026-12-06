@@ -1066,3 +1066,18 @@ finalizada devolve o resultado gravado. [Estados e retomada](pipeline.md#persist
 Se a importação falhar depois da reserva do UUID, consulte-o pelo GET para ver
 o status `failed` e a etapa em `errors`. Para corrigir o conteúdo do arquivo,
 envie o novo CSV com um novo UUID.
+
+## Busca em fontes externas
+
+`POST /sources/search` recebe uma lista de 1 a 10 identificadores em `sources` e os filtros opcionais em `query`. A Remotive aceita `search`, `category`, `company_name` e `limit` (1 a 100, padrão 50). A API responde 422 a um filtro desconhecido. Nomes repetidos na mesma requisição contam como uma busca.
+
+A resposta 200 contém um resultado por fonte e o cabeçalho `Cache-Control: no-store`. No sucesso, cada entrada inclui `source`, `attribution`, `publication_delay_hours` e `page`. Apresente `items` como texto, dê crédito à Remotive e mantenha o link de cada anúncio. `rejected` conta itens descartados. Com ambos os contadores de vagas válidas e rejeitadas em zero, o fornecedor retornou uma lista vazia. A Remotive oferece consulta e exibição transitórias.
+
+| Erro por fonte | Como proceder |
+|---|---|
+| `not_found` | Confira o identificador e se a fonte foi habilitada no ambiente da API. |
+| `source_quota` | Aguarde o fim da janela local ou do prazo indicado pelo fornecedor. |
+| `source_quota_unavailable` | Confira o PostgreSQL e a migração `000000000012`. |
+| `source_access_denied` | O fornecedor respondeu 401 ou 403. Verifique as condições de acesso. |
+| `source_timeout`, `source_unavailable` | Confira a conectividade e tente de novo dentro da quota. |
+| `source_response` | O fornecedor retornou uma resposta inesperada. As demais fontes seguem a consulta. |

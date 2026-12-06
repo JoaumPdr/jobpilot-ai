@@ -580,6 +580,10 @@ candidatura em ordem de horário e ID. O downgrade da revisão
 `000000000011` remove a tabela de entrevistas e preserva as candidaturas.
 [Contrato HTTP](api.md#entrevistas)
 
+## Quota de fontes externas
+
+A revisão `000000000012` cria `source_quotas`. Cada fornecedor tem um registro com `id` UUID, `source` único, `attempts` (array de instantes com fuso) e `retry_after` (instante opcional com fuso). A reserva bloqueia a linha, descarta horários fora da janela ao gravar uma tentativa e confirma a transação antes do HTTP. Os processos da instalação compartilham o mesmo orçamento após reinícios. O downgrade remove a tabela e seu histórico de quota. [Decisão](adr/0014-quota-das-fontes.md)
+
 ## Pendência registrada
 
 O `PLANO.md` §5.1 previa `years` em `candidate_skills`; a decisão de

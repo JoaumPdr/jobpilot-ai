@@ -21,6 +21,7 @@ from typing import Protocol
 
 from pydantic import ValidationError
 
+from app.collectors.base import SourcePage
 from app.core.errors import ConflictError, InvalidDataError
 from app.models import ImportBatch, ImportKind
 from app.schemas.imports import ImportRowError
@@ -127,16 +128,6 @@ class JobImportService:
         self._normalize_header(reader)
 
         batch_source = (source or "").strip() or "csv"
-        batch = ImportBatch(
-            source=batch_source,
-            kind=ImportKind.CSV.value,
-            filename=filename,
-        )
-        self._batches.add(batch)
-        # O `id` e o `started_at` (default do banco) precisam existir antes de
-        # ligar cada vaga ao lote.
-        self._batches.flush()
-
         errors: list[ImportRowError] = []
         total = 0
         # Linhas válidas ficam em memória para a checagem de dedup em bloco.
@@ -188,6 +179,45 @@ class JobImportService:
 
             pending.append((line, data))
 
+        batch = ImportBatch(
+            source=batch_source, kind=ImportKind.CSV.value, filename=filename
+        )
+        return self._import_records(batch, total, pending, errors)
+
+    def import_page(self, source: str, page: SourcePage) -> ImportBatch:
+        """Importa registros da fonte autorizada pelo serviço de coleta."""
+        pending: list[tuple[int, JobCreate]] = []
+        errors: list[ImportRowError] = []
+        for index, item in enumerate(page.items, start=1):
+            payload = item.model_dump(include=set(JobCreate.model_fields))
+            try:
+                data = JobCreate.model_validate({**payload, "source": source})
+            except ValidationError as exc:
+                for error in exc.errors():
+                    field = ".".join(str(part) for part in error["loc"])
+                    errors.append(
+                        ImportRowError(
+                            row=index,
+                            field=field or "item",
+                            message="Campo inválido para importação.",
+                        )
+                    )
+            else:
+                pending.append((index, data))
+        batch = ImportBatch(source=source, kind=ImportKind.API.value)
+        return self._import_records(
+            batch, len(page.items) + page.rejected, pending, errors
+        )
+
+    def _import_records(
+        self,
+        batch: ImportBatch,
+        total: int,
+        pending: list[tuple[int, JobCreate]],
+        errors: list[ImportRowError],
+    ) -> ImportBatch:
+        self._batches.add(batch)
+        self._batches.flush()
         rejected = total - len(pending)
         existing_urls, existing_external_ids = self._prefetch(pending)
 
