@@ -14,26 +14,30 @@
 | **Fase atual** | Fase 7 — Hardening e release |
 | **Branch base para retomada** | `phase/07-hardening-release`, criada de `develop` em `b83ca6b` |
 | **Última tarefa integrada** | [F7-T03-d — Remotive no painel](tasks/FASE-07/F7-T03-d.md), em `545b6c6` pelo [PR #78](https://github.com/JoaumPdr/jobpilot-ai/pull/78) |
-| **Tarefa atual** | F7-T03-d integrada. F7-T03-b e c em espera. F7-T04 é a próxima tarefa independente do backlog |
+| **Tarefa atual** | F7-T04 — Cobertura e fluxo de ponta a ponta. F7-T03-b e c em espera |
 | **Estado** | CI aprovado no [PR #78](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47692572016) e no [merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47692741154). JP autorizou o painel com a Remotive e confirmou as pendências das outras fontes |
 | **Último merge de fase** | `1ca8b93` em `develop` pelo PR #73 |
-| **Suíte de partida** | A base da F7-T03-d contém o merge da F7-T03-a com 648 testes aprovados em PostgreSQL e quatro avisos conhecidos do FastAPI |
+| **Suíte de partida** | F7-T04 iniciou em `50e5f1a` com 650 testes aprovados em PostgreSQL e quatro avisos conhecidos do FastAPI |
 | **CI da F7-T02** | Aprovado na revisão `08dbac3` e no merge `c9f1dad`. [CI do PR](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674740055) · [CI do merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674889394) |
 | **CI do MVP v0.1.0** | [CI em develop](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919679044) · [CI em main](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919956283) |
 | **Repositório remoto** | `https://github.com/JoaumPdr/jobpilot-ai` |
 | **Base para as próximas alterações** | `phase/07-hardening-release` com o merge `545b6c6` |
 | **Branch da última tarefa integrada** | `feat/f7-t03-d-painel-fontes` |
+| **Branch da tarefa** | `test/f7-t04-fluxo-completo` |
 | **Último merge de fase no remoto** | Fase 6, em 2026-12-01 às 21h11 UTC em `develop`. [PR #73](https://github.com/JoaumPdr/jobpilot-ai/pull/73) |
 | **Tags e release** | [`fase-06`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-06) → `1ca8b93` · [`fase-05`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-05) → `fefebcc` · [MVP `v0.1.0`](https://github.com/JoaumPdr/jobpilot-ai/releases/tag/v0.1.0) → `b36000c` |
 | **GitHub** | Após o conector retornar HTTP 403, o JP autorizou usar o `gh` autenticado para os PRs #77 e #78 e acompanhar o CI |
 
 ### Próxima ação exata (uma frase, imperativa)
 
-> Confira se chegaram as condições da Jooble ou da Adzuna. Para a próxima tarefa independente, consulte a entrada F7-T04 no backlog antes de abrir sua branch.
+> Acompanhe pelo `gh` o PR da F7-T04 para `phase/07-hardening-release` e integre após o CI verde.
 
 ---
 
 ## 2. O que foi feito na última sessão
+
+- A F7-T04 passou com 650 testes em PostgreSQL. O cenário da importação ao funil no Streamlit usa LLM simulado e verifica a revisão humana do currículo e da candidatura. A cobertura atingiu 97,74% na aplicação e 96,23% nos serviços. [Ficha](tasks/FASE-07/F7-T04.md)
+- O cenário foi publicado em `6d0ed9e`. Após o HTTP 403 do conector, JP autorizou o `gh` para abrir o PR da F7-T04, acompanhar o CI e mesclar após aprovação. [Branch da F7-T04](https://github.com/JoaumPdr/jobpilot-ai/tree/test/f7-t04-fluxo-completo)
 
 - F7-T03-d publicada em `72255b2`, com 650 testes aprovados, quatro avisos conhecidos do FastAPI e as metas de cobertura e desempenho atendidas. O conector retornou HTTP 403 ao abrir o PR. JP autorizou o `gh` para abrir o PR da F7-T03-d, acompanhar o CI e mesclar com a verificação aprovada. [Validação](tasks/FASE-07/F7-T03-d.md#validação-local)
 

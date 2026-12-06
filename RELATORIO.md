@@ -562,3 +562,7 @@ A API local ganhou busca explícita na Remotive com atribuição e link original
 ### F7-T03-d — Consulta Remotive no painel
 
 Em Vagas, o FastAPI informa a disponibilidade antes de o usuário enviar a busca. O painel exibe a atribuição, o link original e o resultado por fonte. Os anúncios saem da tela na interação seguinte. O teste ponta a ponta usa o Streamlit, a API e o PostgreSQL com uma resposta fictícia da Remotive. Ele verifica que a ação grava somente metadados de quota. Jooble e Adzuna aguardam as condições de uso da instalação. [Ficha da integração](docs/tasks/FASE-07/F7-T03-d.md)
+
+### F7-T04 — Cobertura e fluxo de ponta a ponta
+
+O cenário completo acompanha a mesma vaga da importação CSV até os indicadores no painel. Ele verifica a análise simulada, a recusa de uma adaptação sem evidência, a exportação da versão aprovada, as transições de candidatura e o registro da entrevista. O PostgreSQL persiste o fluxo e o Streamlit lê as métricas pelo FastAPI. [Ficha e reprodução](docs/tasks/FASE-07/F7-T04.md)
