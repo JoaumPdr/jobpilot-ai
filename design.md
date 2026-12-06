@@ -67,6 +67,7 @@ PostgreSQL. [Execução do painel](README.md#painel-streamlit)
 | 0009 | GitHub como remoto e fonte da verdade (MCP + git local) | aceito |
 | [0011](docs/adr/0011-distribuicao-local-docker-compose.md) | Distribuição local da v1.0.0 com Docker Compose | aceito |
 | [0012](docs/adr/0012-adiar-embeddings-multilingues.md) | Adoção de embeddings multilíngues adiada após a avaliação da Fase 2 | aceito |
+| [0013](docs/adr/0013-fontes-locais-por-capacidade.md) | Fontes locais BYOK e permissões por operação | aceito |
 
 ---
 

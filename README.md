@@ -91,6 +91,22 @@ No pipeline, a análise opcional recebe até dez vagas com score ≥ 0,80 por lo
 `LLM_BUDGET_USD` é uma configuração reservada para uso futuro.
 [Estratégia LLM](docs/llm-strategy.md)
 
+## Configuração das fontes de vagas
+
+Hoje você pode cadastrar vagas manualmente ou importar uma planilha CSV. Essas opções funcionam na sua instalação sem conta externa, chave ou assinatura paga. [Como cadastrar e importar vagas](#fluxo-da-fase-1)
+
+As três fontes abaixo estão **em preparação para a v1.0.0**. A tabela ajuda a conhecer as opções. A busca nesses serviços pelo JobPilot AI ainda não está disponível.
+
+| Fonte pretendida | Cobertura | Cadastro e credenciais | Acesso gratuito e limites |
+|---|---|---|---|
+| Remotive | Vagas remotas internacionais, com possíveis restrições de país | API pública sem cadastro ou chave | Atraso de 24 h. A Remotive recomenda até quatro consultas diárias. [Documentação e limites](https://github.com/remotive-com/remote-jobs-api) |
+| Jooble | Vagas por país, começando pelo Brasil | Solicitação de chave no site do país. O formulário pede um site. A elegibilidade para instalação pessoal está em confirmação | A documentação indica 100 buscas por chave e país por dia. [Cadastro brasileiro](https://br.jooble.org/api/about) · [Condições e limites](https://help.jooble.org/en/support/solutions/articles/60001448238) |
+| Adzuna | Vagas por mercado, incluindo o Brasil | Conta de desenvolvedor com identificador da aplicação (App ID) e chave (App Key) | A busca pessoal é prevista nos termos. O acesso gratuito é para avaliação. Consulte o limite e os planos da sua conta. [Criar conta](https://developer.adzuna.com/signup) · [Termos](https://developer.adzuna.com/docs/terms_of_service) |
+
+O JobPilot AI tem distribuição oficial gratuita e não comercial. Cada pessoa executa o cliente no próprio computador. A licença MIT permite reutilizar o código. Cada fornecedor define os direitos sobre seus anúncios, as condições de exibição e os limites de acesso, que podem mudar. A distribuição do aplicativo não inclui um banco público de vagas. [Licença do código](LICENSE)
+
+Nas integrações autenticadas, você obterá suas próprias credenciais no site do fornecedor e as configurará na instalação local. É isso que significa **BYOK**. A instalação usará a chave diretamente com o serviço escolhido e as consultas consumirão a quota da sua conta. Guarde suas chaves em local privado. O projeto não fornece chaves compartilhadas nem opera um servidor de coleta.
+
 ## Execução
 
 ```bash

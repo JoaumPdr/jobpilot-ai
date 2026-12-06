@@ -46,12 +46,38 @@ localmente a partir do snapshot em `data/golden/`. A curadoria omite
 currículos, nomes, contatos, locais e links de anúncio.
 [Procedência e protocolo](../data/golden/README.md)
 
+### Permissões por operação para a v1.0.0
+
+Revisão documental de 6 de dezembro de 2026. As três fontes estão em planejamento. A matriz orienta o desenvolvimento local com fixtures sintéticas. Uma conta habilitada no fornecedor dá acesso técnico à API. A aplicação também precisa cumprir as condições da operação solicitada. Cada usuário utiliza a própria conta quando exigida.
+
+| Operação | Remotive | Jooble | Adzuna |
+|---|---|---|---|
+| Consulta | API pública para divulgar vagas remotas | Busca documentada para integradores com chave regional. Confirmar elegibilidade de uma instalação pessoal sem site público | Busca pessoal por emprego expressamente permitida, conforme acesso concedido à conta |
+| Exibição | Com crédito à Remotive, link original e acesso ao anúncio sem exigir cadastro | A documentação prevê exibição de resultados. Confirmar condições para o cliente local e crédito exigido | Permitida com marca e link exigidos por anúncio. Preservar o redirecionamento fornecido |
+| Persistência local | Pendente | Pendente | Pendente |
+| Matching determinístico local e ranking | Pendente | Pendente | Pendente |
+| LLM local | Pendente | Pendente | Pendente |
+| LLM externo | Pendente | Pendente | Pendente |
+| Analytics | Pendente | Pendente | Pesquisa pessoal ou acadêmica consta nos termos, com condições específicas. Analytics do produto pendente |
+| Retenção e exclusão | Prazo de cache e cópias duráveis pendentes | Prazo e condições de exclusão pendentes | Revogação exige remoção de dados exibidos. Prazo de retenção local, cache e backups pendentes |
+| Atribuição | Identificar a Remotive como origem e preservar sua URL | Preservar origem e URL retornadas. Confirmar a forma de atribuição com a Jooble | Marca Adzuna com ao menos 116 × 23 px e link regional. Estimativas Jobsworth têm marca, texto e destino próprios |
+
+**Remotive.** Busca sem chave. Há atraso de 24 horas na publicação pela API. O fornecedor recomenda até quatro consultas por dia e informa que mais de duas por minuto podem resultar em bloqueio. Aplicar o orçamento a todas as pesquisas da instalação, inclusive tentativas repetidas. O link de candidatura deve passar pela Remotive. A divulgação tem restrições sobre envio dos anúncios a outras plataformas. [API pública](https://remotive.com/remote-jobs/api) · [Instruções e limites](https://github.com/remotive-com/remote-jobs-api) · [Termos gerais](https://support.remotive.com/en/article/terms-of-service-u4kbkf/)
+
+**Jooble.** A chave gratuita é individual por país e chega por e-mail após o cadastro regional. A documentação indica 100 requisições diárias por chave e país, com reposição à meia-noite UTC. O formulário solicita dados de contato e site. A chave integra o caminho HTTP e precisa ser suprimida de logs, exceções e telemetria. O resultado contém trecho da descrição e data de atualização. [Cadastro brasileiro](https://br.jooble.org/api/about) · [Contrato técnico e quotas](https://help.jooble.org/en/support/solutions/articles/60001448238) · [Conexão](https://help.jooble.org/en/support/solutions/articles/60000922689-how-to-connect-to-the-jooble-rest-api) · [Termos gerais](https://br.jooble.org/info/terms)
+
+**Adzuna.** A conta recebe credenciais gratuitas para avaliação. Os limites e planos disponíveis aparecem na conta. Os termos distinguem a busca pessoal da avaliação de 14 dias por organizações e reservam outros usos a acordo escrito. Para uso continuado, confirmar o plano aplicável ao usuário. Suprimir App ID e App Key dos registros de requisição. Preservar a distinção entre salário anunciado e estimativa. [Cadastro](https://developer.adzuna.com/signup) · [Busca](https://developer.adzuna.com/docs/search) · [Termos da API e obrigações de atribuição](https://developer.adzuna.com/docs/terms_of_service)
+
+Uma célula pendente mantém aquela operação desabilitada. Busca e exibição transitórias exigem apenas as permissões correspondentes e as condições da fonte. Nesse fluxo, descartar os anúncios ao fim da interação e impedir cópias em banco, relatórios persistidos, cache do painel, logs ou serviços de IA. Antes de permitir importação, conferir retenção, exclusão e a possibilidade de aplicar as restrições em todas as leituras subsequentes. Se uma duplicata tiver mais de uma origem, preservar a procedência e impedir que a deduplicação amplie permissões. O JP consultará os fornecedores sobre as lacunas. Registrar a resposta, sua abrangência e a data antes de liberar cada operação.
+
+Após a v1.0.0 poderão ser avaliados os quadros de carreira Greenhouse, Lever e Ashby. Gupy depende de API ou feed com autorização verificável para este uso. [Decisão de arquitetura](adr/0013-fontes-locais-por-capacidade.md)
+
 ### Checklist para nova fonte (Fase 7-T03)
 
 Antes de adicionar qualquer coletor de vagas externo:
 
 - [ ] A fonte disponibiliza API oficial ou feed público permitido.
-- [ ] Os termos de uso da fonte foram lidos e permitem o uso pretendido.
+- [ ] Registrar evidência e data para cada operação, condições de acesso, atribuição, retenção e exclusão. Testar a desativação das capacidades pendentes.
 - [ ] O coletor respeita rate limits e limites de quota da fonte.
 - [ ] O coletor pode ser desabilitado a qualquer momento.
 - [ ] Nenhum dado pessoal do candidato é enviado à fonte externa.

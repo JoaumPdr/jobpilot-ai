@@ -14,25 +14,28 @@
 | **Fase atual** | Fase 7 — Hardening e release |
 | **Branch base para retomada** | `phase/07-hardening-release`, criada de `develop` em `b83ca6b` |
 | **Última tarefa integrada** | [F7-T02 — Desempenho](tasks/FASE-07/F7-T02.md), em `c9f1dad` pelo PR #76 |
-| **Próxima entrada do backlog** | F7-T03 — Primeiro coletor autorizado (opcional) |
-| **Estado da próxima entrada** | Aguardando decisão do JP sobre executar a tarefa opcional e qual fonte avaliar |
+| **Tarefa atual** | [F7-T03-a — Infraestrutura compartilhada e Remotive](tasks/FASE-07/F7-T03-a.md) |
+| **Estado** | Planejamento a–d aprovado. Ficha de partida preparada em `feat/f7-t03-a-fontes`. Implementação pendente |
 | **Último merge de fase** | `1ca8b93` em `develop` pelo PR #73 |
-| **Testes** | **625 testes aprovados** em PostgreSQL na F7-T02 |
-| **CI da tarefa** | Aprovado na revisão `08dbac3` e no merge `c9f1dad`. [CI do PR](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674740055) · [CI do merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674889394) |
+| **Suíte de partida** | 625 testes aprovados em PostgreSQL antes da preparação da F7-T03-a |
+| **CI da F7-T02** | Aprovado na revisão `08dbac3` e no merge `c9f1dad`. [CI do PR](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674740055) · [CI do merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674889394) |
 | **CI do MVP v0.1.0** | [CI em develop](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919679044) · [CI em main](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919956283) |
 | **Repositório remoto** | `https://github.com/JoaumPdr/jobpilot-ai` |
-| **Sincronização com o remoto** | A F7-T02 está no histórico da fase pelo merge `c9f1dad`. A auditoria posterior ao encerramento conferiu a base `e674e93` local e remota |
+| **Base da tarefa** | `600c989` publicado em `phase/07-hardening-release` após a limpeza. Inclui a F7-T02 |
+| **Branch de retomada da preparação** | `feat/f7-t03-a-fontes`. O PR de implementação para a fase cabe ao fechamento da subtarefa |
 | **Último merge de fase no remoto** | Fase 6, em 2026-12-01 às 21h11 UTC em `develop`. [PR #73](https://github.com/JoaumPdr/jobpilot-ai/pull/73) |
 | **Tags e release** | [`fase-06`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-06) → `1ca8b93` · [`fase-05`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-05) → `fefebcc` · [MVP `v0.1.0`](https://github.com/JoaumPdr/jobpilot-ai/releases/tag/v0.1.0) → `b36000c` |
 | **GitHub** | O JP autorizou publicar e integrar a F7-T02. O conector retornou HTTP 403 na abertura do PR #76. A abertura, o CI e a integração usaram `gh` autenticado |
 
 ### Próxima ação exata (uma frase, imperativa)
 
-> Confirme com o JP se a F7-T03 opcional será executada e qual fonte autorizada poderá ser avaliada antes de abrir outra branch.
+> Abra a [primeira verificação da ficha](tasks/FASE-07/F7-T03-a.md#primeira-verificação) e teste com a fonte sintética que uma consulta autorizada para exibição transitória deixa o catálogo, os lotes e os serviços de análise intactos.
 
 ---
 
 ## 2. O que foi feito na última sessão
+
+- **Preparação da F7-T03.** O JP aprovou as subtarefas a–d e a meta mínima de uma fonte funcional e autorizada no painel. O líder confirmou a política e o hook da Alethe do projeto e usou `gpt-6.2-astra` com esforço alto, em execução direta. A infraestrutura pode avançar com dados sintéticos enquanto o JP esclarece as permissões pendentes dos fornecedores. [Decisão](adr/0013-fontes-locais-por-capacidade.md) · [Matriz de permissões](privacy-and-sources.md) · [Ficha de partida](tasks/FASE-07/F7-T03-a.md)
 
 - **Administração Git — 2026-12-06.** Na base `e674e93`, o JP aprovou a exclusão das 47 candidatas auditadas e de três referências adicionais. As 43 branches de tarefas e as sete de fases encerradas foram excluídas localmente e no GitHub em dois lotes. A verificação por ponta cobriu PR mesclado, ancestralidade, proteção e worktree. Depois da limpeza, as 50 pontas continuavam alcançáveis em `main`, `develop` ou `phase/07-hardening-release`. As três referências coincidiam com o remoto. As oito tags e o release `v0.1.0` foram conferidos. [ADR 0009](adr/0009-sincronizacao-github.md)
 
@@ -269,14 +272,16 @@
 ## 3. O que falta na tarefa atual (lista concreta)
 
 **Última tarefa integrada.** F7-T02, PR #76. [Ficha](tasks/FASE-07/F7-T02.md)
-**Próxima entrada.** F7-T03 opcional, conforme o [backlog](BACKLOG.md).
+**Tarefa atual.** F7-T03-a, conforme o [backlog](BACKLOG.md).
 
 - [x] Confirmar a base sincronizada, a suíte de partida e a política do projeto.
 - [x] Medir os dois fluxos do RNF-09, conferir os planos e proteger as contagens de consultas.
 - [x] Conferir o Ruff, a tipagem e a suíte completa.
 - [x] Publicar a branch e abrir o PR após autorização.
 - [x] Conferir o CI, integrar e marcar a F7-T02 no backlog.
-- [ ] Confirmar com o JP se a F7-T03 opcional será executada.
+- [x] Registrar o planejamento aprovado da F7-T03 e os critérios da primeira subtarefa.
+- [ ] Implementar o contrato e validar as capacidades com fixtures sintéticas.
+- [ ] Integrar a importação estruturada e validar Remotive sob as condições documentadas.
 
 - [x] Conferir o RF-13, as seis entregas e a documentação das métricas.
 - [x] Registrar o gate, a suíte e a evidência do CI da fase.
