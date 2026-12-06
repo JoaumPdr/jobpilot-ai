@@ -34,7 +34,7 @@ def _request(
     path: str,
     *,
     params: Mapping[str, str | int | bool] | None = None,
-    body: Mapping[str, str | None] | None = None,
+    body: Mapping[str, object] | None = None,
 ) -> httpx.Response:
     try:
         url = httpx.URL(api_url.strip())
@@ -60,7 +60,7 @@ def _request(
             url.copy_with(path=f"{url.path.rstrip('/')}{path}"),
             params=params,
             json=body,
-            timeout=3.0,
+            timeout=70.0 if path == "/sources/search" else 3.0,
             trust_env=False,
         )
     except httpx.TimeoutException as exc:
@@ -113,10 +113,15 @@ def read_api[T](
     result_type: type[T],
     *,
     params: Mapping[str, str | int | bool] | None = None,
+    body: Mapping[str, object] | None = None,
 ) -> T:
     """Lê e valida os dados usados pelo painel ou levanta ApiConnectionError."""
     response = _request(
-        DashboardSettings().jobpilot_api_url, "GET", path, params=params
+        DashboardSettings().jobpilot_api_url,
+        "POST" if body is not None else "GET",
+        path,
+        params=params,
+        body=body,
     )
     try:
         return TypeAdapter(result_type).validate_python(_read_json(response, path))

@@ -558,3 +558,7 @@ referência sustentaram a decisão de manter os índices existentes.
 ### F7-T03-a — Busca transitória e quota da Remotive
 
 A API local ganhou busca explícita na Remotive com atribuição e link original. A instalação reserva a quota no PostgreSQL antes de cada tentativa HTTP. Seis chamadas concorrentes respeitaram o limite de duas reservas no minuto. O adaptador foi validado com HTTP simulado, inclusive para anúncios parciais, erros do fornecedor e retomada após timeout. A importação estruturada foi exercitada com fontes sintéticas. [Ficha e validação](docs/tasks/FASE-07/F7-T03-a.md#execução) · [Decisão da quota](docs/adr/0014-quota-das-fontes.md)
+
+### F7-T03-d — Consulta Remotive no painel
+
+Em Vagas, o FastAPI informa a disponibilidade antes de o usuário enviar a busca. O painel exibe a atribuição, o link original e o resultado por fonte. Os anúncios saem da tela na interação seguinte. O teste ponta a ponta usa o Streamlit, a API e o PostgreSQL com uma resposta fictícia da Remotive. Ele verifica que a ação grava somente metadados de quota. Jooble e Adzuna aguardam as condições de uso da instalação. [Ficha da integração](docs/tasks/FASE-07/F7-T03-d.md)

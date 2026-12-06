@@ -95,7 +95,7 @@ No pipeline, a análise opcional recebe até dez vagas com score ≥ 0,80 por lo
 
 Hoje você pode cadastrar vagas manualmente ou importar uma planilha CSV. Essas opções funcionam na sua instalação sem conta externa, chave ou assinatura paga. [Como cadastrar e importar vagas](#fluxo-da-fase-1)
 
-A API local oferece busca opcional na Remotive. Jooble e Adzuna estão em preparação para a v1.0.0.
+A página **Vagas → Fontes externas** permite buscar vagas remotas na Remotive. A Jooble aguarda confirmação de elegibilidade para instalação pessoal. A Adzuna aguarda confirmação do plano, dos mercados e dos limites da conta.
 
 | Fonte | Cobertura | Cadastro e credenciais | Acesso gratuito e limites |
 |---|---|---|---|
@@ -111,7 +111,10 @@ Nas integrações autenticadas, você obterá suas próprias credenciais no site
 
 1. Na instalação local, aplique as migrações com `uv run alembic upgrade head`.
 2. No `.env`, defina `REMOTIVE_ENABLED=true` e reinicie a API. A fonte vem desligada e dispensa cadastro e chave.
-3. Em `http://127.0.0.1:8000/docs`, abra **POST /sources/search**, selecione **Try it out** e execute o exemplo. Cada busca autorizada pela quota consulta o fornecedor.
+3. Inicie o painel com `uv run streamlit run streamlit_app.py`. Abra **Vagas → Fontes externas**, confira se a Remotive aparece como disponível e preencha as palavras-chave, a categoria ou a empresa. Escolha o máximo de resultados e clique em **Buscar nas fontes**. Cada envio autorizado consome uma tentativa.
+4. Confira a contagem de vagas exibidas e de anúncios descartados. Use **Abrir anúncio na Remotive** para acessar a origem. Ao atualizar ou sair da tela, os anúncios são descartados. A parte da busca que falhar terá uma mensagem própria.
+
+Para fazer a mesma busca pela API, abra `http://127.0.0.1:8000/docs`, selecione **POST /sources/search → Try it out** e envie o corpo abaixo.
 
 ```json
 {"sources":["remotive"],"query":{"search":"python","limit":5}}
