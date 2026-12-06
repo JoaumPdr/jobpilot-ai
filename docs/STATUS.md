@@ -29,11 +29,13 @@
 
 ### Próxima ação exata (uma frase, imperativa)
 
-> Confira o CI do PR da F7-T03-d e integre a busca no painel à branch da fase.
+> Use o `gh` autorizado para integrar a F7-T03-d em `phase/07-hardening-release` após o CI verde.
 
 ---
 
 ## 2. O que foi feito na última sessão
+
+- F7-T03-d publicada em `72255b2`, com 650 testes aprovados, quatro avisos conhecidos do FastAPI e as metas de cobertura e desempenho atendidas. O conector retornou HTTP 403 ao abrir o PR. JP autorizou o `gh` para abrir o PR da F7-T03-d, acompanhar o CI e mesclar com a verificação aprovada. [Validação](tasks/FASE-07/F7-T03-d.md#validação-local)
 
 - F7-T03-b e c foram publicadas separadamente, com busca real bloqueada. As suítes passaram com 655 testes na Jooble e 656 na Adzuna, ambas com quatro avisos conhecidos. JP autorizou a F7-T03-d apenas com a Remotive disponível no painel. [Jooble](https://github.com/JoaumPdr/jobpilot-ai/commit/063d772) · [Adzuna](https://github.com/JoaumPdr/jobpilot-ai/commit/e521f2c)
 
