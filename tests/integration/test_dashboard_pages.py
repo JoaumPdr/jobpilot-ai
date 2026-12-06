@@ -20,23 +20,6 @@ from app.models import Application, ImportBatch, Job, JobSkill, Skill, SourceQuo
 APP = Path(__file__).resolve().parents[2] / "streamlit_app.py"
 
 
-@pytest.fixture
-def dashboard_transport(api_client: TestClient, monkeypatch: pytest.MonkeyPatch):
-    """Encaminha o HTTP do painel ao mesmo FastAPI usado pelos testes de API."""
-    monkeypatch.setenv("JOBPILOT_API_URL", "http://testserver")
-
-    def request(
-        method: str, url: httpx.URL, *, params=None, json=None, **kwargs: object
-    ) -> httpx.Response:
-        result = api_client.request(method, str(url), params=params, json=json)
-        return httpx.Response(
-            result.status_code, content=result.content, headers=dict(result.headers)
-        )
-
-    monkeypatch.setattr(httpx, "request", request)
-    return request
-
-
 def _candidate(client: TestClient) -> str:
     created = client.post("/candidates", json={"name": "Ana", "resume_text": "Dados."})
     assert created.status_code == 201, created.text
