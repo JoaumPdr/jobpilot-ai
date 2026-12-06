@@ -30,13 +30,14 @@
 
 ### Próxima ação exata (uma frase, imperativa)
 
-> Integre a F7-T04 em `phase/07-hardening-release` após o CI do PR passar e registre a revisão mesclada.
+> Acompanhe pelo `gh` o PR da F7-T04 para `phase/07-hardening-release` e integre após o CI verde.
 
 ---
 
 ## 2. O que foi feito na última sessão
 
 - A F7-T04 passou com 650 testes em PostgreSQL. O cenário da importação ao funil no Streamlit usa LLM simulado e verifica a revisão humana do currículo e da candidatura. A cobertura atingiu 97,74% na aplicação e 96,23% nos serviços. [Ficha](tasks/FASE-07/F7-T04.md)
+- O cenário foi publicado em `6d0ed9e`. Após o HTTP 403 do conector, JP autorizou o `gh` para abrir o PR da F7-T04, acompanhar o CI e mesclar após aprovação. [Branch da F7-T04](https://github.com/JoaumPdr/jobpilot-ai/tree/test/f7-t04-fluxo-completo)
 
 - F7-T03-d publicada em `72255b2`, com 650 testes aprovados, quatro avisos conhecidos do FastAPI e as metas de cobertura e desempenho atendidas. O conector retornou HTTP 403 ao abrir o PR. JP autorizou o `gh` para abrir o PR da F7-T03-d, acompanhar o CI e mesclar com a verificação aprovada. [Validação](tasks/FASE-07/F7-T03-d.md#validação-local)
 
