@@ -2,6 +2,7 @@
 
 from datetime import datetime
 from decimal import Decimal
+from typing import Literal
 from uuid import UUID
 
 from pydantic import AnyHttpUrl, AwareDatetime, BaseModel
@@ -33,6 +34,39 @@ class Job(JobLabel):
 
 class RankedJob(JobLabel):
     id: UUID
+
+
+class SourceAvailability(BaseModel):
+    source: str
+    label: str
+    state: Literal["available", "disabled", "pending"]
+    detail: str
+
+
+class ExternalJob(BaseModel):
+    title: str
+    company: str | None
+    location: str | None
+    description: str | None
+    salary_text: str | None
+    url: AnyHttpUrl
+
+
+class ExternalPage(BaseModel):
+    items: list[ExternalJob]
+    rejected: int
+
+
+class SearchSuccess(BaseModel):
+    source: str
+    attribution: str
+    page: ExternalPage
+
+
+class SearchError(BaseModel):
+    source: str
+    error: str
+    message: str
 
 
 class Match(BaseModel):

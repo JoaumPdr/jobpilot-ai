@@ -1,6 +1,6 @@
 """Consulta explícita de vagas externas, com resultados transitórios."""
 
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, Response
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
@@ -28,6 +28,40 @@ class SourceSearch(BaseModel):
         Field(min_length=1, max_length=10)
     )
     query: SourceQuery = Field(default_factory=SourceQuery)
+
+
+class SourceAvailability(BaseModel):
+    source: str
+    label: str
+    state: Literal["available", "disabled", "pending"]
+    detail: str
+
+
+@router.get("/sources", summary="Disponibilidade local das fontes de vagas")
+def list_sources(response: Response) -> list[SourceAvailability]:
+    response.headers["Cache-Control"] = "no-store"
+    return [
+        SourceAvailability(
+            source="remotive",
+            label="Remotive",
+            state="available" if settings.remotive_enabled else "disabled",
+            detail="Busca e exibição sem chave. Atraso de publicação de 24 h."
+            if settings.remotive_enabled
+            else "Para habilitar, defina REMOTIVE_ENABLED=true no .env e reinicie a API. Dispensa chave.",
+        ),
+        SourceAvailability(
+            source="jooble",
+            label="Jooble",
+            state="pending",
+            detail="Aguardando confirmação da Jooble para uso em instalação pessoal.",
+        ),
+        SourceAvailability(
+            source="adzuna",
+            label="Adzuna",
+            state="pending",
+            detail="Aguardando confirmação do plano, dos mercados e dos limites da conta.",
+        ),
+    ]
 
 
 def get_source_service(db: DbSession) -> JobSourceService:

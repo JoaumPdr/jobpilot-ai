@@ -1069,6 +1069,8 @@ envie o novo CSV com um novo UUID.
 
 ## Busca em fontes externas
 
+`GET /sources` retorna a disponibilidade local para o painel com `Cache-Control: no-store`. A lista contém `source`, `label`, `state` e `detail`. Os estados são `available` (disponível), `disabled` (desativada na instalação) e `pending` (aguarda condições de uso). Abrir ou atualizar a tela lê apenas a configuração da API. A consulta ao fornecedor ocorre ao enviar o formulário. O painel apresenta o resultado ou erro por fonte e descarta os anúncios ao atualizar a interação.
+
 `POST /sources/search` recebe uma lista de 1 a 10 identificadores em `sources` e os filtros opcionais em `query`. A Remotive aceita `search`, `category`, `company_name` e `limit` (1 a 100, padrão 50). A API responde 422 a um filtro desconhecido. Nomes repetidos na mesma requisição contam como uma busca.
 
 A resposta 200 contém um resultado por fonte e o cabeçalho `Cache-Control: no-store`. No sucesso, cada entrada inclui `source`, `attribution`, `publication_delay_hours` e `page`. Apresente `items` como texto, dê crédito à Remotive e mantenha o link de cada anúncio. `rejected` conta itens descartados. Com ambos os contadores de vagas válidas e rejeitadas em zero, o fornecedor retornou uma lista vazia. A Remotive oferece consulta e exibição transitórias.

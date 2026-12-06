@@ -4,6 +4,7 @@ import streamlit as st
 
 from dashboard.api import ApiConnectionError, read_api
 from dashboard.contracts import Job, Page
+from dashboard.sources import show_external_search
 from dashboard.widgets import pagination
 
 OFFSET_KEY = "jobs_offset"
@@ -14,6 +15,11 @@ def _reset_offset() -> None:
 
 
 st.title("Vagas")
+view = st.radio("Pesquisar em", ["Catálogo local", "Fontes externas"], horizontal=True)
+if view == "Fontes externas":
+    show_external_search()
+    st.stop()
+
 query = st.text_input(
     "Buscar vagas", key="jobs_query", max_chars=300, on_change=_reset_offset
 ).strip()

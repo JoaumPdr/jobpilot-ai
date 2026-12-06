@@ -1,17 +1,21 @@
 """Confere as páginas Streamlit contra o FastAPI e o PostgreSQL da suíte."""
 
+import json
 from datetime import UTC, date, datetime, time
 from pathlib import Path
+from unittest.mock import MagicMock
 from uuid import UUID
 
 import httpx
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import Engine, update
+from sqlalchemy import Engine, func, select, update
 from sqlalchemy.orm import Session
 from streamlit.testing.v1 import AppTest
 
-from app.models import Application, Job, JobSkill, Skill
+from app.collectors import http
+from app.core.config import settings
+from app.models import Application, ImportBatch, Job, JobSkill, Skill, SourceQuota
 
 APP = Path(__file__).resolve().parents[2] / "streamlit_app.py"
 
@@ -24,7 +28,10 @@ def dashboard_transport(api_client: TestClient, monkeypatch: pytest.MonkeyPatch)
     def request(
         method: str, url: httpx.URL, *, params=None, json=None, **kwargs: object
     ) -> httpx.Response:
-        return api_client.request(method, str(url), params=params, json=json)
+        result = api_client.request(method, str(url), params=params, json=json)
+        return httpx.Response(
+            result.status_code, content=result.content, headers=dict(result.headers)
+        )
 
     monkeypatch.setattr(httpx, "request", request)
     return request
@@ -79,6 +86,109 @@ def test_jobs_page_search_resets_pagination(
     assert not page.exception
     assert any("Analista de dados 19" in item.value for item in page.text)
     assert not any("segurança" in item.value for item in page.text)
+
+
+def test_external_jobs_require_explicit_search_and_expire_on_rerun(
+    dashboard_transport,
+    test_engine: Engine,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    provider = MagicMock()
+    monkeypatch.setattr(http, "HTTPSConnection", provider)
+    monkeypatch.setattr(settings, "remotive_enabled", False)
+    monkeypatch.setattr(settings, "remotive_daily_limit", 1)
+    page = _page("vagas")
+    page.radio[0].set_value("Fontes externas").run()
+    assert not page.exception
+    assert any("REMOTIVE_ENABLED" in item.value for item in page.text)
+    assert all(button.label != "Buscar nas fontes" for button in page.button)
+    monkeypatch.setattr(settings, "remotive_enabled", True)
+    page.run()
+    assert page.multiselect[0].options == ["Remotive"]
+    assert any("Jooble · Em espera" in item.value for item in page.text)
+    assert any("Adzuna · Em espera" in item.value for item in page.text)
+    page.multiselect[0].set_value([])
+    page.button[0].click().run()
+    assert any("Selecione uma fonte" in item.value for item in page.info)
+    provider.assert_not_called()
+    page.text_input(key="candidate_id").set_value("perfil-local-privado").run()
+    page.multiselect[0].set_value(["remotive"])
+    next(
+        field for field in page.text_input if field.label == "Palavras-chave"
+    ).set_value("dados")
+    url = "https://remotive.com/remote-jobs/software-dev/analista-123"
+    reply = provider.return_value.getresponse.return_value.__enter__.return_value
+    reply.status = 200
+    reply.read.return_value = json.dumps(
+        {
+            "jobs": [
+                {
+                    "title": "Vaga transitória",
+                    "url": url,
+                    "description": "<script>oculto</script><p>Descrição fictícia</p>",
+                },
+                {"title": "Sem URL"},
+            ]
+        }
+    ).encode()
+    page.button[0].click().run()
+    assert not page.exception
+    assert any(item.value == "Vaga transitória" for item in page.text), [
+        item.value
+        for item in (*page.text, *page.info, *page.error, *page.warning, *page.caption)
+    ]
+    assert any(item.value == "Descrição fictícia" for item in page.text)
+    assert any(
+        "Vagas exibidas: 1 · Anúncios descartados: 1" in c.value for c in page.caption
+    )
+    link = page.get("link_button")[0].proto
+    assert link.url == url and "Remotive" in link.label
+    _, target = provider.return_value.request.call_args.args
+    assert "search=dados" in target and "perfil-local-privado" not in target
+    page.run()
+    assert all("Vaga transitória" not in item.value for item in page.text)
+    page.button[0].click().run()
+    assert any("Limite da fonte" in item.value for item in page.warning)
+    assert provider.call_count == 1
+    with Session(test_engine) as db:
+        assert db.scalar(select(func.count()).select_from(Job)) == 0
+        assert db.scalar(select(func.count()).select_from(ImportBatch)) == 0
+        assert len(db.scalars(select(SourceQuota)).one().attempts) == 1
+
+
+def test_external_search_reports_empty_page_alongside_unavailable_source(
+    dashboard_transport,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    def request(method: str, url: httpx.URL, **kwargs: object) -> httpx.Response:
+        result = dashboard_transport(method, url, **kwargs)
+        if url.path == "/sources":
+            # A disponibilidade pode mudar entre a abertura do formulário e o envio.
+            sources = result.json() + [
+                {
+                    "source": "temporaria",
+                    "label": "Temporária",
+                    "state": "available",
+                    "detail": "Fonte sintética de teste.",
+                }
+            ]
+            return httpx.Response(200, json=sources)
+        return result
+
+    monkeypatch.setattr(settings, "remotive_enabled", True)
+    monkeypatch.setattr(httpx, "request", request)
+    provider = MagicMock()
+    reply = provider.return_value.getresponse.return_value.__enter__.return_value
+    reply.status = 200
+    reply.read.return_value = b'{"jobs":[]}'
+    monkeypatch.setattr(http, "HTTPSConnection", provider)
+    page = _page("vagas").radio[0].set_value("Fontes externas").run()
+    page.button[0].click().run()
+    assert not page.exception
+    assert any("Temporária" in item.value for item in page.warning)
+    assert any("não encontrou vagas" in item.value for item in page.info)
+    assert any(item.value == "Remotive" for item in page.subheader)
+    provider.assert_called_once()
 
 
 def test_ranking_explains_match_and_groups_evidence(
