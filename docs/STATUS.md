@@ -13,23 +13,23 @@
 | **Última atualização** | 2026-12-06 (UTC) |
 | **Fase atual** | Fase 7 — Hardening e release |
 | **Branch base para retomada** | `phase/07-hardening-release`, criada de `develop` em `b83ca6b` |
-| **Última tarefa integrada** | [F7-T03-a — Infraestrutura compartilhada e Remotive](tasks/FASE-07/F7-T03-a.md), em `93ce2a7` pelo [PR #77](https://github.com/JoaumPdr/jobpilot-ai/pull/77) |
-| **Tarefa atual** | F7-T03-d — Remotive no painel |
-| **Estado** | CI aprovado na [revisão final da F7-T03-a](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47689608009) e no [merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47690009202). JP autorizou o painel com a Remotive e confirmou as pendências das outras fontes |
+| **Última tarefa integrada** | [F7-T03-d — Remotive no painel](tasks/FASE-07/F7-T03-d.md), em `545b6c6` pelo [PR #78](https://github.com/JoaumPdr/jobpilot-ai/pull/78) |
+| **Tarefa atual** | F7-T03-d integrada. F7-T03-b e c em espera. F7-T04 é a próxima tarefa independente do backlog |
+| **Estado** | CI aprovado no [PR #78](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47692572016) e no [merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47692741154). JP autorizou o painel com a Remotive e confirmou as pendências das outras fontes |
 | **Último merge de fase** | `1ca8b93` em `develop` pelo PR #73 |
 | **Suíte de partida** | A base da F7-T03-d contém o merge da F7-T03-a com 648 testes aprovados em PostgreSQL e quatro avisos conhecidos do FastAPI |
 | **CI da F7-T02** | Aprovado na revisão `08dbac3` e no merge `c9f1dad`. [CI do PR](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674740055) · [CI do merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674889394) |
 | **CI do MVP v0.1.0** | [CI em develop](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919679044) · [CI em main](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919956283) |
 | **Repositório remoto** | `https://github.com/JoaumPdr/jobpilot-ai` |
-| **Base da tarefa** | `phase/07-hardening-release` com o merge `93ce2a7` |
-| **Branch da tarefa** | `feat/f7-t03-d-painel-fontes` |
+| **Base para as próximas alterações** | `phase/07-hardening-release` com o merge `545b6c6` |
+| **Branch da última tarefa integrada** | `feat/f7-t03-d-painel-fontes` |
 | **Último merge de fase no remoto** | Fase 6, em 2026-12-01 às 21h11 UTC em `develop`. [PR #73](https://github.com/JoaumPdr/jobpilot-ai/pull/73) |
 | **Tags e release** | [`fase-06`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-06) → `1ca8b93` · [`fase-05`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-05) → `fefebcc` · [MVP `v0.1.0`](https://github.com/JoaumPdr/jobpilot-ai/releases/tag/v0.1.0) → `b36000c` |
-| **GitHub** | Após o conector retornar HTTP 403, o JP autorizou usar o `gh` autenticado para abrir o PR #77 e acompanhar o CI |
+| **GitHub** | Após o conector retornar HTTP 403, o JP autorizou usar o `gh` autenticado para os PRs #77 e #78 e acompanhar o CI |
 
 ### Próxima ação exata (uma frase, imperativa)
 
-> Use o `gh` autorizado para integrar a F7-T03-d em `phase/07-hardening-release` após o CI verde.
+> Confira se chegaram as condições da Jooble ou da Adzuna. Para a próxima tarefa independente, consulte a entrada F7-T04 no backlog antes de abrir sua branch.
 
 ---
 
@@ -285,8 +285,8 @@
 
 ## 3. O que falta na tarefa atual (lista concreta)
 
-**Última tarefa integrada.** F7-T03-a, PR #77. [Ficha](tasks/FASE-07/F7-T03-a.md)
-**Tarefa atual.** F7-T03-d, com Remotive como única fonte selecionável. Integrar pelo PR após o CI verde. Jooble aguarda elegibilidade para instalação pessoal e Adzuna aguarda condições da conta. [Ficha](tasks/FASE-07/F7-T03-d.md)
+**Última tarefa integrada.** F7-T03-d, PR #78. [Ficha](tasks/FASE-07/F7-T03-d.md)
+**Ponto de retomada.** A Remotive está integrada ao painel na Fase 7. Jooble aguarda elegibilidade para instalação pessoal e Adzuna aguarda condições da conta. As branches publicadas preservam as implementações validadas. [Backlog](BACKLOG.md)
 
 - [x] Confirmar a base sincronizada, a suíte de partida e a política do projeto.
 - [x] Medir os dois fluxos do RNF-09, conferir os planos e proteger as contagens de consultas.
