@@ -10,29 +10,35 @@
 
 | Campo | Valor |
 |-------|-------|
-| **Última atualização** | 2026-12-04 (UTC) |
+| **Última atualização** | 2026-12-06 (UTC) |
 | **Fase atual** | Fase 7 — Hardening e release |
 | **Branch base para retomada** | `phase/07-hardening-release`, criada de `develop` em `b83ca6b` |
 | **Última tarefa integrada** | [F7-T01 — Revisão de segurança e privacidade](tasks/FASE-07/F7-T01.md), em `951f035` pelo PR #75 |
-| **Próxima tarefa** | F7-T02 — Desempenho |
-| **Estado da próxima tarefa** | A iniciar |
+| **Tarefa atual** | [F7-T02 — Desempenho](tasks/FASE-07/F7-T02.md) |
+| **Estado da tarefa** | Validada localmente em `test/f7-t02-desempenho`. Publicação e integração pendentes |
 | **Último merge de fase** | `1ca8b93` em `develop` pelo PR #73 |
-| **Testes** | **625 testes aprovados** em PostgreSQL na F7-T01 |
-| **CI da tarefa** | Aprovado na revisão `5b8aed2` e no merge `951f035`. [CI do PR](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47449126486) · [CI do merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47449371066) |
+| **Testes** | **625 testes aprovados** em PostgreSQL na F7-T02 |
+| **CI da tarefa** | Pendente para a F7-T02. [Último CI verde da fase](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47449371066) |
 | **CI do MVP v0.1.0** | [CI em develop](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919679044) · [CI em main](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919956283) |
 | **Repositório remoto** | `https://github.com/JoaumPdr/jobpilot-ai` |
-| **Sincronização com o remoto** | A branch local `phase/07-hardening-release` recebeu por fast-forward o merge do PR #75 |
+| **Sincronização com o remoto** | A branch da fase está sincronizada em `94de94e`. A branch da F7-T02 aguarda publicação |
 | **Último merge de fase no remoto** | Fase 6, em 2026-12-01 às 21h11 UTC em `develop`. [PR #73](https://github.com/JoaumPdr/jobpilot-ai/pull/73) |
 | **Tags e release** | [`fase-06`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-06) → `1ca8b93` · [`fase-05`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-05) → `fefebcc` · [MVP `v0.1.0`](https://github.com/JoaumPdr/jobpilot-ai/releases/tag/v0.1.0) → `b36000c` |
 | **GitHub** | O conector retornou HTTP 403 na abertura do PR #75. O JP autorizou usar `gh` autenticado para o PR, o CI e a integração |
 
 ### Próxima ação exata (uma frase, imperativa)
 
-> Sincronize `phase/07-hardening-release`, leia a F7-T02 no backlog e avalie o modelo e o esforço do líder antes de iniciar a tarefa.
+> Publique `test/f7-t02-desempenho` após autorização e abra o PR para `phase/07-hardening-release` para acompanhar o CI.
 
 ---
 
 ## 2. O que foi feito na última sessão
+
+- **F7-T02 validada localmente.** Os dois cenários de listagem ficaram abaixo
+  de 500 ms e a importação de 5 mil linhas ficou abaixo de 30 s no PostgreSQL.
+  Suíte de 625 testes, Ruff e tipagem dos testes alterados aprovados.
+  Execução direta com Sol em esforço alto, perfil Base e hook passivo
+  confirmados. [Ficha](tasks/FASE-07/F7-T02.md)
 
 - **F7-T01 integrada.** O PR #75 foi mesclado na branch da fase em 4 de dezembro de 2026 às 23h46 UTC. O CI passou no PR e no merge. [PR #75](https://github.com/JoaumPdr/jobpilot-ai/pull/75)
 
@@ -256,7 +262,13 @@
 ## 3. O que falta na tarefa atual (lista concreta)
 
 **Última tarefa integrada.** F7-T01, PR #75. [Ficha](tasks/FASE-07/F7-T01.md)
-**Próxima tarefa.** F7-T02, conforme o [backlog](BACKLOG.md).
+**Tarefa atual.** F7-T02, conforme o [backlog](BACKLOG.md).
+
+- [x] Confirmar a base sincronizada, a suíte de partida e a política do projeto.
+- [x] Medir os dois fluxos do RNF-09, conferir os planos e proteger as contagens de consultas.
+- [x] Conferir o Ruff, a tipagem e a suíte completa.
+- [ ] Publicar a branch e abrir o PR após autorização.
+- [ ] Conferir o CI, integrar e marcar a F7-T02 no backlog.
 
 - [x] Conferir o RF-13, as seis entregas e a documentação das métricas.
 - [x] Registrar o gate, a suíte e a evidência do CI da fase.

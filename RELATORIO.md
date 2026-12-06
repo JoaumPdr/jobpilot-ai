@@ -545,3 +545,12 @@ As rotas CSV passaram a limitar o corpo antes de interpretar o multipart.
 A API recusa origens externas e omite mensagens de exceções e URLs dos logs de acesso.
 A revisão dos 93 pacotes do lock e a varredura de segredos no histórico foram concluídas.
 Os 625 testes passaram em PostgreSQL. [Checklist e evidências](docs/security.md)
+
+### F7-T02 — Desempenho
+
+Com 10 mil vagas em PostgreSQL, a primeira página levou 108 ms e a página
+filtrada com deslocamento de 9.900 levou 75 ms. A importação de 5 mil linhas
+levou 3,54 s. Os dois testes do RNF-09 passaram a registrar os tempos e
+a verificar o número de consultas de leitura. Os planos e os tempos de
+referência sustentaram a decisão de manter os índices existentes.
+[Medições e reprodução](docs/tasks/FASE-07/F7-T02.md)

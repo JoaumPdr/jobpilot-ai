@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import time
+from collections.abc import Callable
 from typing import Any
 
 from fastapi.testclient import TestClient
@@ -166,7 +167,11 @@ def test_import_csv_rejects_non_utf8_file(api_client: TestClient) -> None:
     assert "UTF-8" in body["message"]
 
 
-def test_import_5000_rows_within_30_seconds(api_client: TestClient) -> None:
+def test_import_5000_rows_within_30_seconds(
+    api_client: TestClient,
+    select_count: Callable[[], int],
+    record_property: Callable[[str, object], None],
+) -> None:
     rows = [
         _row(
             title=f"Vaga {index}",
@@ -177,9 +182,13 @@ def test_import_5000_rows_within_30_seconds(api_client: TestClient) -> None:
     ]
     content = _csv(*rows)
 
+    selects_before = select_count()
     started = time.perf_counter()
     response = _upload(api_client, content)
     elapsed = time.perf_counter() - started
+    selects = select_count() - selects_before
+    record_property("importacao_ms", round(elapsed * 1000, 2))
+    record_property("importacao_selects", selects)
 
     assert response.status_code == 201, response.text
     body = response.json()
@@ -188,3 +197,6 @@ def test_import_5000_rows_within_30_seconds(api_client: TestClient) -> None:
     assert body["rejected"] == 0
     # RNF-09: importar 5 mil linhas em menos de 30 s.
     assert elapsed < 30, f"Importação demorou {elapsed:.1f}s (limite: 30 s)."
+    # Cada bloco consulta URLs e identificadores externos. O teto protege
+    # contra a volta de consultas por linha, inclusive se o bloco ficar menor.
+    assert 1 <= selects <= 20, f"Importação executou {selects} SELECTs."

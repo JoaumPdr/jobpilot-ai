@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from datetime import UTC, datetime
 from time import perf_counter
 from typing import Any
@@ -185,14 +186,29 @@ def test_list_jobs_rejects_invalid_query(
 
 
 def test_list_jobs_under_500_ms_with_10k_jobs(
-    api_client: TestClient, test_engine: Engine
+    api_client: TestClient,
+    test_engine: Engine,
+    select_count: Callable[[], int],
+    record_property: Callable[[str, object], None],
 ) -> None:
     _seed(test_engine, [_job(number) for number in range(1, 10_001)])
-    for params in ({}, {"q": "dados", "work_mode": "remoto", "offset": 9_900}):
+    for scenario, params in (
+        ("primeira_pagina", {}),
+        (
+            "pagina_profunda_filtrada",
+            {"q": "dados", "work_mode": "remoto", "offset": 9_900},
+        ),
+    ):
+        selects_before = select_count()
         start = perf_counter()
         response = api_client.get("/jobs", params=params)
         elapsed = perf_counter() - start
+        selects = select_count() - selects_before
+        record_property(f"{scenario}_ms", round(elapsed * 1000, 2))
+        record_property(f"{scenario}_selects", selects)
         assert response.status_code == 200, response.text
         assert len(response.json()["items"]) == 50
         assert response.json()["has_more"] is True
         assert elapsed < 0.5, f"Listagem levou {elapsed:.3f} s com 10 mil vagas."
+        # A página inclui a indicação de continuação sem consultar vaga por vaga.
+        assert selects == 1, f"Listagem executou {selects} SELECTs."
