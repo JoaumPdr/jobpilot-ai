@@ -155,7 +155,7 @@
 | ID | Tarefa | Depende de | Critérios de aceitação |
 |----|--------|-----------|------------------------|
 | [x] F7-T01 | **Revisão de segurança e privacidade** (segredos, logs sem PII, dependências, validação de entradas, CORS, limites de upload) | F6-GATE | [Checklist de segurança](security.md) todo marcado; varredura de segredos limpa |
-| [ ] F7-T02 | **Desempenho** (índices, N+1, tempos de RNF-09) | F6-GATE | Metas do RNF-09 comprovadas por teste/medição documentada |
+| [x] F7-T02 | **Desempenho** (índices, N+1, tempos de RNF-09) | F6-GATE | Metas do RNF-09 comprovadas por teste/medição documentada |
 | [ ] F7-T03 | *(Opcional)* **Primeiro coletor autorizado** atrás da interface `JobSource`, com checklist de termos de uso | F6-GATE | Fonte com API oficial/feed permitido; respeita limites e *rate limit*; desabilitável; `privacy-and-sources.md` atualizado; **sem** contornar proteções |
 | [ ] F7-T04 | **Cobertura e e2e finais** | F7-T01 | Cobertura ≥ metas do RNF-03; cenário e2e do produto completo verde |
 | [ ] F7-T05 | **Docs finais**: README completo, `design.md`, `RELATORIO.md` consolidado, `CHANGELOG.md` | F7-T04, F7-T07, F7-T08 | README documenta os pré-requisitos e os passos de instalação, configuração e execução do pacote, a URL da interface e os procedimentos de backup e restauração ou seus links. Documentação final corresponde ao candidato a release e serve de roteiro para a F7-T09. |
