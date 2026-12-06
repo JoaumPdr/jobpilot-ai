@@ -582,6 +582,8 @@ candidatura em ordem de horário e ID. O downgrade da revisão
 
 ## Quota de fontes externas
 
+O adaptador Adzuna identifica a aplicação com `adzuna:` e o resumo SHA-256 do App ID na tabela existente. O orçamento local abrange todos os mercados da aplicação e continua após a substituição da App Key. Registra horários de tentativas e a suspensão solicitada pelo fornecedor. Os anúncios só transitam na resposta da busca autorizada.
+
 A revisão `000000000012` cria `source_quotas`. Cada fornecedor tem um registro com `id` UUID, `source` único, `attempts` (array de instantes com fuso) e `retry_after` (instante opcional com fuso). A reserva bloqueia a linha, descarta horários fora da janela ao gravar uma tentativa e confirma a transação antes do HTTP. Os processos da instalação compartilham o mesmo orçamento após reinícios. O downgrade remove a tabela e seu histórico de quota. [Decisão](adr/0014-quota-das-fontes.md)
 
 ## Pendência registrada

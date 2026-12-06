@@ -6,6 +6,7 @@ from fastapi import APIRouter, Depends, Response
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 from app.api.dependencies import DbSession
+from app.collectors import adzuna
 from app.collectors.base import SourceOperation, SourceQuery
 from app.collectors.http import SourceHttp
 from app.collectors.remotive import RemotiveSource
@@ -47,6 +48,12 @@ def get_source_service(db: DbSession) -> JobSourceService:
             "Remotive",
             frozenset({SourceOperation.SEARCH, SourceOperation.DISPLAY}),
             publication_delay_hours=24,
+        )
+    if settings.adzuna_enabled:
+        registry["adzuna"] = RegisteredSource(
+            adzuna.AdzunaSource(SourceQuotaRepository(db.get_bind().engine), settings),
+            "Adzuna",
+            adzuna.LOCAL_OPERATIONS,
         )
     return JobSourceService(registry)
 

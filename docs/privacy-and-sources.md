@@ -48,7 +48,7 @@ currículos, nomes, contatos, locais e links de anúncio.
 
 ### Permissões por operação para a v1.0.0
 
-Revisão documental de 6 de dezembro de 2026. A integração Remotive permite busca e exibição transitórias por ação explícita. A quota registra apenas metadados de acesso. Jooble e Adzuna seguem em planejamento. Uma conta habilitada no fornecedor dá acesso técnico à API. A aplicação também precisa cumprir as condições da operação solicitada. Cada usuário utiliza a própria conta quando exigida.
+Revisão documental de 6 de dezembro de 2026. A integração Remotive permite busca e exibição transitórias por ação explícita. A quota registra apenas metadados de acesso. Jooble e Adzuna foram implementadas em branches independentes com dados sintéticos. Em 6 de dezembro, JP confirmou que a Jooble ainda não respondeu e que o plano, os mercados e os limites da conta Adzuna continuam pendentes. Somente a Remotive está liberada para o painel. Uma conta habilitada no fornecedor dá acesso técnico à API. A aplicação também precisa cumprir as condições da operação solicitada. Cada usuário utiliza a própria conta quando exigida.
 
 | Operação | Remotive | Jooble | Adzuna |
 |---|---|---|---|

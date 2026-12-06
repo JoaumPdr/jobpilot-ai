@@ -39,6 +39,13 @@ class Settings(BaseSettings):
     remotive_retries: int = Field(default=0, ge=0, le=1)
     remotive_daily_limit: int = Field(default=4, ge=1, le=4)
 
+    adzuna_enabled: bool = False
+    adzuna_app_id: SecretStr | None = None
+    adzuna_app_key: SecretStr | None = None
+    adzuna_country: str = "br"
+    adzuna_minute_limit: int | None = Field(default=None, gt=0)
+    adzuna_daily_limit: int | None = Field(default=None, gt=0)
+
     # LLM
     llm_provider: str | None = Field(
         default=None,

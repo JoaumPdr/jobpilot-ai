@@ -121,6 +121,13 @@ Confira o crédito à Remotive e abra o anúncio pelo campo `url`. As vagas cheg
 
 A instalação admite duas tentativas por minuto e quatro em uma janela móvel de 24 horas. Para reduzir o limite diário, ajuste `REMOTIVE_DAILY_LIMIT` entre 1 e 4. O timeout padrão é de 5 segundos (`REMOTIVE_TIMEOUT`). O padrão de `REMOTIVE_RETRIES` é 0 e o máximo é 1. A tentativa adicional também consome quota. Para desativar a busca, defina `REMOTIVE_ENABLED=false` e reinicie a API. [Respostas e diagnóstico](docs/api.md#busca-em-fontes-externas)
 
+### Preparar uma conta Adzuna
+
+1. Cadastre sua aplicação no portal de desenvolvedores. No painel da conta, confira o plano, os mercados, as janelas de quota e se o acesso cobre o período de uso pretendido. A chave gratuita se destina à avaliação. [Cadastro](https://developer.adzuna.com/signup) · [Condições de acesso](https://developer.adzuna.com/docs/terms_of_service)
+2. Guarde o App ID e a App Key no arquivo privado `.env`, em `ADZUNA_APP_ID` e `ADZUNA_APP_KEY`. A implementação conhece os mercados `br` e `gb`. Use `ADZUNA_COUNTRY` para selecionar um mercado coberto pela conta. Os limites locais `ADZUNA_MINUTE_LIMIT` e `ADZUNA_DAILY_LIMIT` são inteiros positivos sem valor padrão. Confira também eventuais janelas adicionais do contrato antes da ativação.
+3. Mantenha `ADZUNA_ENABLED=false` enquanto o projeto aguarda a confirmação do plano e da atribuição no painel. Com a fonte habilitada, a política atual responde `source_operation_denied` antes de acessar a rede. As validações do adaptador usam dados fictícios. [Matriz de permissões](docs/privacy-and-sources.md) · [Contrato e diagnóstico](docs/api.md#busca-em-fontes-externas)
+4. Para trocar uma credencial, obtenha a substituta no portal ou com o suporte da Adzuna, atualize o arquivo privado e reinicie a API. Em caso de exposição, solicite a revogação à Adzuna e desative a integração local. A troca da App Key preserva a quota da mesma aplicação.
+
 ## Execução
 
 ```bash

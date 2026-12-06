@@ -23,6 +23,8 @@ class SourceQuery(BaseModel):
     search: str | None = Field(default=None, min_length=1, max_length=300)
     category: str | None = Field(default=None, min_length=1, max_length=100)
     company_name: str | None = Field(default=None, min_length=1, max_length=200)
+    location: str | None = Field(default=None, min_length=1, max_length=200)
+    page: int = Field(default=1, ge=1, le=5)
     limit: int = Field(default=50, ge=1, le=100)
 
 
@@ -43,6 +45,8 @@ class SourceVacancy(BaseModel):
     posted_at: datetime | None = None
     updated_at: datetime | None = None
     salary_text: str | None = None
+    salary_is_predicted: bool | None = None
+    attribution_url: str | None = None
 
 
 class SourcePage(BaseModel):

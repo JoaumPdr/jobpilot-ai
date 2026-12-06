@@ -14,26 +14,28 @@
 | **Fase atual** | Fase 7 — Hardening e release |
 | **Branch base para retomada** | `phase/07-hardening-release`, criada de `develop` em `b83ca6b` |
 | **Última tarefa integrada** | [F7-T03-a — Infraestrutura compartilhada e Remotive](tasks/FASE-07/F7-T03-a.md), em `93ce2a7` pelo [PR #77](https://github.com/JoaumPdr/jobpilot-ai/pull/77) |
-| **Tarefa atual** | F7-T03-b — Jooble |
-| **Estado** | CI aprovado na [revisão final da F7-T03-a](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47689608009) e no [merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47690009202). A elegibilidade para uso local da API Jooble continua pendente na matriz de fontes |
+| **Tarefa atual** | F7-T03-c — Adzuna em espera. Próxima tarefa autorizada é a F7-T03-d |
+| **Estado** | CI aprovado na [revisão final da F7-T03-a](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47689608009) e no [merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47690009202). JP confirmou as pendências das duas contas e autorizou usar apenas a Remotive no painel |
 | **Último merge de fase** | `1ca8b93` em `develop` pelo PR #73 |
-| **Suíte de partida** | F7-T03-b iniciou no merge da F7-T03-a com 648 testes aprovados em PostgreSQL e quatro avisos conhecidos do FastAPI |
+| **Suíte de partida** | A base da F7-T03-c contém o merge da F7-T03-a com 648 testes aprovados em PostgreSQL e quatro avisos conhecidos do FastAPI |
 | **CI da F7-T02** | Aprovado na revisão `08dbac3` e no merge `c9f1dad`. [CI do PR](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674740055) · [CI do merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674889394) |
 | **CI do MVP v0.1.0** | [CI em develop](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919679044) · [CI em main](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919956283) |
 | **Repositório remoto** | `https://github.com/JoaumPdr/jobpilot-ai` |
 | **Base da tarefa** | `phase/07-hardening-release` com o merge `93ce2a7` |
-| **Branch da próxima tarefa** | `feat/f7-t03-b-jooble` |
+| **Branch da tarefa** | `feat/f7-t03-c-adzuna` |
 | **Último merge de fase no remoto** | Fase 6, em 2026-12-01 às 21h11 UTC em `develop`. [PR #73](https://github.com/JoaumPdr/jobpilot-ai/pull/73) |
 | **Tags e release** | [`fase-06`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-06) → `1ca8b93` · [`fase-05`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-05) → `fefebcc` · [MVP `v0.1.0`](https://github.com/JoaumPdr/jobpilot-ai/releases/tag/v0.1.0) → `b36000c` |
 | **GitHub** | Após o conector retornar HTTP 403, o JP autorizou usar o `gh` autenticado para abrir o PR #77 e acompanhar o CI |
 
 ### Próxima ação exata (uma frase, imperativa)
 
-> Prepare a ficha da F7-T03-b e implemente a busca Jooble brasileira com HTTP simulado, chave fictícia, paginação limitada e quota por chave e país. [Matriz de permissões](privacy-and-sources.md)
+> Inicie a F7-T03-d na branch da fase com a Remotive como única fonte disponível no painel.
 
 ---
 
 ## 2. O que foi feito na última sessão
+
+- F7-T03-c validada com HTTP simulado em dois mercados. A suíte passou com 656 testes, quatro avisos conhecidos e cobertura de 97,51% na aplicação e 96,23% nos serviços. Ruff, formatação, Pyright e lock aprovados. [Validação e pendências](tasks/FASE-07/F7-T03-c.md)
 
 - **F7-T03-a validada localmente.** O JP autorizou a migração da quota. O modelo usa a diretiva de nome de tabela de `Base`. A busca Remotive descarta itens inválidos e apresenta as vagas válidas com atribuição. O ciclo de migração, os limites sob concorrência e os retries passaram em PostgreSQL. Suíte completa de 648 testes, quatro avisos conhecidos, Ruff, formatação, Pyright e lock aprovados. A cobertura atingiu 97,74% na aplicação e 96,23% nos serviços. Execução direta com o perfil Base do projeto. [Medições do RNF-09](tasks/FASE-07/F7-T03-a.md#execução) · [Quota](adr/0014-quota-das-fontes.md)
 
@@ -282,7 +284,7 @@
 ## 3. O que falta na tarefa atual (lista concreta)
 
 **Última tarefa integrada.** F7-T03-a, PR #77. [Ficha](tasks/FASE-07/F7-T03-a.md)
-**Tarefa atual.** F7-T03-b, conforme o [backlog](BACKLOG.md).
+**Ponto de retomada.** Jooble publicada em `063d772` com 655 testes aprovados. Adzuna validada com dados sintéticos, aguardando plano, mercados e limites. JP autorizou prosseguir para o painel Remotive na F7-T03-d. [Ficha da Adzuna](tasks/FASE-07/F7-T03-c.md) · [Implementação Jooble](https://github.com/JoaumPdr/jobpilot-ai/tree/063d772)
 
 - [x] Confirmar a base sincronizada, a suíte de partida e a política do projeto.
 - [x] Medir os dois fluxos do RNF-09, conferir os planos e proteger as contagens de consultas.

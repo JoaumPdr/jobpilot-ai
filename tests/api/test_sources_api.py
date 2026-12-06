@@ -8,10 +8,12 @@ from urllib.parse import parse_qs, urlsplit
 
 import pytest
 from fastapi.testclient import TestClient
+from pydantic import SecretStr
 from sqlalchemy import Engine, func, select
 from sqlalchemy.orm import Session
 
-from app.collectors import http
+from app.collectors import adzuna, http
+from app.collectors.base import SourceOperation
 from app.core.config import settings
 from app.models import ImportBatch, Job, SourceQuota
 
@@ -171,4 +173,177 @@ def test_timeout_retry_consumes_separate_reservation(
         ]
         == "source_quota"
     )
+    assert connection.call_count == 2
+
+
+@pytest.fixture
+def configured_adzuna(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(settings, "adzuna_enabled", True)
+    monkeypatch.setattr(settings, "adzuna_country", "br")
+    monkeypatch.setattr(settings, "adzuna_app_id", SecretStr("fake-app-id"))
+    monkeypatch.setattr(settings, "adzuna_app_key", SecretStr("fake-key+123"))
+    monkeypatch.setattr(settings, "adzuna_minute_limit", 2)
+    monkeypatch.setattr(settings, "adzuna_daily_limit", 8)
+
+
+@pytest.fixture
+def simulated_adzuna(configured_adzuna: None, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(
+        adzuna,
+        "LOCAL_OPERATIONS",
+        frozenset({SourceOperation.SEARCH, SourceOperation.DISPLAY}),
+    )
+
+
+def test_adzuna_policy_blocks_configured_account(
+    configured_adzuna: None,
+    api_client: TestClient,
+    connection: MagicMock,
+    test_engine: Engine,
+) -> None:
+    result = api_client.post("/sources/search", json={"sources": ["adzuna"]})
+    assert result.json()[0]["error"] == "source_operation_denied"
+    connection.assert_not_called()
+    with Session(test_engine) as db:
+        assert db.scalar(select(func.count()).select_from(SourceQuota)) == 0
+
+
+def test_adzuna_regional_page_and_attribution(
+    simulated_adzuna: None,
+    api_client: TestClient,
+    connection: MagicMock,
+    test_engine: Engine,
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    url = "https://www.adzuna.com.br/jobs/land/ad/123?v=tracking&utm_source=partner"
+    job = {
+        "title": "Analista",
+        "redirect_url": url,
+        "id": "123",
+        "description": "<p>Trecho</p><script>privado</script>",
+        "company": {"display_name": "Exemplo"},
+        "location": {"display_name": "Recife"},
+        "created": "2026-12-05T10:00:00Z",
+        "salary_min": 5000,
+        "salary_max": 7000,
+        "salary_is_predicted": "0",
+    }
+    jobs = [
+        job,
+        {**job, "salary_is_predicted": 1},
+        {"title": "Parcial", "redirect_url": url, "salary_min": 4000},
+        {**job, "redirect_url": url.replace(".com.br", ".com.br.invalid")},
+        {**job, "redirect_url": url + "&q=fake-key%2B123"},
+        {**job, "title": "fake-app-id"},
+    ]
+    connection.return_value.getresponse.return_value = response(
+        200, json.dumps({"count": 60, "results": jobs}).encode()
+    )
+    query = {
+        "search": "ciência & dados",
+        "location": "Recife",
+        "category": "it-jobs",
+        "page": 2,
+        "limit": 6,
+    }
+    result = api_client.post(
+        "/sources/search", json={"sources": ["adzuna"], "query": query}
+    )
+    entry = result.json()[0]
+    assert (
+        result.headers["cache-control"] == "no-store"
+        and entry["attribution"] == "Adzuna"
+    )
+    assert entry["page"]["rejected"] == 3 and entry["page"]["next_page"] == 3
+    actual, estimate, partial = entry["page"]["items"]
+    assert (
+        actual["url"] == url
+        and actual["attribution_url"] == "https://www.adzuna.com.br/"
+    )
+    assert actual["description"] == "Trecho" and actual["description_partial"] is True
+    assert (actual["company"], actual["location"], actual["external_id"]) == (
+        "Exemplo",
+        "Recife",
+        "123",
+    )
+    assert (
+        actual["salary_text"] == "de 5000 até 7000"
+        and actual["salary_is_predicted"] is False
+    )
+    assert estimate["salary_text"] is None and estimate["salary_is_predicted"] is True
+    assert partial["salary_text"] is None and partial["salary_is_predicted"] is None
+    connection.assert_called_once_with("api.adzuna.com", timeout=5)
+    method, target = connection.return_value.request.call_args.args
+    assert method == "GET" and urlsplit(target).path == "/v1/api/jobs/br/search/2"
+    assert parse_qs(urlsplit(target).query) == {
+        "app_id": ["fake-app-id"],
+        "app_key": ["fake-key+123"],
+        "results_per_page": ["6"],
+        "what": ["ciência & dados"],
+        "where": ["Recife"],
+        "category": ["it-jobs"],
+    }
+    with Session(test_engine) as db:
+        quota = db.scalars(select(SourceQuota)).one()
+        assert len(quota.attempts) == 1 and quota.source.startswith("adzuna:")
+        for secret in ("fake-app-id", "fake-key+123"):
+            assert secret not in result.text + caplog.text + quota.source
+        assert db.scalar(select(func.count()).select_from(Job)) == 0
+        assert db.scalar(select(func.count()).select_from(ImportBatch)) == 0
+
+
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [
+        ("adzuna_country", "xx"),
+        ("adzuna_app_id", None),
+        ("adzuna_app_key", None),
+        ("adzuna_minute_limit", None),
+        ("adzuna_daily_limit", None),
+    ],
+)
+def test_adzuna_requires_complete_config(
+    simulated_adzuna: None,
+    api_client: TestClient,
+    connection: MagicMock,
+    monkeypatch: pytest.MonkeyPatch,
+    field: str,
+    value: str | None,
+) -> None:
+    monkeypatch.setattr(settings, field, value)
+    result = api_client.post("/sources/search", json={"sources": ["adzuna"]})
+    assert result.json()[0]["error"] == "source_config"
+    connection.assert_not_called()
+
+
+def test_adzuna_bounds_and_shared_quota(
+    simulated_adzuna: None,
+    api_client: TestClient,
+    connection: MagicMock,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    def search(query: dict):
+        return api_client.post(
+            "/sources/search", json={"sources": ["adzuna"], "query": query}
+        )
+
+    for query in ({"company_name": "X"}, {"limit": 51}):
+        assert search(query).json()[0]["error"] == "source_filter"
+    assert search({"page": 6}).status_code == 422
+    connection.assert_not_called()
+    job = {
+        "title": "Local",
+        "redirect_url": "http://adzuna.co.uk/jobs/land/ad/23?v=partner",
+    }
+    connection.return_value.getresponse.side_effect = [
+        response(401, b"fake-key+123"),
+        response(200, json.dumps({"results": [job], "count": 999}).encode()),
+    ]
+    assert search({}).json()[0]["error"] == "source_access_denied"
+    monkeypatch.setattr(settings, "adzuna_country", "GB")
+    monkeypatch.setattr(settings, "adzuna_app_key", SecretStr("rotated-key"))
+    page = search({"page": 5, "limit": 1}).json()[0]["page"]
+    assert page["next_page"] is None and page["items"][0]["url"] == job["redirect_url"]
+    assert page["items"][0]["attribution_url"] == "https://www.adzuna.co.uk/"
+    assert search({}).json()[0]["error"] == "source_quota"
     assert connection.call_count == 2

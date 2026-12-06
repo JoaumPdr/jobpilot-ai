@@ -1069,6 +1069,12 @@ envie o novo CSV com um novo UUID.
 
 ## Busca em fontes externas
 
+Na Adzuna, o adaptador aceita `search`, `location`, `category`, `page` de 1 a 5 e `limit` de 1 a 50. Cada ação solicita uma página. O mercado vem da configuração local. A política mantém a consulta real bloqueada até a confirmação do plano e a verificação da atribuição no cliente. Com autorização simulada, o exemplo de corpo é `{"sources":["adzuna"],"query":{"search":"dados","location":"Recife","limit":10,"page":1}}`. [Busca do fornecedor](https://developer.adzuna.com/docs/search)
+
+O consumidor deve apresentar o crédito `attribution` em cada anúncio Adzuna, com área mínima de 116 × 23 px e link para o `attribution_url` do item. O link de candidatura é o `url` integral, incluindo os parâmetros de redirecionamento. A descrição é parcial. Quando `salary_is_predicted` é verdadeiro ou desconhecido, a API omite os valores salariais. Quando é falso, `salary_text` pode conter os limites anunciados. A API não infere a moeda nem a periodicidade. [Regras de atribuição](https://developer.adzuna.com/docs/terms_of_service)
+
+Para diagnóstico, `source_operation_denied` indica a política local. Após autorização, `source_config` pede revisão do mercado, das duas credenciais e dos limites. `source_filter` indica filtro incompatível. Em `source_access_denied`, confira acesso e credenciais no portal. Para `source_quota`, aguarde a janela local ou o prazo informado pela fonte. Uma indisponibilidade ou timeout encerra a tentativa da Adzuna. Cada falha é relatada apenas para a fonte afetada.
+
 `POST /sources/search` recebe uma lista de 1 a 10 identificadores em `sources` e os filtros opcionais em `query`. A Remotive aceita `search`, `category`, `company_name` e `limit` (1 a 100, padrão 50). A API responde 422 a um filtro desconhecido. Nomes repetidos na mesma requisição contam como uma busca.
 
 A resposta 200 contém um resultado por fonte e o cabeçalho `Cache-Control: no-store`. No sucesso, cada entrada inclui `source`, `attribution`, `publication_delay_hours` e `page`. Apresente `items` como texto, dê crédito à Remotive e mantenha o link de cada anúncio. `rejected` conta itens descartados. Com ambos os contadores de vagas válidas e rejeitadas em zero, o fornecedor retornou uma lista vazia. A Remotive oferece consulta e exibição transitórias.
