@@ -24,6 +24,7 @@ from app.models.pipeline_run import PipelineRun
 from app.models.preferences import CandidatePreference
 from app.models.resume_version import ResumeVersion, ResumeVersionStatus
 from app.models.skill import CandidateSkill, Skill
+from app.models.source_quota import SourceQuota
 
 __all__ = [
     "Application",
@@ -46,5 +47,6 @@ __all__ = [
     "ResumeVersionStatus",
     "Seniority",
     "Skill",
+    "SourceQuota",
     "WorkMode",
 ]

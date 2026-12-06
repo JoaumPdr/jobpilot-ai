@@ -68,6 +68,7 @@ PostgreSQL. [Execução do painel](README.md#painel-streamlit)
 | [0011](docs/adr/0011-distribuicao-local-docker-compose.md) | Distribuição local da v1.0.0 com Docker Compose | aceito |
 | [0012](docs/adr/0012-adiar-embeddings-multilingues.md) | Adoção de embeddings multilíngues adiada após a avaliação da Fase 2 | aceito |
 | [0013](docs/adr/0013-fontes-locais-por-capacidade.md) | Fontes locais BYOK e permissões por operação | aceito |
+| [0014](docs/adr/0014-quota-das-fontes.md) | Reserva de quota das fontes no PostgreSQL da instalação | aceito |
 
 ---
 
