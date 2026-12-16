@@ -13,3 +13,5 @@ Registrar no PostgreSQL uma linha por fornecedor, com horários das tentativas e
 ## Consequências
 
 Uma falha depois da reserva consome a tentativa. A indisponibilidade do controle de quota impede a consulta daquela fonte. As permissões de uso do conteúdo continuam definidas na [ADR 0013](0013-fontes-locais-por-capacidade.md).
+
+Na Jooble, a reserva é por mercado e impressão digital da chave, com 100 tentativas e renovação à meia-noite UTC. Cada página usa sua própria reserva. Na Adzuna, o identificador da aplicação é resumido para compartilhar os limites configurados entre mercados da mesma conta. A instalação limita as tentativas pelas janelas móveis configuradas e respeita as pausas pedidas pelo fornecedor. Os limites de cada fonte são independentes. [Configuração](../job-sources-setup.md)

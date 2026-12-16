@@ -95,13 +95,15 @@ No pipeline, a análise opcional recebe até dez vagas com score ≥ 0,80 por lo
 
 Hoje você pode cadastrar vagas manualmente ou importar uma planilha CSV. Essas opções funcionam na sua instalação sem conta externa, chave ou assinatura paga. [Como cadastrar e importar vagas](#fluxo-da-fase-1)
 
-A página **Vagas → Fontes externas** permite buscar vagas remotas na Remotive. A Jooble aguarda confirmação de elegibilidade para instalação pessoal. A Adzuna aguarda confirmação do plano, dos mercados e dos limites da conta.
+Abra **Vagas → Fontes externas** para buscar na Remotive, configurar uma chave regional da Jooble ou conferir o acesso da sua conta Adzuna. Na Jooble, use **Salvar esta vaga** para guardar somente o anúncio escolhido. O botão **Acompanhar candidatura** no catálogo vincula a vaga ao perfil selecionado. [Guia de configuração das fontes](docs/job-sources-setup.md)
 
 | Fonte | Cobertura | Cadastro e credenciais | Acesso gratuito e limites |
 |---|---|---|---|
-| Remotive | Vagas remotas internacionais, com possíveis restrições de país | API pública sem cadastro ou chave | Atraso de 24 h. A Remotive recomenda até quatro consultas diárias. [Documentação e limites](https://github.com/remotive-com/remote-jobs-api) |
-| Jooble | Vagas por país, começando pelo Brasil | Solicitação de chave no site do país. O formulário pede um site. A elegibilidade para instalação pessoal está em confirmação | A documentação indica 100 buscas por chave e país por dia. [Cadastro brasileiro](https://br.jooble.org/api/about) · [Condições e limites](https://help.jooble.org/en/support/solutions/articles/60001448238) |
+| Remotive | Vagas remotas internacionais, com possíveis restrições de país | API pública sem cadastro ou chave. Busca real e exibição no painel verificadas | Atraso de 24 h. A Remotive recomenda até quatro consultas diárias. [Documentação e limites](https://github.com/remotive-com/remote-jobs-api) |
+| Jooble | Vagas por país, com Brasil como padrão | Chave pessoal do domínio do mercado escolhido | 100 requisições por chave e país por dia. Renovação à meia-noite UTC. [Cadastro brasileiro](https://br.jooble.org/api/about) · [Condições e limites](https://help.jooble.org/en/support/solutions/articles/60001448238-rest-api-documentation) |
 | Adzuna | Vagas por mercado, incluindo o Brasil | Conta de desenvolvedor com identificador da aplicação (App ID) e chave (App Key) | A busca pessoal é prevista nos termos. O acesso gratuito é para avaliação. Consulte o limite e os planos da sua conta. [Criar conta](https://developer.adzuna.com/signup) · [Termos](https://developer.adzuna.com/docs/terms_of_service) |
+
+As integrações Jooble e Adzuna foram exercitadas com respostas simuladas. A validação real requer uma credencial própria da Jooble ou uma conta Adzuna com acesso confirmado ao mercado e às operações descritas no guia.
 
 O JobPilot AI tem distribuição oficial gratuita e não comercial. Cada pessoa executa o cliente no próprio computador. A licença MIT permite reutilizar o código. Cada fornecedor define os direitos sobre seus anúncios, as condições de exibição e os limites de acesso, que podem mudar. A distribuição do aplicativo não inclui um banco público de vagas. [Licença do código](LICENSE)
 

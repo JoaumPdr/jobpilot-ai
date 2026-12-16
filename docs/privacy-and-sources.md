@@ -48,19 +48,24 @@ currículos, nomes, contatos, locais e links de anúncio.
 
 ### Permissões por operação para a v1.0.0
 
-Revisão documental de 6 de dezembro de 2026. A integração Remotive permite busca e exibição transitórias por ação explícita. A quota registra apenas metadados de acesso. O painel oferece a Remotive para busca e exibição transitórias. JP autorizou manter Jooble e Adzuna em espera. A Jooble aguarda a resposta sobre a instalação pessoal. A Adzuna aguarda confirmação do plano, dos mercados e das quotas. Suas implementações offline foram publicadas em branches independentes. Uma conta habilitada no fornecedor dá acesso técnico à API. A aplicação também precisa cumprir as condições da operação solicitada. Cada usuário utiliza a própria conta quando exigida.
+Revisão em 16 de dezembro de 2026. O JP recebeu da Jooble, em 9 de dezembro pelo ticket #2035693, confirmação para um cliente open source de busca pessoal, chaves regionais individuais, exibição local com atribuição clicável, links originais, salvamento seletivo e cache de curta duração. A resposta veda compartilhar chaves e criar uma cópia permanente do catálogo.
+
+Para Remotive e Adzuna, o JP adotou equivalência funcional para planejamento e preparação. Os termos públicos sustentam as operações indicadas na tabela. Os demais pontos exigem evidência aplicável antes de liberar uma operação real. O acesso da Adzuna também depende do mercado, plano e limites da conta.
 
 | Operação | Remotive | Jooble | Adzuna |
 |---|---|---|---|
-| Consulta | API pública para divulgar vagas remotas | Busca documentada para integradores com chave regional. Confirmar elegibilidade de uma instalação pessoal sem site público | Busca pessoal por emprego expressamente permitida, conforme acesso concedido à conta |
-| Exibição | Com crédito à Remotive, link original e acesso ao anúncio sem exigir cadastro | A documentação prevê exibição de resultados. Confirmar condições para o cliente local e crédito exigido | Permitida com marca e link exigidos por anúncio. Preservar o redirecionamento fornecido |
-| Persistência local | Pendente | Pendente | Pendente |
-| Matching determinístico local e ranking | Pendente | Pendente | Pendente |
-| LLM local | Pendente | Pendente | Pendente |
-| LLM externo | Pendente | Pendente | Pendente |
-| Analytics | Pendente | Pendente | Pesquisa pessoal ou acadêmica consta nos termos, com condições específicas. Analytics do produto pendente |
-| Retenção e exclusão | Prazo de cache e cópias duráveis pendentes | Prazo e condições de exclusão pendentes | Revogação exige remoção de dados exibidos. Prazo de retenção local, cache e backups pendentes |
-| Atribuição | Identificar a Remotive como origem e preservar sua URL | Preservar origem e URL retornadas. Confirmar a forma de atribuição com a Jooble | Marca Adzuna com ao menos 116 × 23 px e link regional. Estimativas Jobsworth têm marca, texto e destino próprios |
+| Consulta | API pública sem credencial | Confirmada com chave regional própria | Busca pessoal conforme acesso concedido à conta |
+| Exibição e atribuição | Crédito clicável, link original, sem captação de usuários | Exibição local confirmada com crédito clicável e link original | Crédito clicável por anúncio de pelo menos 116 × 23 px e redirecionamento original |
+| Cache temporário | Não confirmado | Curta duração confirmada. Prazo contratual indeterminado. O produto usa resultados transitórios | Não confirmado |
+| Salvamento seletivo | Preparação sob premissa do JP. Autorização efetiva pendente | Confirmado para vagas explicitamente escolhidas | Preparação sob premissa do JP. Autorização efetiva pendente |
+| Persistência indiscriminada | Vedada pelo projeto | Cópia permanente do catálogo vedada | Vedada pelo projeto |
+| Matching determinístico | Não confirmado | Não confirmado | Não confirmado |
+| Ranking | Não confirmado | Não confirmado | Não confirmado |
+| Analytics | Não confirmado | Não confirmado | Analytics do produto não confirmado. Os termos tratam de pesquisa pessoal e acadêmica sob condições específicas |
+| LLM local | Não confirmado | Não confirmado | Não confirmado |
+| LLM externo | Não confirmado | Não confirmado | Não confirmado |
+| Exportação do conteúdo da fonte | Não confirmada | Não confirmada | Não confirmada |
+| Retenção e exclusão | Descartar ao fim da interação | Reter vagas escolhidas no catálogo pessoal e oferecer exclusão local | Descartar ao fim da interação e remover conteúdo exibido em caso de revogação |
 
 **Remotive.** Busca sem chave. Há atraso de 24 horas na publicação pela API. O fornecedor recomenda até quatro consultas por dia e informa que mais de duas por minuto podem resultar em bloqueio. Aplicar o orçamento a todas as pesquisas da instalação, inclusive tentativas repetidas. O link de candidatura deve passar pela Remotive. A divulgação tem restrições sobre envio dos anúncios a outras plataformas. [API pública](https://remotive.com/remote-jobs/api) · [Instruções e limites](https://github.com/remotive-com/remote-jobs-api) · [Termos gerais](https://support.remotive.com/en/article/terms-of-service-u4kbkf/)
 

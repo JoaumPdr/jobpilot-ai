@@ -10,18 +10,18 @@
 
 | Campo | Valor |
 |-------|-------|
-| **Última atualização** | 2026-12-06 (UTC) |
+| **Última atualização** | 2026-12-16 (UTC) |
 | **Fase atual** | Fase 7 — Hardening e release |
 | **Branch base para retomada** | `phase/07-hardening-release`, criada de `develop` em `b83ca6b` |
 | **Última tarefa integrada** | [F7-T04 — Cobertura e fluxo de ponta a ponta](tasks/FASE-07/F7-T04.md), em `24acb36` pelo [PR #79](https://github.com/JoaumPdr/jobpilot-ai/pull/79) |
-| **Tarefa atual** | F7-T04 integrada. F7-T03-b e c em espera |
-| **Estado** | CI da F7-T04 aprovado no [PR #79](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47696213697) e no [merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47696377505) |
+| **Tarefa atual** | [F7-T03-e](tasks/FASE-07/F7-T03-e.md), complemento das fontes e permissões da F7-T03 |
+| **Estado** | 668 testes aprovados. Remotive validada com busca real e painel. Jooble e Adzuna dependem de contas configuradas para validação real. |
 | **Último merge de fase** | `1ca8b93` em `develop` pelo PR #73 |
-| **Suíte de partida** | F7-T04 iniciou em `50e5f1a` com 650 testes aprovados em PostgreSQL e quatro avisos conhecidos do FastAPI |
+| **Suíte de partida** | `8d0114d`, 650 testes aprovados em PostgreSQL e quatro avisos conhecidos do FastAPI |
 | **CI da F7-T02** | Aprovado na revisão `08dbac3` e no merge `c9f1dad`. [CI do PR](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674740055) · [CI do merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674889394) |
 | **CI do MVP v0.1.0** | [CI em develop](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919679044) · [CI em main](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919956283) |
 | **Repositório remoto** | `https://github.com/JoaumPdr/jobpilot-ai` |
-| **Base para as próximas alterações** | `phase/07-hardening-release` com o merge `24acb36` |
+| **Base para as próximas alterações** | `phase/07-hardening-release`, em `8d0114d` no início desta sessão |
 | **Branch da última tarefa integrada** | `test/f7-t04-fluxo-completo` |
 | **Último merge de fase no remoto** | Fase 6, em 2026-12-01 às 21h11 UTC em `develop`. [PR #73](https://github.com/JoaumPdr/jobpilot-ai/pull/73) |
 | **Tags e release** | [`fase-06`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-06) → `1ca8b93` · [`fase-05`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-05) → `fefebcc` · [MVP `v0.1.0`](https://github.com/JoaumPdr/jobpilot-ai/releases/tag/v0.1.0) → `b36000c` |
@@ -29,11 +29,14 @@
 
 ### Próxima ação exata (uma frase, imperativa)
 
-> Consulte a F7-T06 no backlog como próxima tarefa independente da Fase 7 e confira se chegaram as condições da Jooble ou da Adzuna.
+> Confira a integração da F7-T03-e na branch da fase e consulte a F7-T06 como próxima tarefa regular.
 
 ---
 
 ## 2. O que foi feito na última sessão
+
+- A F7-T03-e reaproveitou os adaptadores Jooble e Adzuna, aplicou a permissão de salvamento seletivo Jooble e completou os estados e o fluxo do painel. O teste real Remotive retornou HTTP 200 com uma vaga, atribuição e link original no Streamlit, sem gravar anúncio ou lote. [Ficha](tasks/FASE-07/F7-T03-e.md)
+- A base da Fase 7 estava limpa e sincronizada com o GitHub em `8d0114d`, commit de documentação posterior ao merge `24acb36`. O launcher confirmou a política Base da sessão. O prompt produziu o aviso passivo. A reprodução no PowerShell confirmou o UserPromptSubmit em 1,50 s e cinco PostToolUse concorrentes abaixo de 2,20 s.
 
 - A F7-T04 passou com 650 testes em PostgreSQL. O cenário da importação ao funil no Streamlit usa LLM simulado e verifica a revisão humana do currículo e da candidatura. A cobertura atingiu 97,74% na aplicação e 96,23% nos serviços. [Ficha](tasks/FASE-07/F7-T04.md)
 - O cenário foi publicado em `6d0ed9e`. Após o HTTP 403 do conector, JP autorizou o `gh` para abrir o PR da F7-T04, acompanhar o CI e mesclar após aprovação. [Branch da F7-T04](https://github.com/JoaumPdr/jobpilot-ai/tree/test/f7-t04-fluxo-completo)
@@ -289,7 +292,7 @@
 ## 3. O que falta na tarefa atual (lista concreta)
 
 **Última tarefa integrada.** F7-T04, PR #79. [Ficha](tasks/FASE-07/F7-T04.md)
-**Ponto de retomada.** A Remotive está integrada ao painel na Fase 7. Jooble aguarda elegibilidade para instalação pessoal e Adzuna aguarda condições da conta. As branches publicadas preservam as implementações validadas. [Backlog](BACKLOG.md)
+**Ponto de retomada.** A Remotive foi validada em consulta real. A Jooble tem permissão confirmada para busca, exibição e salvamento de vagas selecionadas. O teste real precisa de chave regional própria. A Adzuna requer App ID, App Key e confirmação de acesso ao mercado e limites da conta. Antes de usar o banco de desenvolvimento, aplique as migrações existentes. [Backlog](BACKLOG.md) · [Configuração](job-sources-setup.md)
 
 - [x] Confirmar a base sincronizada, a suíte de partida e a política do projeto.
 - [x] Medir os dois fluxos do RNF-09, conferir os planos e proteger as contagens de consultas.
