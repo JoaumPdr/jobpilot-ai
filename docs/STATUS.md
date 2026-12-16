@@ -13,28 +13,29 @@
 | **Última atualização** | 2026-12-16 (UTC) |
 | **Fase atual** | Fase 7 — Hardening e release |
 | **Branch base para retomada** | `phase/07-hardening-release`, criada de `develop` em `b83ca6b` |
-| **Última tarefa integrada** | [F7-T04 — Cobertura e fluxo de ponta a ponta](tasks/FASE-07/F7-T04.md), em `24acb36` pelo [PR #79](https://github.com/JoaumPdr/jobpilot-ai/pull/79) |
-| **Tarefa atual** | [F7-T03-e](tasks/FASE-07/F7-T03-e.md), complemento das fontes e permissões da F7-T03 |
-| **Estado** | 668 testes aprovados. Remotive validada com busca real e painel. Jooble e Adzuna dependem de contas configuradas para validação real. |
+| **Última tarefa integrada** | [F7-T03-e — Complemento das fontes externas](tasks/FASE-07/F7-T03-e.md), em `bb75adc` pelo [PR #80](https://github.com/JoaumPdr/jobpilot-ai/pull/80) |
+| **Tarefa atual** | F7-T06, próxima tarefa regular. F7-T03-b e c aguardam contas configuradas para validação real. |
+| **Estado** | 668 testes aprovados. Remotive validada com busca real e painel. CI aprovado no [PR](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/49854628572) e no [merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/49855110982). |
 | **Último merge de fase** | `1ca8b93` em `develop` pelo PR #73 |
 | **Suíte de partida** | `8d0114d`, 650 testes aprovados em PostgreSQL e quatro avisos conhecidos do FastAPI |
 | **CI da F7-T02** | Aprovado na revisão `08dbac3` e no merge `c9f1dad`. [CI do PR](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674740055) · [CI do merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674889394) |
 | **CI do MVP v0.1.0** | [CI em develop](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919679044) · [CI em main](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919956283) |
 | **Repositório remoto** | `https://github.com/JoaumPdr/jobpilot-ai` |
-| **Base para as próximas alterações** | `phase/07-hardening-release`, em `8d0114d` no início desta sessão |
-| **Branch da última tarefa integrada** | `test/f7-t04-fluxo-completo` |
+| **Base para as próximas alterações** | `phase/07-hardening-release`, após o merge `bb75adc` e o registro de encerramento |
+| **Branch da última tarefa integrada** | `feat/f7-t03-fontes-capacidades` |
 | **Último merge de fase no remoto** | Fase 6, em 2026-12-01 às 21h11 UTC em `develop`. [PR #73](https://github.com/JoaumPdr/jobpilot-ai/pull/73) |
 | **Tags e release** | [`fase-06`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-06) → `1ca8b93` · [`fase-05`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-05) → `fefebcc` · [MVP `v0.1.0`](https://github.com/JoaumPdr/jobpilot-ai/releases/tag/v0.1.0) → `b36000c` |
-| **GitHub** | Após o conector retornar HTTP 403, o JP autorizou usar o `gh` autenticado para os PRs #77 e #78 e acompanhar o CI |
+| **GitHub** | Após HTTP 403 do conector, o JP autorizou usar `gh` no PR #80 para abrir, acompanhar o CI e mesclar com o CI verde. |
 
 ### Próxima ação exata (uma frase, imperativa)
 
-> Confira a integração da F7-T03-e na branch da fase e consulte a F7-T06 como próxima tarefa regular.
+> Consulte a F7-T06 no backlog para iniciar o empacotamento local com Docker Compose na branch da Fase 7.
 
 ---
 
 ## 2. O que foi feito na última sessão
 
+- A F7-T03-e foi integrada pelo PR #80 em `bb75adc`. A branch local da Fase 7 avançou por fast-forward até o merge. A F7-T04 permanece integrada pelo PR #79 e foi exercitada na regressão completa. Para a F7-T06, recomenda-se `gpt-6.2-sol` em esforço alto para a integração de inicialização da API, do painel e do PostgreSQL.
 - A F7-T03-e reaproveitou os adaptadores Jooble e Adzuna, aplicou a permissão de salvamento seletivo Jooble e completou os estados e o fluxo do painel. O teste real Remotive retornou HTTP 200 com uma vaga, atribuição e link original no Streamlit, sem gravar anúncio ou lote. [Ficha](tasks/FASE-07/F7-T03-e.md)
 - A base da Fase 7 estava limpa e sincronizada com o GitHub em `8d0114d`, commit de documentação posterior ao merge `24acb36`. O launcher confirmou a política Base da sessão. O prompt produziu o aviso passivo. A reprodução no PowerShell confirmou o UserPromptSubmit em 1,50 s e cinco PostToolUse concorrentes abaixo de 2,20 s.
 
