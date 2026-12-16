@@ -10,6 +10,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from app.core.errors import ConflictError, DomainError, InvalidDataError, NotFoundError
 from app.core.logging import get_logger
+from app.core.source_policy import llm_operation, require_job_operation
 from app.llm.job_analysis import (
     JobAnalysisEvidence,
     JobAnalysisOutput,
@@ -139,6 +140,7 @@ class JobAnalysisService:
             match = self._matches.get(candidate_id, job_id, scoring_version)
             if match is None:
                 raise NotFoundError("Resultado de matching não encontrado.")
+            require_job_operation(match.job, llm_operation(self._cache.provider_name))
             matching = MatchAnalysis.model_validate(match.analysis)
             inputs = prepare_job_analysis_input(
                 job_id=job_id, description=match.job.description, matching=matching

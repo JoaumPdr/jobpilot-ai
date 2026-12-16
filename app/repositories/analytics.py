@@ -7,6 +7,8 @@ from uuid import UUID
 from sqlalchemy import ColumnElement, Select, distinct, func, select
 from sqlalchemy.orm import InstrumentedAttribute
 
+from app.collectors.base import SourceOperation
+from app.core.source_policy import jobs_allowing
 from app.models.application import (
     Application,
     ApplicationStatus,
@@ -88,6 +90,7 @@ class AnalyticsRepository(BaseRepository):
             .join(Skill, Skill.id == JobSkill.skill_id)
             .where(
                 Job.duplicate_of_job_id.is_(None),
+                jobs_allowing(SourceOperation.ANALYTICS),
                 *_period_filters(Job.collected_at, period),
             )
             .group_by(Skill.canonical_name)
@@ -116,7 +119,12 @@ class AnalyticsRepository(BaseRepository):
             stmt = stmt.join(JobSkill, JobSkill.job_id == Job.id).join(
                 Skill, Skill.id == JobSkill.skill_id
             )
-        stmt = stmt.add_columns(group.label("group")).group_by(group).order_by(group)
+        stmt = (
+            stmt.where(jobs_allowing(SourceOperation.ANALYTICS))
+            .add_columns(group.label("group"))
+            .group_by(group)
+            .order_by(group)
+        )
         return [
             (row["group"], FunnelCounts.model_validate(row))
             for row in self._db.execute(stmt).mappings()

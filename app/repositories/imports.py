@@ -7,12 +7,24 @@ que fecha a transação só depois de processar todas as linhas.
 
 from __future__ import annotations
 
+from sqlalchemy import func, select
+
 from app.models import ImportBatch
 from app.repositories.base import BaseRepository
 
 
 class ImportBatchRepository(BaseRepository):
     """Escritas de `import_batches`."""
+
+    def lock_external_save(self) -> None:
+        """Serializa a deduplicação por URL entre salvamentos externos concorrentes."""
+        self._db.execute(
+            select(
+                func.pg_advisory_xact_lock(
+                    func.hashtextextended("jobpilot:source-save", 0)
+                )
+            )
+        )
 
     def add(self, batch: ImportBatch) -> ImportBatch:
         """Adiciona o lote à sessão."""

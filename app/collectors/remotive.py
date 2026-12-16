@@ -1,30 +1,11 @@
 """Busca transitória de vagas remotas com o link e o crédito da Remotive."""
 
 import re
-from html.parser import HTMLParser
 from urllib.parse import urlsplit
 
 from app.collectors.base import SourcePage, SourceQuery, SourceVacancy
 from app.collectors.http import SourceFailure, SourceHttp
-
-
-class _DescriptionText(HTMLParser):
-    def __init__(self) -> None:
-        super().__init__(convert_charrefs=True)
-        self.parts: list[str] = []
-        self.hidden = 0
-
-    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
-        if tag in {"script", "style", "template"}:
-            self.hidden += 1
-
-    def handle_endtag(self, tag: str) -> None:
-        if tag in {"script", "style", "template"} and self.hidden:
-            self.hidden -= 1
-
-    def handle_data(self, data: str) -> None:
-        if not self.hidden:
-            self.parts.append(data)
+from app.collectors.text import description_text
 
 
 def _vacancy(item: object) -> SourceVacancy:
@@ -38,14 +19,7 @@ def _vacancy(item: object) -> SourceVacancy:
         or any(ord(c) <= 32 or c == "\\" for c in url)
     ):
         raise ValueError("Destino fora dos anúncios da Remotive.")
-    description = item.get("description")
-    if description is not None:
-        if not isinstance(description, str):
-            raise TypeError("Descrição inválida.")
-        parser = _DescriptionText()
-        parser.feed(description)
-        parser.close()
-        description = " ".join(" ".join(parser.parts).split()) or None
+    description = description_text(item.get("description"))
     external_id = item.get("id")
     title = item.get("title")
     if not isinstance(title, str):
@@ -72,8 +46,13 @@ class RemotiveSource:
         self._http = http
 
     def search(self, query: SourceQuery) -> SourcePage:
+        if query.location is not None or query.page != 1:
+            raise SourceFailure(
+                "source_filter", "A Remotive não aceita região ou paginação."
+            )
         data = self._http.get_json(
-            "/api/remote-jobs", query.model_dump(exclude_none=True)
+            "/api/remote-jobs",
+            query.model_dump(exclude={"location", "page"}, exclude_none=True),
         )
         if not isinstance(data, dict) or not isinstance(jobs := data.get("jobs"), list):
             raise SourceFailure(

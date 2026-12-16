@@ -179,6 +179,16 @@ def archive_job(job_id: uuid.UUID, service: JobServiceDep) -> JobRead:
     return JobRead.model_validate(service.archive(job_id))
 
 
+@router.delete(
+    "/jobs/{job_id}/external-content",
+    status_code=status.HTTP_204_NO_CONTENT,
+    summary="Exclui conteúdo da vaga externa e preserva a candidatura",
+)
+def delete_external_job_content(job_id: uuid.UUID, service: JobServiceDep) -> Response:
+    service.remove_external_content(job_id)
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
 @router.post(
     "/candidates/{candidate_id}/jobs/{job_id}/save",
     status_code=status.HTTP_201_CREATED,

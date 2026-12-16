@@ -157,6 +157,7 @@ class JobRead(BaseModel):
     collected_at: datetime
     import_batch_id: uuid.UUID | None
     is_archived: bool
+    is_external: bool = False
     duplicate_of_job_id: uuid.UUID | None
     created_at: datetime
     updated_at: datetime
