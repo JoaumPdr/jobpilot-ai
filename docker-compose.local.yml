@@ -1,0 +1,81 @@
+name: jobpilot-local
+
+x-application: &application
+  image: jobpilot-ai:local
+  pull_policy: never
+  init: true
+
+x-postgres-environment: &postgres-environment
+  POSTGRES_USER: jobpilot
+  POSTGRES_DB: jobpilot
+  POSTGRES_PASSWORD: "${JOBPILOT_POSTGRES_PASSWORD:?Defina JOBPILOT_POSTGRES_PASSWORD no .env}"
+
+services:
+  postgres:
+    container_name: !reset null
+    ports: !reset []
+    environment: *postgres-environment
+    healthcheck:
+      # O servidor temporário do entrypoint atende pelo socket durante a inicialização.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "jobpilot", "-d", "jobpilot"]
+      start_period: 10s
+
+  migrate:
+    <<: *application
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment: *postgres-environment
+    command: ["python", "scripts/compose_database.py", "migrate"]
+
+  api:
+    <<: *application
+    build: .
+    pull_policy: build
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    env_file: .env
+    environment:
+      <<: *postgres-environment
+      APP_ENV: production
+    command: ["python", "scripts/compose_database.py", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "127.0.0.1:${JOBPILOT_API_PORT:-8000}:8000"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - >-
+          import json, sys, urllib.request;
+          response = urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=4);
+          sys.exit(json.load(response)['status'] != 'healthy')
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  dashboard:
+    <<: *application
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      JOBPILOT_API_URL: http://api:8000
+      STREAMLIT_BROWSER_GATHER_USAGE_STATS: "false"
+    command: ["streamlit", "run", "streamlit_app.py", "--server.address=0.0.0.0", "--server.port=8501", "--server.headless=true"]
+    ports:
+      - "127.0.0.1:${JOBPILOT_DASHBOARD_PORT:-8501}:8501"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=4).close()"
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s

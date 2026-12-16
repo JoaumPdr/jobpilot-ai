@@ -43,7 +43,36 @@ LLM é opcional. O MVP corresponde à versão `v0.1.0`.
 - [x] Fase 6: Dashboard e analytics · marco `fase-06` · versão prevista `v0.3.0`
 - [ ] Fase 7: Hardening e release → **v1.0.0** com distribuição local por Docker Compose, interface no navegador, configuração documentada, dados persistentes e backup/restauração testados em instalação limpa
 
-## Pré-requisitos
+## Distribuição local com Docker Compose
+
+Use o código da Fase 7 com Docker e o plugin Compose. No Windows, o Docker Desktop fornece ambos. O pacote usa Python e `uv` dentro de uma imagem construída a partir de `uv.lock`.
+
+```bash
+git clone --branch phase/07-hardening-release https://github.com/JoaumPdr/jobpilot-ai.git
+cd jobpilot-ai
+cp .env.example .env
+```
+
+Edite o `.env` e defina `JOBPILOT_POSTGRES_PASSWORD` com uma senha própria. Use aspas simples ao redor do valor se a senha contiver caracteres como `$` ou `#`. Para a primeira execução, deixe `LLM_PROVIDER` vazio. As credenciais das fontes de vagas são opcionais. [Guia de fontes externas](docs/job-sources-setup.md)
+
+```bash
+docker compose -p jobpilot-local -f docker-compose.yml -f docker-compose.local.yml up --build --wait
+```
+
+Abra o painel em `http://127.0.0.1:8501` e use a página **Conexão com a API** para conferir a integração. A documentação interativa da API está em `http://127.0.0.1:8000/docs`. Se uma das portas estiver ocupada, defina `JOBPILOT_DASHBOARD_PORT` ou `JOBPILOT_API_PORT` no `.env` e use a porta escolhida no navegador.
+
+O Compose aguarda o PostgreSQL, aplica as migrações e inicia a API e o painel. O painel usa a API da rede interna. O PostgreSQL da distribuição fica nessa rede e guarda o catálogo no volume nomeado `jobpilot-local_postgres_data`.
+
+Para consultar os serviços ou encerrar a execução preservando o volume, use:
+
+```bash
+docker compose -p jobpilot-local -f docker-compose.yml -f docker-compose.local.yml ps --all
+docker compose -p jobpilot-local -f docker-compose.yml -f docker-compose.local.yml down
+```
+
+Se a inicialização falhar, consulte `logs postgres migrate api dashboard` com os mesmos argumentos do Compose. O serviço `migrate` termina após aplicar o esquema. A senha configura o PostgreSQL na criação do volume. Em um volume já inicializado, a senha em `.env` precisa corresponder à senha do banco.
+
+## Pré-requisitos para desenvolvimento
 
 - **uv** instalado para gerenciar o Python 3.12 do projeto e as dependências. [Instalação do uv](https://docs.astral.sh/uv/)
 - **Docker** e **Docker Compose** (para PostgreSQL)
