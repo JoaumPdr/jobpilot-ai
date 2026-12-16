@@ -570,3 +570,7 @@ A Jooble confirmou a busca pessoal, a atribuição clicável e o salvamento sele
 ### F7-T04 — Cobertura e fluxo de ponta a ponta
 
 O cenário completo acompanha a mesma vaga da importação CSV até os indicadores no painel. Ele verifica a análise simulada, a recusa de uma adaptação sem evidência, a exportação da versão aprovada, as transições de candidatura e o registro da entrevista. O PostgreSQL persiste o fluxo e o Streamlit lê as métricas pelo FastAPI. [Ficha e reprodução](docs/tasks/FASE-07/F7-T04.md)
+
+### F7-T06 — Empacotamento de produção local
+
+O Compose passou a coordenar PostgreSQL, migrações, FastAPI e Streamlit com uma imagem única da aplicação e um volume próprio da distribuição. A instalação de teste partiu de um banco vazio e o painel exibiu no navegador a vaga fictícia criada pela API. O teste de falha confirmou que a migração impede a inicialização da API e do painel quando a senha do banco é inválida. [Execução local](README.md#distribuição-local-com-docker-compose) · [Evidências](docs/tasks/FASE-07/F7-T06.md#validação-local)

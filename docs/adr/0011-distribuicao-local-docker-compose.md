@@ -18,3 +18,7 @@ Adotar Docker Compose para a primeira distribuição local e reproduzível da `v
 - No Windows, o usuário poderá precisar do Docker Desktop. A primeira instalação envolve comandos de terminal e a edição do `.env`. A documentação indicará como proteger a configuração local e as cópias de dados.
 - O gate da Fase 7 exigirá evidência de instalação por terceiro, persistência após reinício e recriação dos containers com o volume preservado e recuperação de dados a partir de um backup documentado.
 - Uma experiência de instalação simplificada poderá ser avaliada para a `v1.1.0`: instalador gráfico para Windows, executável independente, assistente visual de configuração, atalho que gerencia serviços, atualizador automático, backup pela interface e diagnóstico visual avançado.
+
+## Implementação
+
+O arquivo `docker-compose.local.yml` complementa a configuração PostgreSQL de desenvolvimento. Usa projeto e volume próprios para a distribuição, publica API e painel em loopback e conecta o painel pelo endereço interno da API. O serviço de migração executa uma vez por inicialização e a API aguarda sua conclusão bem-sucedida. API e painel compartilham uma imagem com versões do Python e do `uv` fixadas e dependências do lockfile. [Primeira execução](../../README.md#distribuição-local-com-docker-compose) · [Ficha da F7-T06](../tasks/FASE-07/F7-T06.md)

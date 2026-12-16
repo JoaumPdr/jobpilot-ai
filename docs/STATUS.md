@@ -14,10 +14,10 @@
 | **Fase atual** | Fase 7 — Hardening e release |
 | **Branch base para retomada** | `phase/07-hardening-release`, criada de `develop` em `b83ca6b` |
 | **Última tarefa integrada** | [F7-T03-e — Complemento das fontes externas](tasks/FASE-07/F7-T03-e.md), em `bb75adc` pelo [PR #80](https://github.com/JoaumPdr/jobpilot-ai/pull/80) |
-| **Tarefa atual** | F7-T06, próxima tarefa regular. F7-T03-b e c aguardam contas configuradas para validação real. |
-| **Estado** | 668 testes aprovados. Remotive validada com busca real e painel. CI aprovado no [PR](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/49854628572) e no [merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/49855110982). |
+| **Tarefa atual** | [F7-T06](tasks/FASE-07/F7-T06.md), empacotamento local validado e em integração. |
+| **Estado** | O Compose subiu de um volume vazio e o Chrome exibiu a conexão e a vaga fictícia do catálogo. |
 | **Último merge de fase** | `1ca8b93` em `develop` pelo PR #73 |
-| **Suíte de partida** | `8d0114d`, 650 testes aprovados em PostgreSQL e quatro avisos conhecidos do FastAPI |
+| **Suíte de partida** | `bf8f918`, 668 testes aprovados em PostgreSQL e quatro avisos conhecidos do FastAPI |
 | **CI da F7-T02** | Aprovado na revisão `08dbac3` e no merge `c9f1dad`. [CI do PR](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674740055) · [CI do merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674889394) |
 | **CI do MVP v0.1.0** | [CI em develop](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919679044) · [CI em main](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919956283) |
 | **Repositório remoto** | `https://github.com/JoaumPdr/jobpilot-ai` |
@@ -29,12 +29,13 @@
 
 ### Próxima ação exata (uma frase, imperativa)
 
-> Consulte a F7-T06 no backlog para iniciar o empacotamento local com Docker Compose na branch da Fase 7.
+> Integre a F7-T06 com o CI aprovado e consulte a F7-T07 para iniciar a configuração inicial segura.
 
 ---
 
 ## 2. O que foi feito na última sessão
 
+- A F7-T06 reuniu os serviços em Docker Compose e foi validada em volume vazio. O Chrome exibiu a saúde da API e uma vaga criada pela API. O teste negativo confirmou que a falha de migração bloqueia a inicialização. [Ficha](tasks/FASE-07/F7-T06.md)
 - A F7-T03-e foi integrada pelo PR #80 em `bb75adc`. A branch local da Fase 7 avançou por fast-forward até o merge. A F7-T04 permanece integrada pelo PR #79 e foi exercitada na regressão completa. Para a F7-T06, recomenda-se `gpt-6.2-sol` em esforço alto para a integração de inicialização da API, do painel e do PostgreSQL.
 - A F7-T03-e reaproveitou os adaptadores Jooble e Adzuna, aplicou a permissão de salvamento seletivo Jooble e completou os estados e o fluxo do painel. O teste real Remotive retornou HTTP 200 com uma vaga, atribuição e link original no Streamlit, sem gravar anúncio ou lote. [Ficha](tasks/FASE-07/F7-T03-e.md)
 - A base da Fase 7 estava limpa e sincronizada com o GitHub em `8d0114d`, commit de documentação posterior ao merge `24acb36`. O launcher confirmou a política Base da sessão. O prompt produziu o aviso passivo. A reprodução no PowerShell confirmou o UserPromptSubmit em 1,50 s e cinco PostToolUse concorrentes abaixo de 2,20 s.
@@ -292,8 +293,8 @@
 
 ## 3. O que falta na tarefa atual (lista concreta)
 
-**Última tarefa integrada.** F7-T04, PR #79. [Ficha](tasks/FASE-07/F7-T04.md)
-**Ponto de retomada.** A Remotive foi validada em consulta real. A Jooble tem permissão confirmada para busca, exibição e salvamento de vagas selecionadas. O teste real precisa de chave regional própria. A Adzuna requer App ID, App Key e confirmação de acesso ao mercado e limites da conta. Antes de usar o banco de desenvolvimento, aplique as migrações existentes. [Backlog](BACKLOG.md) · [Configuração](job-sources-setup.md)
+**Última tarefa integrada.** F7-T03-e, PR #80. [Ficha](tasks/FASE-07/F7-T03-e.md)
+**Ponto de retomada.** Integração da F7-T06 e preparação da F7-T07. As validações reais da Jooble e da Adzuna dependem das contas descritas no guia de fontes. [Backlog](BACKLOG.md) · [Configuração](job-sources-setup.md)
 
 - [x] Confirmar a base sincronizada, a suíte de partida e a política do projeto.
 - [x] Medir os dois fluxos do RNF-09, conferir os planos e proteger as contagens de consultas.
