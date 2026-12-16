@@ -13,28 +13,29 @@
 | **Última atualização** | 2026-12-16 (UTC) |
 | **Fase atual** | Fase 7 — Hardening e release |
 | **Branch base para retomada** | `phase/07-hardening-release`, criada de `develop` em `b83ca6b` |
-| **Última tarefa integrada** | [F7-T03-e — Complemento das fontes externas](tasks/FASE-07/F7-T03-e.md), em `bb75adc` pelo [PR #80](https://github.com/JoaumPdr/jobpilot-ai/pull/80) |
-| **Tarefa atual** | [F7-T06](tasks/FASE-07/F7-T06.md), empacotamento local validado e em integração. |
-| **Estado** | O Compose subiu de um volume vazio e o Chrome exibiu a conexão e a vaga fictícia do catálogo. |
+| **Última tarefa integrada** | [F7-T06 — Empacotamento local com Docker Compose](tasks/FASE-07/F7-T06.md), em `24dd262` pelo [PR #81](https://github.com/JoaumPdr/jobpilot-ai/pull/81) |
+| **Tarefa atual** | F7-T07, configuração inicial segura da distribuição local. |
+| **Estado** | 668 testes aprovados. A instalação partiu de um volume vazio e o Chrome exibiu a conexão com a API e uma vaga do catálogo. [CI do PR](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/49861282360) · [CI do merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/49861688087) |
 | **Último merge de fase** | `1ca8b93` em `develop` pelo PR #73 |
 | **Suíte de partida** | `bf8f918`, 668 testes aprovados em PostgreSQL e quatro avisos conhecidos do FastAPI |
 | **CI da F7-T02** | Aprovado na revisão `08dbac3` e no merge `c9f1dad`. [CI do PR](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674740055) · [CI do merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674889394) |
 | **CI do MVP v0.1.0** | [CI em develop](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919679044) · [CI em main](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919956283) |
 | **Repositório remoto** | `https://github.com/JoaumPdr/jobpilot-ai` |
-| **Base para as próximas alterações** | `phase/07-hardening-release`, após o merge `bb75adc` e o registro de encerramento |
-| **Branch da última tarefa integrada** | `feat/f7-t03-fontes-capacidades` |
+| **Base para as próximas alterações** | `phase/07-hardening-release`, após o merge `24dd262` e o registro de encerramento |
+| **Branch da última tarefa integrada** | `feat/f7-t06-distribuicao-compose` |
 | **Último merge de fase no remoto** | Fase 6, em 2026-12-01 às 21h11 UTC em `develop`. [PR #73](https://github.com/JoaumPdr/jobpilot-ai/pull/73) |
 | **Tags e release** | [`fase-06`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-06) → `1ca8b93` · [`fase-05`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-05) → `fefebcc` · [MVP `v0.1.0`](https://github.com/JoaumPdr/jobpilot-ai/releases/tag/v0.1.0) → `b36000c` |
-| **GitHub** | Após HTTP 403 do conector, o JP autorizou usar `gh` no PR #80 para abrir, acompanhar o CI e mesclar com o CI verde. |
+| **GitHub** | Após HTTP 403 do conector, o JP autorizou usar `gh` no PR #81 para abrir, acompanhar o CI e mesclar após a aprovação. |
 
 ### Próxima ação exata (uma frase, imperativa)
 
-> Integre a F7-T06 com o CI aprovado e consulte a F7-T07 para iniciar a configuração inicial segura.
+> Consulte a F7-T07 no backlog e confira as variáveis da distribuição em `.env.example` e no Compose local.
 
 ---
 
 ## 2. O que foi feito na última sessão
 
+- A F7-T06 foi integrada pelo PR #81 em `24dd262` após o CI passar. A branch local da fase avançou por fast-forward. Para a F7-T07, recomenda-se `gpt-6.2-sol` em esforço alto para revisar configuração, validação e proteção de credenciais.
 - A F7-T06 reuniu os serviços em Docker Compose e foi validada em volume vazio. O Chrome exibiu a saúde da API e uma vaga criada pela API. O teste negativo confirmou que a falha de migração bloqueia a inicialização. [Ficha](tasks/FASE-07/F7-T06.md)
 - A F7-T03-e foi integrada pelo PR #80 em `bb75adc`. A branch local da Fase 7 avançou por fast-forward até o merge. A F7-T04 permanece integrada pelo PR #79 e foi exercitada na regressão completa. Para a F7-T06, recomenda-se `gpt-6.2-sol` em esforço alto para a integração de inicialização da API, do painel e do PostgreSQL.
 - A F7-T03-e reaproveitou os adaptadores Jooble e Adzuna, aplicou a permissão de salvamento seletivo Jooble e completou os estados e o fluxo do painel. O teste real Remotive retornou HTTP 200 com uma vaga, atribuição e link original no Streamlit, sem gravar anúncio ou lote. [Ficha](tasks/FASE-07/F7-T03-e.md)
@@ -293,8 +294,8 @@
 
 ## 3. O que falta na tarefa atual (lista concreta)
 
-**Última tarefa integrada.** F7-T03-e, PR #80. [Ficha](tasks/FASE-07/F7-T03-e.md)
-**Ponto de retomada.** Integração da F7-T06 e preparação da F7-T07. As validações reais da Jooble e da Adzuna dependem das contas descritas no guia de fontes. [Backlog](BACKLOG.md) · [Configuração](job-sources-setup.md)
+**Última tarefa integrada.** F7-T06, PR #81. [Ficha](tasks/FASE-07/F7-T06.md)
+**Ponto de retomada.** F7-T07, configuração inicial segura. As validações reais da Jooble e da Adzuna dependem das contas descritas no guia de fontes. [Backlog](BACKLOG.md) · [Configuração](job-sources-setup.md)
 
 - [x] Confirmar a base sincronizada, a suíte de partida e a política do projeto.
 - [x] Medir os dois fluxos do RNF-09, conferir os planos e proteger as contagens de consultas.
