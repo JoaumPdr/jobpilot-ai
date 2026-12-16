@@ -138,3 +138,7 @@ class LLMCacheService:
                 latency_ms=latency_ms,
             )
         return reply, cost, latency_ms
+
+    @property
+    def provider_name(self) -> str:
+        return self._provider.name

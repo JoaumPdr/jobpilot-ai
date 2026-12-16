@@ -18,7 +18,9 @@ from typing import Protocol
 
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 
+from app.collectors.base import SourceOperation
 from app.core.errors import ConflictError, NotFoundError
+from app.core.source_policy import SourceDenied, require_job_operation
 from app.matching.job_requirements import ExtractedRequirement, RequirementExtractor
 from app.matching.knockouts import (
     KnockoutResult,
@@ -75,6 +77,8 @@ class JobRepositoryProtocol(Protocol):
         replace: bool = False,
     ) -> None: ...
 
+    def remove_job_analysis(self, job_id: uuid.UUID) -> None: ...
+
     def get_by_source_external_id(
         self, source: str, external_id: str
     ) -> Job | None: ...
@@ -126,6 +130,29 @@ class JobService:
         self._jobs.commit()
         return job
 
+    def remove_external_content(self, job_id: uuid.UUID) -> None:
+        job = self._jobs.get_for_update(job_id)
+        if job is None:
+            raise NotFoundError("Vaga não encontrada.")
+        if not job.is_external:
+            raise SourceDenied(
+                "A exclusão de conteúdo se aplica a vagas salvas de uma API."
+            )
+        require_job_operation(job, SourceOperation.DELETE)
+        self._jobs.remove_job_analysis(job_id)
+        # Conserva o vínculo da candidatura e retira os dados do fornecedor.
+        job.title = "Vaga externa excluída"
+        job.company = "Empresa removida"
+        job.description = job.location = job.employment_type = None
+        job.salary_min = job.salary_max = job.currency = None
+        job.posted_at = job.external_id = job.duplicate_of_job_id = None
+        job.work_mode = normalize_work_mode(None).value
+        job.seniority = normalize_seniority(None).value
+        job.url = job.canonical_url = f"https://removed.invalid/{job.id}"
+        job.fingerprint = job_fingerprint(job.company, job.title, str(job.id))
+        job.is_archived = True
+        self._jobs.commit()
+
     def create_manual(self, data: JobCreate) -> tuple[Job, list[Job]]:
         """Grava a vaga normalizada e devolve as duplicatas prováveis.
 
@@ -154,6 +181,7 @@ class JobService:
         job = self._jobs.get_for_update(job_id)
         if job is None:
             raise NotFoundError("Vaga não encontrada.")
+        require_job_operation(job, SourceOperation.MATCHING)
 
         try:
             requirements = _requirement_extractor().extract(job.description)
@@ -175,6 +203,7 @@ class JobService:
         job = self._jobs.get(job_id)
         if job is None:
             raise NotFoundError("Vaga não encontrada.")
+        require_job_operation(job, SourceOperation.MATCHING)
         if preferences is None:
             return KnockoutResult()
 
@@ -203,6 +232,7 @@ class JobService:
         job = self._jobs.get(job_id)
         if job is None:
             raise NotFoundError("Vaga não encontrada.")
+        require_job_operation(job, SourceOperation.MATCHING)
         requirements = self._jobs.list_extracted_requirements(job_id)
         return job, tuple(requirements) or _requirement_extractor().extract(
             job.description
@@ -215,6 +245,7 @@ class JobService:
         import_batch_id: uuid.UUID | None = None,
         include_probable: bool = True,
         check_exact: bool = True,
+        extract_requirements: bool = True,
     ) -> tuple[Job, list[Job]]:
         """Normaliza, checa duplicatas certas e adiciona a vaga **sem commit**.
 
@@ -268,7 +299,9 @@ class JobService:
             import_batch_id=import_batch_id,
         )
         requirements = (
-            _requirement_extractor().extract(job.description) if job.description else ()
+            _requirement_extractor().extract(job.description)
+            if extract_requirements and job.description
+            else ()
         )
         self._jobs.add(job)
         if requirements:

@@ -9,6 +9,7 @@ from uuid import UUID
 from pydantic import ValidationError
 
 from app.core.errors import ConflictError, DomainError, InvalidDataError
+from app.core.source_policy import llm_operation, require_job_operation
 from app.llm.providers import LLMProvider, LLMProviderError
 from app.schemas.resume import (
     ResumeStructure,
@@ -102,6 +103,7 @@ class ResumeSuggestionService:
         if structure.revision != request.revision or not structure.confirmed:
             raise ConflictError("Revise e confirme a versão atual do currículo.")
 
+        job = None
         job_context = None
         if request.job_id is not None:
             job, requirements = self._jobs.get_matching_inputs(request.job_id)
@@ -129,6 +131,8 @@ class ResumeSuggestionService:
         provider = self._get_provider()
         if provider is None:
             raise ResumeSuggestionUnavailable()
+        if job is not None:
+            require_job_operation(job, llm_operation(provider.name))
         try:
             result = provider.complete(
                 system_prompt=_system_prompt(), user_prompt=user_prompt

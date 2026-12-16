@@ -21,8 +21,9 @@ from typing import Protocol
 
 from pydantic import ValidationError
 
-from app.collectors.base import SourcePage
+from app.collectors.base import SourceOperation, SourcePage, SourceVacancy
 from app.core.errors import ConflictError, InvalidDataError
+from app.core.source_policy import OPERATIONS
 from app.models import ImportBatch, ImportKind
 from app.schemas.imports import ImportRowError
 from app.schemas.jobs import JobCreate
@@ -77,6 +78,8 @@ class ImportBatchRepositoryProtocol(Protocol):
     def commit(self) -> None: ...
 
     def rollback(self) -> None: ...
+
+    def lock_external_save(self) -> None: ...
 
 
 class JobLookupProtocol(Protocol):
@@ -184,6 +187,12 @@ class JobImportService:
         )
         return self._import_records(batch, total, pending, errors)
 
+    def import_selection(self, source: str, item: SourceVacancy) -> ImportBatch:
+        self._batches.lock_external_save()
+        if item.company is None:
+            item = item.model_copy(update={"company": "Empresa não informada"})
+        return self.import_page(source, SourcePage(items=[item]))
+
     def import_page(self, source: str, page: SourcePage) -> ImportBatch:
         """Importa registros da fonte autorizada pelo serviço de coleta."""
         pending: list[tuple[int, JobCreate]] = []
@@ -247,6 +256,10 @@ class JobImportService:
                     include_probable=False,
                     # As camadas 1 e 2 já foram checadas no bloco acima.
                     check_exact=False,
+                    extract_requirements=(
+                        batch.kind != ImportKind.API
+                        or SourceOperation.MATCHING in OPERATIONS.get(batch.source, ())
+                    ),
                 )
             except ConflictError:
                 duplicates += 1

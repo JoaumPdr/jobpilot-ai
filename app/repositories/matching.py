@@ -6,6 +6,8 @@ from sqlalchemy import case, func, null, select, update
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import contains_eager
 
+from app.collectors.base import SourceOperation
+from app.core.source_policy import jobs_allowing
 from app.models import Job, JobMatch
 from app.repositories.base import BaseRepository
 from app.schemas.matching import MatchRankingQuery
@@ -94,6 +96,7 @@ class MatchRepository(BaseRepository):
                 JobMatch.scoring_version == version,
                 Job.is_archived.is_(False),
                 Job.duplicate_of_job_id.is_(None),
+                jobs_allowing(SourceOperation.RANKING),
             )
         )
         if query.min_score is not None:

@@ -5,7 +5,9 @@ from collections.abc import Iterable
 
 from sqlalchemy.exc import SQLAlchemyError
 
+from app.collectors.base import SourceOperation
 from app.core.errors import NotFoundError
+from app.core.source_policy import require_job_operation
 from app.matching.job_requirements import RequirementType
 from app.matching.knockouts import evaluate_knockouts
 from app.matching.scoring import ScoreCalculator
@@ -103,6 +105,7 @@ class MatchingService:
         )
         if match is None:
             raise NotFoundError("Resultado de matching não encontrado.")
+        require_job_operation(match.job, SourceOperation.MATCHING)
         return match
 
     def ranking(

@@ -131,6 +131,10 @@ class Job(Base):
         "ImportBatch", back_populates="jobs"
     )
 
+    @property
+    def is_external(self) -> bool:
+        return self.import_batch is not None and self.import_batch.kind == "api"
+
     __table_args__ = (
         # Unicidade só quando há ID externo: CSV/manual sem ID não colidem.
         Index(

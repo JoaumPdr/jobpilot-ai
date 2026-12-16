@@ -9,6 +9,7 @@ from uuid import UUID
 import httpx
 import pytest
 from fastapi.testclient import TestClient
+from pydantic import SecretStr
 from sqlalchemy import Engine, func, select, update
 from sqlalchemy.orm import Session
 from streamlit.testing.v1 import AppTest
@@ -80,6 +81,8 @@ def test_external_jobs_require_explicit_search_and_expire_on_rerun(
     monkeypatch.setattr(http, "HTTPSConnection", provider)
     monkeypatch.setattr(settings, "remotive_enabled", False)
     monkeypatch.setattr(settings, "remotive_daily_limit", 1)
+    monkeypatch.setattr(settings, "jooble_enabled", False)
+    monkeypatch.setattr(settings, "adzuna_enabled", False)
     page = _page("vagas")
     page.radio[0].set_value("Fontes externas").run()
     assert not page.exception
@@ -88,8 +91,8 @@ def test_external_jobs_require_explicit_search_and_expire_on_rerun(
     monkeypatch.setattr(settings, "remotive_enabled", True)
     page.run()
     assert page.multiselect[0].options == ["Remotive"]
-    assert any("Jooble · Em espera" in item.value for item in page.text)
-    assert any("Adzuna · Em espera" in item.value for item in page.text)
+    assert any("Jooble · Desativada" in item.value for item in page.text)
+    assert any("Adzuna · Desativada" in item.value for item in page.text)
     page.multiselect[0].set_value([])
     page.button[0].click().run()
     assert any("Selecione uma fonte" in item.value for item in page.info)
@@ -171,6 +174,102 @@ def test_external_search_reports_empty_page_alongside_unavailable_source(
     assert any("Temporária" in item.value for item in page.warning)
     assert any("não encontrou vagas" in item.value for item in page.info)
     assert any(item.value == "Remotive" for item in page.subheader)
+    provider.assert_called_once()
+
+
+def test_jooble_selection_saves_through_fastapi_and_can_be_tracked(
+    api_client: TestClient, dashboard_transport, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(settings, "remotive_enabled", False)
+    monkeypatch.setattr(settings, "jooble_enabled", True)
+    monkeypatch.setattr(settings, "jooble_api_key", SecretStr("ficticia-no-painel"))
+    provider = MagicMock()
+    monkeypatch.setattr(http, "HTTPSConnection", provider)
+    reply = provider.return_value.getresponse.return_value.__enter__.return_value
+    reply.status = 200
+    url = "https://br.jooble.org/jdp/81?ref=A%2fb"
+    reply.read.return_value = json.dumps(
+        {
+            "totalCount": 1,
+            "jobs": [
+                {"title": "Dados", "company": "Empresa fictícia", "link": url, "id": 81}
+            ],
+        }
+    ).encode()
+    candidate = _candidate(api_client)
+    page = _page("vagas", candidate)
+    page.radio[0].set_value("Fontes externas").run()
+    next(
+        field for field in page.text_input if field.label == "Palavras-chave"
+    ).set_value("dados")
+    next(
+        field for field in page.text_input if field.label.startswith("Localidade")
+    ).set_value("Recife")
+    next(
+        button for button in page.button if button.label == "Buscar nas fontes"
+    ).click().run()
+    assert url in [link.proto.url for link in page.get("link_button")]
+    assert "https://br.jooble.org/" in [
+        link.proto.url for link in page.get("link_button")
+    ]
+    assert api_client.get("/jobs").json()["items"] == []
+    next(
+        button for button in page.button if button.label == "Salvar esta vaga"
+    ).click().run()
+    assert any("Vaga salva" in item.value for item in page.success)
+    (saved,) = api_client.get("/jobs").json()["items"]
+    assert saved["url"] == url
+    page.radio[0].set_value("Catálogo local").run()
+    next(
+        button for button in page.button if button.label == "Acompanhar candidatura"
+    ).click().run()
+    assert any("página Candidaturas" in item.value for item in page.success)
+    assert len(api_client.get(f"/candidates/{candidate}/applications").json()) == 1
+    provider.assert_called_once()
+
+
+def test_adzuna_renders_required_credit_and_original_redirect(
+    dashboard_transport, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(settings, "remotive_enabled", False)
+    monkeypatch.setattr(settings, "jooble_enabled", False)
+    monkeypatch.setattr(settings, "adzuna_enabled", True)
+    monkeypatch.setattr(settings, "adzuna_country", "br")
+    monkeypatch.setattr(settings, "adzuna_app_id", SecretStr("id-sintetico"))
+    monkeypatch.setattr(settings, "adzuna_app_key", SecretStr("chave-sintetica"))
+    monkeypatch.setattr(settings, "adzuna_minute_limit", 2)
+    monkeypatch.setattr(settings, "adzuna_daily_limit", 10)
+    provider = MagicMock()
+    monkeypatch.setattr(http, "HTTPSConnection", provider)
+    page = _page("vagas").radio[0].set_value("Fontes externas").run()
+    assert any("Adzuna · Em espera" in item.value for item in page.text)
+    provider.assert_not_called()
+    monkeypatch.setattr(settings, "adzuna_access_confirmed", True)
+    page.run()
+    reply = provider.return_value.getresponse.return_value.__enter__.return_value
+    reply.status = 200
+    redirect = "https://www.adzuna.com.br/jobs/land/ad/7?param=A%2fb"
+    reply.read.return_value = json.dumps(
+        {
+            "count": 1,
+            "results": [
+                {
+                    "title": "Anúncio Adzuna",
+                    "redirect_url": redirect,
+                    "description": "<b>Trecho</b>",
+                }
+            ],
+        }
+    ).encode()
+    next(
+        button for button in page.button if button.label == "Buscar nas fontes"
+    ).click().run()
+    assert not page.exception
+    assert redirect in [link.proto.url for link in page.get("link_button")]
+    (credit,) = page.get("html")
+    assert "https://www.adzuna.com.br/" in credit.proto.body
+    assert "min-width:116px;min-height:23px" in credit.proto.body
+    assert all(button.label != "Salvar esta vaga" for button in page.button)
     provider.assert_called_once()
 
 

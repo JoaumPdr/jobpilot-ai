@@ -5,7 +5,7 @@ from decimal import Decimal
 from typing import Literal
 from uuid import UUID
 
-from pydantic import AnyHttpUrl, AwareDatetime, BaseModel
+from pydantic import AnyHttpUrl, AwareDatetime, BaseModel, ConfigDict, Field
 
 
 class Page[T](BaseModel):
@@ -25,6 +25,9 @@ class JobLabel(BaseModel):
 
 
 class Job(JobLabel):
+    id: UUID | None = None
+    source: str = ""
+    is_external: bool = False
     description: str | None
     location: str | None
     work_mode: str
@@ -39,28 +42,47 @@ class RankedJob(JobLabel):
 class SourceAvailability(BaseModel):
     source: str
     label: str
-    state: Literal["available", "disabled", "pending"]
+    state: Literal[
+        "available", "disabled", "pending", "missing_credentials", "invalid_config"
+    ]
     detail: str
 
 
 class ExternalJob(BaseModel):
+    model_config = ConfigDict(extra="allow")
+
     title: str
     company: str | None
     location: str | None
     description: str | None
     salary_text: str | None
-    url: AnyHttpUrl
+    salary_is_predicted: bool | None = None
+    url: str
+    description_partial: bool | None = None
+    work_mode: str | None = None
+    posted_at: str | None = None
+    updated_at: str | None = None
 
 
 class ExternalPage(BaseModel):
     items: list[ExternalJob]
     rejected: int
+    next_page: int | None = None
 
 
 class SearchSuccess(BaseModel):
     source: str
     attribution: str
+    attribution_url: AnyHttpUrl | None = None
+    publication_delay_hours: int | None = None
     page: ExternalPage
+    save_tokens: dict[int, str] = Field(default_factory=dict)
+
+
+class SourceSaveResult(BaseModel):
+    inserted: int
+    duplicates: int
+    rejected: int
 
 
 class SearchError(BaseModel):

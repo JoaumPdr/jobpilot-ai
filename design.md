@@ -109,6 +109,10 @@ Ver `docs/data-model.md` para detalhes completos.
 4. Salva no banco com `import_batch_id` para rastreabilidade
 5. Retorna relatório por linha (inseridas, duplicadas, rejeitadas, erros)
 
+### Busca e salvamento por API externa
+
+O Streamlit mostra a configuração de cada fonte e solicita a busca ao FastAPI por ação do usuário. O adaptador reserva a quota, consulta o fornecedor e devolve resultados transitórios com atribuição e link original. Na Jooble, a API permite salvar uma vaga individual com um comprovante de seleção temporário. O importador mantém a deduplicação e vincula a vaga ao lote de origem. Os consumidores verificam a capacidade solicitada antes de extrair requisitos, calcular, enviar dados a um LLM ou exportar. A exclusão de conteúdo conserva a referência usada pelo histórico da candidatura. [ADR 0013](docs/adr/0013-fontes-locais-por-capacidade.md) · [Matriz](docs/privacy-and-sources.md)
+
 ### 5.2 Matching Determinístico
 1. Extrai requisitos da vaga (taxonomia de skills + aliases PT/EN)
 2. Aplica filtros eliminatórios de modalidade, localização, empresas excluídas

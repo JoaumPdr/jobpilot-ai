@@ -10,13 +10,13 @@ from __future__ import annotations
 import uuid
 from collections.abc import Iterable, Sequence
 
-from sqlalchemy import Select, delete, func, or_, select, tuple_
+from sqlalchemy import Select, delete, func, or_, select, tuple_, update
 from sqlalchemy.dialects.postgresql import insert
-from sqlalchemy.orm import Session, SessionTransaction
+from sqlalchemy.orm import Session, SessionTransaction, joinedload
 
 from app.matching.job_requirements import ExtractedRequirement, RequirementType
 from app.matching.skill_taxonomy import TaxonomySkill
-from app.models import Job, JobSkill, Skill
+from app.models import Job, JobMatch, JobSkill, Skill
 from app.models.application import Application
 from app.repositories.base import BaseRepository
 from app.schemas.jobs import JobListQuery
@@ -36,7 +36,12 @@ class JobRepository(BaseRepository):
 
     def list_page(self, query: JobListQuery) -> list[Job]:
         """Busca até um item adicional na mesma consulta que lê a página."""
-        stmt = self._filtered_jobs(query).offset(query.offset).limit(query.limit + 1)
+        stmt = (
+            self._filtered_jobs(query)
+            .options(joinedload(Job.import_batch))
+            .offset(query.offset)
+            .limit(query.limit + 1)
+        )
         return list(self._db.scalars(stmt))
 
     def list_batch_ids(self, batch_id: uuid.UUID) -> tuple[uuid.UUID, ...]:
@@ -299,3 +304,12 @@ class JobRepository(BaseRepository):
         """Adiciona a vaga à sessão."""
         self._db.add(job)
         return job
+
+    def remove_job_analysis(self, job_id: uuid.UUID) -> None:
+        self._db.execute(delete(JobSkill).where(JobSkill.job_id == job_id))
+        self._db.execute(delete(JobMatch).where(JobMatch.job_id == job_id))
+        self._db.execute(
+            update(Job)
+            .where(Job.duplicate_of_job_id == job_id)
+            .values(duplicate_of_job_id=None)
+        )

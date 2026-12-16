@@ -1,5 +1,9 @@
 # Changelog
 
+## Em desenvolvimento
+
+- Busca externa por fonte no Streamlit via FastAPI, com configuração BYOK para Jooble e Adzuna. A política da Jooble permite salvar anúncios escolhidos no catálogo pessoal e excluir o conteúdo preservando o histórico. [Guia de configuração](docs/job-sources-setup.md)
+
 ## [fase-06] — Dashboard e analytics — 2026-12-01
 
 ### Adicionado

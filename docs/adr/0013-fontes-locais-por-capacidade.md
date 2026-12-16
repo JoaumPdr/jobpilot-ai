@@ -19,7 +19,8 @@ flowchart LR
     S --> V[Resultados transitórios com atribuição]
     V --> API
     API --> UI
-    S -->|Persistência autorizada| I[Importação estruturada]
+    UI -->|Salvar uma vaga escolhida| API
+    S -->|Seleção autorizada| I[Importação estruturada]
     I --> B[(PostgreSQL local)]
 ```
 
@@ -32,5 +33,7 @@ Um bloqueio único por fornecedor impediria busca legítima por causa de uma res
 ## Consequências
 
 O serviço usa `ImportBatch.kind=api` somente no fluxo de persistência. A deduplicação e a normalização continuam nos serviços de vagas. A autorização de matching local, LLM local, LLM externo e analytics é independente. A política de retenção alcança também cache, snapshots e backups quando aplicável. Antes de liberar persistência, verificar se a instalação consegue aplicar a exclusão exigida sem perder o histórico pessoal de candidaturas.
+
+Na revisão de 16 de dezembro de 2026, o ticket #2035693 da Jooble fundamentou o salvamento seletivo. O FastAPI confirma a escolha com um comprovante temporário vinculado ao item original e grava somente esse item. A deduplicação mantém a primeira cópia, sem mesclar conteúdo ou transferir permissões. O lote API identifica a procedência no catálogo. A exclusão retira o conteúdo do anúncio e conserva o identificador necessário ao histórico pessoal. Os resumos de funil continuam contando os próprios eventos do usuário. Agrupamentos que usam dados das vagas exigem autorização de analytics. A premissa do JP para Remotive e Adzuna prepara o mesmo desenho. As operações reais seguem as evidências de cada fonte. [Matriz](../privacy-and-sources.md)
 
 Para o gate da v1.0.0, validar no mínimo uma fonte externa utilizável no painel dentro das condições comprovadas. Se todas forem inviáveis, cabe ao JP escolher entre adiar o gate, avaliar uma alternativa autorizada ou rever expressamente o escopo da versão.

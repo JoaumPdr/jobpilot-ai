@@ -8,7 +8,9 @@ from uuid import UUID
 from pydantic import ValidationError
 from sqlalchemy.exc import SQLAlchemyError
 
+from app.collectors.base import SourceOperation
 from app.core.errors import ConflictError, DomainError, InvalidDataError, NotFoundError
+from app.core.source_policy import require_job_operation
 from app.models.resume_version import ResumeVersion, ResumeVersionStatus
 from app.repositories.jobs import JobRepository
 from app.repositories.profile import CandidateRepository
@@ -143,8 +145,11 @@ class ResumeVersionService:
             if request.parent_version_id is not None
             else None
         )
-        if request.job_id is not None and self._jobs.get(request.job_id) is None:
-            raise NotFoundError("Vaga não encontrada.")
+        if request.job_id is not None:
+            job = self._jobs.get(request.job_id)
+            if job is None:
+                raise NotFoundError("Vaga não encontrada.")
+            require_job_operation(job, SourceOperation.EXPORT)
 
         selected = _verified_selections(request, structure)
         content = _apply_selections(source, structure, selected)
@@ -183,6 +188,10 @@ class ResumeVersionService:
     def export_markdown(self, candidate_id: UUID, version_id: UUID) -> str:
         """Entrega o conteúdo que recebeu aprovação explícita."""
         version = self._require_version(candidate_id, version_id)
+        if version.job_id is not None:
+            job = self._jobs.get(version.job_id)
+            if job is not None:
+                require_job_operation(job, SourceOperation.EXPORT)
         if version.status != ResumeVersionStatus.APPROVED:
             raise ConflictError("A exportação exige uma versão aprovada.")
         return version.content

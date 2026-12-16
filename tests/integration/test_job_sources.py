@@ -76,7 +76,7 @@ def test_explicit_import_is_idempotent(db_session: Session) -> None:
     registration = RegisteredSource(
         adapter,
         "Fonte fictícia",
-        frozenset({SourceOperation.SEARCH, SourceOperation.IMPORT}),
+        frozenset({SourceOperation.SEARCH, SourceOperation.BULK_PERSIST}),
     )
     service = JobSourceService({"teste": registration})
     importer = get_job_import_service(db_session)
@@ -95,7 +95,7 @@ def test_explicit_import_is_idempotent(db_session: Session) -> None:
 
 
 def test_same_url_from_two_sources_creates_one_job(db_session: Session) -> None:
-    permissions = frozenset({SourceOperation.SEARCH, SourceOperation.IMPORT})
+    permissions = frozenset({SourceOperation.SEARCH, SourceOperation.BULK_PERSIST})
     service = JobSourceService(
         {
             name: RegisteredSource(SyntheticSource(), name, permissions)

@@ -75,3 +75,25 @@ def test_quota_migration_round_trip(test_engine: Engine) -> None:
     assert {
         column["name"] for column in inspect(test_engine).get_columns("source_quotas")
     } == {"id", "source", "attempts", "retry_after"}
+
+
+def test_calendar_day_quota_resets_at_utc_midnight(test_engine: Engine) -> None:
+    source = "janela-utc-ficticia"
+    repository = SourceQuotaRepository(test_engine)
+
+    def reserve() -> bool:
+        return repository.reserve(
+            source, per_day=100, per_minute=None, reset_at_midnight=True
+        )
+
+    assert reserve()
+    with Session(test_engine) as db, db.begin():
+        row = db.scalars(select(SourceQuota).where(SourceQuota.source == source)).one()
+        midnight = (
+            row.attempts[0]
+            .astimezone(UTC)
+            .replace(hour=0, minute=0, second=0, microsecond=0)
+        )
+        row.attempts = [midnight - timedelta(microseconds=1)] + [midnight] * 99
+    assert reserve()
+    assert not reserve()

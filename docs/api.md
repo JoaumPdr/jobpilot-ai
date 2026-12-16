@@ -1069,11 +1069,15 @@ envie o novo CSV com um novo UUID.
 
 ## Busca em fontes externas
 
-`GET /sources` retorna a disponibilidade local para o painel com `Cache-Control: no-store`. A lista contém `source`, `label`, `state` e `detail`. Os estados são `available` (disponível), `disabled` (desativada na instalação) e `pending` (aguarda condições de uso). Abrir ou atualizar a tela lê apenas a configuração da API. A consulta ao fornecedor ocorre ao enviar o formulário. O painel apresenta o resultado ou erro por fonte e descarta os anúncios ao atualizar a interação.
+`GET /sources` retorna a configuração local com `Cache-Control: no-store`. Os estados são `available` (configurada para consulta), `disabled` (desativada), `missing_credentials` (credenciais ausentes), `invalid_config` (mercado, plano ou limites incompletos) e `pending` (aguarda confirmação do acesso da conta). A consulta ao fornecedor ocorre ao enviar o formulário.
 
-`POST /sources/search` recebe uma lista de 1 a 10 identificadores em `sources` e os filtros opcionais em `query`. A Remotive aceita `search`, `category`, `company_name` e `limit` (1 a 100, padrão 50). A API responde 422 a um filtro desconhecido. Nomes repetidos na mesma requisição contam como uma busca.
+`POST /sources/search` recebe até dez identificadores em `sources` e os filtros em `query`. A Remotive aceita `search`, `category`, `company_name` e `limit` (até 100). A Jooble requer `search` e `location` e aceita `page` e `limit`. A Adzuna aceita `search`, `location`, `category`, `page` e `limit` (até 50). O padrão de página é 1, com máximo de 5 para as fontes paginadas. Em consultas a várias fontes, a API envia apenas os filtros aplicáveis a cada uma. Identificadores repetidos contam uma vez.
 
-A resposta 200 contém um resultado por fonte e o cabeçalho `Cache-Control: no-store`. No sucesso, cada entrada inclui `source`, `attribution`, `publication_delay_hours` e `page`. Apresente `items` como texto, dê crédito à Remotive e mantenha o link de cada anúncio. `rejected` conta itens descartados. Com ambos os contadores de vagas válidas e rejeitadas em zero, o fornecedor retornou uma lista vazia. A Remotive oferece consulta e exibição transitórias.
+A resposta 200 contém o resultado independente de cada fonte e `Cache-Control: no-store`. Use `attribution`, `attribution_url` e o `url` original de cada item. `page.rejected` conta itens descartados e `page.next_page` informa continuidade. `updated_at` indica atualização e `posted_at` indica publicação quando disponível.
+
+`POST /sources/save` recebe `source`, o `item` escolhido sem alterações e seu `token` emitido em `save_tokens` pelo índice do resultado. Envie apenas após escolha explícita. O comprovante expira em 20 minutos e a API rejeita alterações na vaga. O retorno conta `inserted`, `duplicates` e `rejected`. A operação usa o importador estruturado sem repetir o HTTP de busca.
+
+`DELETE /jobs/{job_id}/external-content` retorna 204 ao remover o conteúdo da vaga externa salva sob a política aplicável. O vínculo com a candidatura e seu histórico pessoal são preservados.
 
 | Erro por fonte | Como proceder |
 |---|---|
@@ -1081,5 +1085,7 @@ A resposta 200 contém um resultado por fonte e o cabeçalho `Cache-Control: no-
 | `source_quota` | Aguarde o fim da janela local ou do prazo indicado pelo fornecedor. |
 | `source_quota_unavailable` | Confira o PostgreSQL e a migração `000000000012`. |
 | `source_access_denied` | O fornecedor respondeu 401 ou 403. Verifique as condições de acesso. |
+| `source_config`, `source_operation_denied` | Confira a disponibilidade local e as permissões por operação. |
+| `source_gone` | O fornecedor respondeu 410 e retirou o recurso consultado. |
 | `source_timeout`, `source_unavailable` | Confira a conectividade e tente de novo dentro da quota. |
 | `source_response` | O fornecedor retornou uma resposta inesperada. As demais fontes seguem a consulta. |
