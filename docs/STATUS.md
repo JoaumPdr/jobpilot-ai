@@ -14,26 +14,28 @@
 | **Fase atual** | Fase 7 — Hardening e release |
 | **Branch base para retomada** | `phase/07-hardening-release`, criada de `develop` em `b83ca6b` |
 | **Última tarefa integrada** | [F7-T05 — Documentação final do candidato a release](tasks/FASE-07/F7-T05.md), em `4d5118c` pelo [PR #84](https://github.com/JoaumPdr/jobpilot-ai/pull/84) |
-| **Tarefa atual** | [F7-T09 — Auditoria e validação pré-release](tasks/FASE-07/F7-T09.md). Replanejamento na branch `test/f7-t09-instalacao-limpa`. |
+| **Tarefa atual** | [F7-T09 — Auditoria e validação pré-release](tasks/FASE-07/F7-T09.md). Replanejamento integrado pelo [PR #85](https://github.com/JoaumPdr/jobpilot-ai/pull/85). |
 | **Estado** | Escopo e sequência a–f definidos. A F7-T09-a aguarda autorização de início. Ambiente e isolamento do avaliador ainda precisam ser demonstrados. Candidato inicial `4d5118c626e7bd3d189fe8cf7dd607c4e0b3b6bc`. [README do candidato](https://github.com/JoaumPdr/jobpilot-ai/blob/4d5118c626e7bd3d189fe8cf7dd607c4e0b3b6bc/README.md#distribuição-local-com-docker-compose) · [CI do candidato](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/49971537444) |
 | **Último merge de fase** | `1ca8b93` em `develop` pelo PR #73 |
 | **Suíte de partida** | F7-T09 em `5528d6e`, árvore limpa e sincronizada. `uv sync` e 683 testes aprovados, quatro avisos conhecidos do FastAPI. |
 | **CI da F7-T02** | Aprovado na revisão `08dbac3` e no merge `c9f1dad`. [CI do PR](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674740055) · [CI do merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674889394) |
 | **CI do MVP v0.1.0** | [CI em develop](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919679044) · [CI em main](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919956283) |
 | **Repositório remoto** | `https://github.com/JoaumPdr/jobpilot-ai` |
-| **Base para as próximas alterações** | Integrar a preparação na fase e partir da ponta sincronizada de `phase/07-hardening-release` para a subtarefa autorizada. O ensaio usa o SHA inicial fixado. |
+| **Base para as próximas alterações** | Ponta sincronizada de `phase/07-hardening-release`, após o merge do planejamento em `a543b7f`. O ensaio usa o SHA inicial fixado. |
 | **Branch da última tarefa integrada** | `docs/f7-t05-documentacao-final` |
 | **Último merge de fase no remoto** | Fase 6, em 2026-12-01 às 21h11 UTC em `develop`. [PR #73](https://github.com/JoaumPdr/jobpilot-ai/pull/73) |
 | **Tags e release** | [`fase-06`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-06) → `1ca8b93` · [`fase-05`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-05) → `fefebcc` · [MVP `v0.1.0`](https://github.com/JoaumPdr/jobpilot-ai/releases/tag/v0.1.0) → `b36000c` |
-| **GitHub** | Replanejamento publicado em `e07fe35` na branch da tarefa. O conector retornou HTTP 403 (`Resource not accessible by integration`) ao abrir o PR para `phase/07-hardening-release`. PR, CI remoto e integração do planejamento pendentes. |
+| **GitHub** | O JP autorizou usar `gh` após HTTP 403 do conector. O [PR #85](https://github.com/JoaumPdr/jobpilot-ai/pull/85) integrou o planejamento em `a543b7f`. CI aprovado na [PR](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/50089459852) e no [merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/50089875313). |
 
 ### Próxima ação exata (uma frase, imperativa)
 
-> Aguarde orientação do JP sobre o HTTP 403 (§8). Se autorizar `gh`, abra o PR de `test/f7-t09-instalacao-limpa` para `phase/07-hardening-release`, acompanhe o CI e integre o planejamento após aprovação. A F7-T09-a exige autorização de início separada.
+> Após autorização explícita do JP para a F7-T09-a, abra a [ficha do ensaio inicial](tasks/FASE-07/F7-T09-a.md) e verifique o ambiente descartável e o isolamento do avaliador.
 
 ---
 
 ## 2. O que foi feito na última sessão
+
+- **Replanejamento da F7-T09 integrado.** O PR #85 foi mesclado com histórico às 15h33 UTC de 17 de dezembro de 2026. A branch local da fase avançou por fast-forward. Integração direta com GPT-6.2 Sol em esforço alto e política Base confirmada. Recomenda-se manter Sol em esforço alto na liderança do ensaio inicial. O avaliador independente usará tier `standard` com o modelo e o esforço conferidos pelo launcher.
 
 - **F7-T09 replanejada.** JP aprovou a [ADR 0015](adr/0015-validacao-tecnica-independente.md) e a execução de uma unidade por autorização. Líder confirmado nos metadados do turno como GPT-6.2 Astra, esforço alto, política Base `passive-observed`, execução direta. O próximo ensaio requer um avaliador independente GPT-6.2 Sol, esforço alto.
 - **F7-T09 preparada.** A base `1cbf124` e o candidato `4d5118c` foram conferidos. O launcher confirmou a política Base e o líder usou `gpt-6.2-sol` em esforço alto, com execução direta. A ficha fixa a revisão e indica as evidências que o participante deve registrar. [Ficha](tasks/FASE-07/F7-T09.md)
