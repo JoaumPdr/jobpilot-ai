@@ -25,11 +25,11 @@
 | **Branch da última tarefa integrada** | `docs/f7-t05-documentacao-final` |
 | **Último merge de fase no remoto** | Fase 6, em 2026-12-01 às 21h11 UTC em `develop`. [PR #73](https://github.com/JoaumPdr/jobpilot-ai/pull/73) |
 | **Tags e release** | [`fase-06`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-06) → `1ca8b93` · [`fase-05`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-05) → `fefebcc` · [MVP `v0.1.0`](https://github.com/JoaumPdr/jobpilot-ai/releases/tag/v0.1.0) → `b36000c` |
-| **GitHub** | Após o HTTP 403 do conector, o JP autorizou usar `gh` para abrir o PR #84, acompanhar o CI e mesclar com as verificações aprovadas. |
+| **GitHub** | Replanejamento publicado em `e07fe35` na branch da tarefa. O conector retornou HTTP 403 (`Resource not accessible by integration`) ao abrir o PR para `phase/07-hardening-release`. PR, CI remoto e integração do planejamento pendentes. |
 
 ### Próxima ação exata (uma frase, imperativa)
 
-> Após a integração do planejamento e a autorização explícita do JP, abra a [ficha F7-T09-a](tasks/FASE-07/F7-T09-a.md) e verifique a disponibilidade de ambiente descartável e de avaliador independente.
+> Aguarde orientação do JP sobre o HTTP 403 (§8). Se autorizar `gh`, abra o PR de `test/f7-t09-instalacao-limpa` para `phase/07-hardening-release`, acompanhe o CI e integre o planejamento após aprovação. A F7-T09-a exige autorização de início separada.
 
 ---
 
