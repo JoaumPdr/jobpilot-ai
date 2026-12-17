@@ -1,6 +1,6 @@
 # Backup e restauração da distribuição local
 
-Execute os comandos na raiz do JobPilot AI, com Docker Compose e o `.env` configurado. Os exemplos usam `jobpilot-local` para a instalação de origem. Se você escolheu outro nome, use-o nos comandos de origem. [Instalação local](../README.md#distribuição-local-com-docker-compose)
+Execute os comandos em PowerShell ou Bash, na raiz do JobPilot AI, com Docker Compose e o `.env` configurado. Os exemplos usam `jobpilot-local` para a instalação de origem. Se você escolheu outro nome, use-o nos comandos de origem. [Instalação local](../README.md#distribuição-local-com-docker-compose)
 
 ## O que preservar
 

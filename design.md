@@ -50,6 +50,14 @@ PostgreSQL. [Execução do painel](README.md#painel-streamlit)
 - Nós do LangGraph reutilizam serviços — **nunca reimplementam** lógica.
 - Provedores externos ficam atrás de **interfaces**; testes usam implementações falsas.
 
+### Implantação da distribuição local
+
+O arquivo `docker-compose.local.yml` complementa o Compose de desenvolvimento. O pacote publica a API e o Streamlit em `127.0.0.1`. O painel acessa `http://api:8000` na rede interna, assim como a API e a migração acessam o PostgreSQL pelo nome `postgres`. O banco da distribuição usa um volume nomeado próprio e fica acessível pela rede interna do projeto. [ADR 0011](docs/adr/0011-distribuicao-local-docker-compose.md) · [Roteiro de instalação](README.md#distribuição-local-com-docker-compose)
+
+O PostgreSQL precisa ficar saudável antes do serviço de migração. A API aguarda a aplicação do esquema, e o painel aguarda a saúde da API. Migração, API e painel compartilham a imagem construída com `uv.lock`. O Compose monta a senha do banco como segredo nos três serviços que a usam. [Validação da configuração inicial](docs/tasks/FASE-07/F7-T07.md#validação-local)
+
+Reiniciar ou recriar os contêineres com o volume preservado mantém os registros. A recuperação usa um dump lógico do PostgreSQL, copiado para fora dos contêineres e restaurado em outro projeto com volume vazio. O usuário guarda a configuração e os arquivos locais separadamente. [Backup e restauração](docs/backup-restauracao.md)
+
 ---
 
 ## 3. Decisões Arquiteturais (ADRs)
@@ -163,11 +171,11 @@ como arquivo Markdown.
 
 ## 6. Segurança e Privacidade
 
-- Segredos só em `.env` (nunca versionado); `.env.example` sem valores reais.
+- O `.env` privado guarda as credenciais locais. O `.env.example` contém exemplos sem segredos reais. A senha do PostgreSQL entra no pacote pelo segredo montado pelo Compose.
 - **Nunca logar** texto de currículo ou dados pessoais (PII).
 - Minimizar dados enviados a LLM; descrever vaga como *dado delimitado*.
 - Documentação LGPD em `docs/privacy-and-sources.md`.
-- Varredura de segredos no pre-commit e pre-push.
+- Varredura de segredos antes de publicar alterações. [Checklist de segurança](docs/security.md)
 
 ---
 
