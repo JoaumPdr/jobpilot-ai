@@ -14,14 +14,14 @@
 | **Fase atual** | Fase 7 — Hardening e release |
 | **Branch base para retomada** | `phase/07-hardening-release`, criada de `develop` em `b83ca6b` |
 | **Última tarefa integrada** | [F7-T05 — Documentação final do candidato a release](tasks/FASE-07/F7-T05.md), em `4d5118c` pelo [PR #84](https://github.com/JoaumPdr/jobpilot-ai/pull/84) |
-| **Tarefa atual** | [F7-T09 — Teste de instalação limpa por terceiro](tasks/FASE-07/F7-T09.md), em preparação na `test/f7-t09-instalacao-limpa`. |
-| **Estado** | Ficha pronta para encaminhamento. O JP informou que ainda não tem participante disponível para o ensaio independente. Candidato `4d5118c626e7bd3d189fe8cf7dd607c4e0b3b6bc`. [README do candidato](https://github.com/JoaumPdr/jobpilot-ai/blob/4d5118c626e7bd3d189fe8cf7dd607c4e0b3b6bc/README.md#distribuição-local-com-docker-compose) · [CI do candidato](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/49971537444) |
+| **Tarefa atual** | [F7-T09 — Auditoria e validação pré-release](tasks/FASE-07/F7-T09.md). Replanejamento na branch `test/f7-t09-instalacao-limpa`. |
+| **Estado** | Escopo e sequência a–f definidos. A F7-T09-a aguarda autorização de início. Ambiente e isolamento do avaliador ainda precisam ser demonstrados. Candidato inicial `4d5118c626e7bd3d189fe8cf7dd607c4e0b3b6bc`. [README do candidato](https://github.com/JoaumPdr/jobpilot-ai/blob/4d5118c626e7bd3d189fe8cf7dd607c4e0b3b6bc/README.md#distribuição-local-com-docker-compose) · [CI do candidato](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/49971537444) |
 | **Último merge de fase** | `1ca8b93` em `develop` pelo PR #73 |
-| **Suíte de partida** | Base `2c871eb` sincronizada e com CI verde. A regressão local da F7-T05 aprovou 683 testes em PostgreSQL, com quatro avisos conhecidos do FastAPI. |
+| **Suíte de partida** | F7-T09 em `5528d6e`, árvore limpa e sincronizada. `uv sync` e 683 testes aprovados, quatro avisos conhecidos do FastAPI. |
 | **CI da F7-T02** | Aprovado na revisão `08dbac3` e no merge `c9f1dad`. [CI do PR](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674740055) · [CI do merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674889394) |
 | **CI do MVP v0.1.0** | [CI em develop](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919679044) · [CI em main](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919956283) |
 | **Repositório remoto** | `https://github.com/JoaumPdr/jobpilot-ai` |
-| **Base para as próximas alterações** | `phase/07-hardening-release`, após o merge `4d5118c` e o registro de encerramento |
+| **Base para as próximas alterações** | Integrar a preparação na fase e partir da ponta sincronizada de `phase/07-hardening-release` para a subtarefa autorizada. O ensaio usa o SHA inicial fixado. |
 | **Branch da última tarefa integrada** | `docs/f7-t05-documentacao-final` |
 | **Último merge de fase no remoto** | Fase 6, em 2026-12-01 às 21h11 UTC em `develop`. [PR #73](https://github.com/JoaumPdr/jobpilot-ai/pull/73) |
 | **Tags e release** | [`fase-06`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-06) → `1ca8b93` · [`fase-05`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-05) → `fefebcc` · [MVP `v0.1.0`](https://github.com/JoaumPdr/jobpilot-ai/releases/tag/v0.1.0) → `b36000c` |
@@ -29,12 +29,13 @@
 
 ### Próxima ação exata (uma frase, imperativa)
 
-> Quando houver uma pessoa disponível que não preparou o pacote, encaminhe a ficha F7-T09 com o README fixado no candidato `4d5118c`.
+> Após a integração do planejamento e a autorização explícita do JP, abra a [ficha F7-T09-a](tasks/FASE-07/F7-T09-a.md) e verifique a disponibilidade de ambiente descartável e de avaliador independente.
 
 ---
 
 ## 2. O que foi feito na última sessão
 
+- **F7-T09 replanejada.** JP aprovou a [ADR 0015](adr/0015-validacao-tecnica-independente.md) e a execução de uma unidade por autorização. Líder confirmado nos metadados do turno como GPT-6.2 Astra, esforço alto, política Base `passive-observed`, execução direta. O próximo ensaio requer um avaliador independente GPT-6.2 Sol, esforço alto.
 - **F7-T09 preparada.** A base `1cbf124` e o candidato `4d5118c` foram conferidos. O launcher confirmou a política Base e o líder usou `gpt-6.2-sol` em esforço alto, com execução direta. A ficha fixa a revisão e indica as evidências que o participante deve registrar. [Ficha](tasks/FASE-07/F7-T09.md)
 - **F7-T05 integrada.** O PR #84 foi mesclado com histórico em `4d5118c` às 03h55 UTC de 17 de dezembro de 2026. O CI passou no PR e no merge. A branch local da fase avançou por fast-forward. [PR #84](https://github.com/JoaumPdr/jobpilot-ai/pull/84) · [Ficha](tasks/FASE-07/F7-T05.md#integração)
 - **F7-T05 validada localmente.** O README ganhou pré-requisitos operacionais, revisão do candidato e critérios verificáveis de inicialização. Design, relatório e changelog descrevem as entregas da Fase 7. A triagem Alethe usou um worker Codex de tier `cheap`. Configuração do Compose, links e 683 testes passaram. [Ficha](tasks/FASE-07/F7-T05.md#validação-local)
@@ -302,11 +303,11 @@
 ## 3. O que falta na tarefa atual (lista concreta)
 
 **Última tarefa integrada.** F7-T05, PR #84. [Ficha](tasks/FASE-07/F7-T05.md)
-**Ponto de retomada.** F7-T09, instalação limpa por terceiro. O ensaio parte do candidato `4d5118c` em ambiente diferente do de desenvolvimento, sem Python, `uv` ou PostgreSQL no host. [Ficha](tasks/FASE-07/F7-T09.md)
+**Ponto de retomada.** A [ficha principal](tasks/FASE-07/F7-T09.md) descreve entregas e dependências. A [ficha do ensaio inicial](tasks/FASE-07/F7-T09-a.md) define o registro de evidências.
 
-- [x] Fixar a revisão do candidato e preparar a ficha para o participante.
-- [ ] Confirmar o participante e realizar o ensaio em ambiente limpo.
-- [ ] Registrar no relatório os resultados, as dificuldades e o reteste quando houver correções.
+- [x] Preservar o candidato inicial e formalizar por ADR a sequência e a mudança de avaliador.
+- [ ] Após autorização, verificar isolamento do ambiente e do contexto do avaliador. Se inviáveis, apresentar bloqueio, alternativas e requisitos ao JP.
+- [ ] Registrar o primeiro ensaio e encerrar a subtarefa antes da auditoria. Ao final de cada unidade, sincronizar, indicar pendências e aguardar nova autorização.
 
 - [x] Alinhar README, design, relatório e changelog ao pacote e conferir o roteiro localmente.
 - [x] Publicar a branch da F7-T05 e confirmar a ponta no GitHub.

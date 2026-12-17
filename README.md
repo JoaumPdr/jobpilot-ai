@@ -16,7 +16,7 @@ Assistente pessoal para buscar, analisar e gerir candidaturas a vagas. Desenvolv
 
 ## Status Atual
 
-**Fase 7 — candidato à `v1.0.0`.** A branch `phase/07-hardening-release` reúne o pacote local e a configuração inicial. A equipe validou a instalação com volume vazio, a persistência e a recuperação de dados. O ensaio de instalação por terceiro está previsto para a F7-T09. [Instalação do candidato](#distribuição-local-com-docker-compose) · [Evidências da Fase 7](RELATORIO.md#fase-7--hardening-e-release) · [Changelog](CHANGELOG.md#em-desenvolvimento)
+**Fase 7 — candidato à `v1.0.0`.** A branch `phase/07-hardening-release` reúne o pacote local e a configuração inicial. A equipe validou a instalação com volume vazio, a persistência e a recuperação de dados. A F7-T09 prevê dois ensaios técnicos de instalação limpa por agentes de IA independentes, antes e depois das melhorias. Ambos aguardam execução. [Instalação do candidato](#distribuição-local-com-docker-compose) · [Evidências da Fase 7](RELATORIO.md#fase-7--hardening-e-release) · [Changelog](CHANGELOG.md#em-desenvolvimento)
 
 **MVP da Fase 4.** A API local recebe um CSV, calcula a compatibilidade das
 vagas com um perfil e devolve recomendações para revisão. O UUID da execução
