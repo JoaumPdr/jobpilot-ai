@@ -14,8 +14,8 @@
 | **Fase atual** | Fase 7 — Hardening e release |
 | **Branch base para retomada** | `phase/07-hardening-release`, criada de `develop` em `b83ca6b` |
 | **Última tarefa integrada** | [F7-T05 — Documentação final do candidato a release](tasks/FASE-07/F7-T05.md), em `4d5118c` pelo [PR #84](https://github.com/JoaumPdr/jobpilot-ai/pull/84) |
-| **Tarefa atual** | [F7-T09 — Auditoria e validação pré-release](tasks/FASE-07/F7-T09.md). Replanejamento integrado pelo [PR #85](https://github.com/JoaumPdr/jobpilot-ai/pull/85). |
-| **Estado** | Escopo e sequência a–f definidos. A F7-T09-a aguarda autorização de início. Ambiente e isolamento do avaliador ainda precisam ser demonstrados. Candidato inicial `4d5118c626e7bd3d189fe8cf7dd607c4e0b3b6bc`. [README do candidato](https://github.com/JoaumPdr/jobpilot-ai/blob/4d5118c626e7bd3d189fe8cf7dd607c4e0b3b6bc/README.md#distribuição-local-com-docker-compose) · [CI do candidato](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/49971537444) |
+| **Tarefa atual** | [F7-T09-a — Ensaio independente inicial](tasks/FASE-07/F7-T09-a.md), na branch `test/f7-t09-a-ensaio-inicial`. |
+| **Estado** | Ensaio inicial autorizado. O QEMU criou uma VM de prova. A preparação do convidado e o acesso independente aguardam configuração. O launcher rejeitou a pasta externa do avaliador. Os 19 critérios estão não executados. Candidato `4d5118c626e7bd3d189fe8cf7dd607c4e0b3b6bc`. [README do candidato](https://github.com/JoaumPdr/jobpilot-ai/blob/4d5118c626e7bd3d189fe8cf7dd607c4e0b3b6bc/README.md#distribuição-local-com-docker-compose) · [CI do candidato](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/49971537444) |
 | **Último merge de fase** | `1ca8b93` em `develop` pelo PR #73 |
 | **Suíte de partida** | F7-T09 em `5528d6e`, árvore limpa e sincronizada. `uv sync` e 683 testes aprovados, quatro avisos conhecidos do FastAPI. |
 | **CI da F7-T02** | Aprovado na revisão `08dbac3` e no merge `c9f1dad`. [CI do PR](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674740055) · [CI do merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674889394) |
@@ -29,11 +29,13 @@
 
 ### Próxima ação exata (uma frase, imperativa)
 
-> Após autorização explícita do JP para a F7-T09-a, abra a [ficha do ensaio inicial](tasks/FASE-07/F7-T09-a.md) e verifique o ambiente descartável e o isolamento do avaliador.
+> Aguarde a decisão do JP sobre `trust.cwdRoots`. Leia a [verificação inicial](tasks/FASE-07/F7-T09-a.md#verificação-inicial-pelo-líder--2026-12-17) e, se autorizada a pasta descartável, repita o `alethe validate` pelo launcher antes de preparar o acesso isolado.
 
 ---
 
 ## 2. O que foi feito na última sessão
+
+- **F7-T09-a interrompida na preparação.** O SHA e o README público conferiram. A prova do QEMU funcionou com TCG. A validação do plano externo retornou código 2. Sol em esforço alto e perfil Base foram confirmados. A configuração da pasta externa depende da decisão do JP. Nenhum worker foi iniciado. [Evidências](tasks/FASE-07/F7-T09-a.md)
 
 - **Replanejamento da F7-T09 integrado.** O PR #85 foi mesclado com histórico às 15h33 UTC de 17 de dezembro de 2026. A branch local da fase avançou por fast-forward. Integração direta com GPT-6.2 Sol em esforço alto e política Base confirmada. Recomenda-se manter Sol em esforço alto na liderança do ensaio inicial. O avaliador independente usará tier `standard` com o modelo e o esforço conferidos pelo launcher.
 
@@ -308,7 +310,7 @@
 **Ponto de retomada.** A [ficha principal](tasks/FASE-07/F7-T09.md) descreve entregas e dependências. A [ficha do ensaio inicial](tasks/FASE-07/F7-T09-a.md) define o registro de evidências.
 
 - [x] Preservar o candidato inicial e formalizar por ADR a sequência e a mudança de avaliador.
-- [ ] Após autorização, verificar isolamento do ambiente e do contexto do avaliador. Se inviáveis, apresentar bloqueio, alternativas e requisitos ao JP.
+- [ ] Aguardar decisão sobre a pasta do controlador. Preparar e verificar a VM limpa e o acesso do avaliador. Validar e pré-visualizar o plano antes de iniciar o worker.
 - [ ] Registrar o primeiro ensaio e encerrar a subtarefa antes da auditoria. Ao final de cada unidade, sincronizar, indicar pendências e aguardar nova autorização.
 
 - [x] Alinhar README, design, relatório e changelog ao pacote e conferir o roteiro localmente.

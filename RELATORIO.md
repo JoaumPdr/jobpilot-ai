@@ -604,3 +604,7 @@ O README passou a indicar os pré-requisitos, a revisão do código, os arquivos
 ### F7-T09 — Replanejamento da validação pré-release (2026-12-17)
 
 O JP autorizou substituir o participante externo por um avaliador técnico de IA com contexto independente. O planejamento separa o ensaio inicial, a auditoria, três unidades de melhoria e a revalidação final. A revisão inicial é `4d5118c626e7bd3d189fe8cf7dd607c4e0b3b6bc`, merge do PR #84. Entre ela e a ponta de partida `5528d6e` houve somente mudanças documentais. A suíte de desenvolvimento passou com 683 testes e quatro avisos do FastAPI. Ambos os ensaios aguardam execução, e a usabilidade humana permanece sem avaliação. [Decisão](docs/adr/0015-validacao-tecnica-independente.md) · [Ficha principal](docs/tasks/FASE-07/F7-T09.md)
+
+### F7-T09-a — Verificação inicial do ambiente (2026-12-17)
+
+O líder conferiu o candidato público e comprovou a inicialização do QEMU com TCG em um contêiner descartável. O launcher recusou a pasta externa do controlador segundo a política vigente. A preparação do convidado e a separação do avaliador seguem pendentes. Os 19 critérios do ensaio estão não executados. [Evidências e retomada](docs/tasks/FASE-07/F7-T09-a.md)
