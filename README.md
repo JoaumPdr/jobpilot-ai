@@ -86,6 +86,8 @@ docker compose -p jobpilot-local -f docker-compose.yml -f docker-compose.local.y
 
 Confira a variável indicada no diagnóstico. Se a falha ocorrer na conexão da migração com o PostgreSQL, verifique `JOBPILOT_POSTGRES_PASSWORD`. Em um volume já inicializado, a senha em `.env` precisa corresponder à senha do banco. Depois de corrigir a configuração, repita o comando `up`. Se corrigiu a senha, acrescente `--force-recreate` para remontar o segredo nos contêineres. O volume do PostgreSQL é preservado.
 
+Siga o procedimento de backup para guardar uma cópia do banco fora do Docker e recuperar os dados em um volume vazio. [Backup e restauração](docs/backup-restauracao.md)
+
 ## Pré-requisitos para desenvolvimento
 
 - **uv** instalado para gerenciar o Python 3.12 do projeto e as dependências. [Instalação do uv](https://docs.astral.sh/uv/)
