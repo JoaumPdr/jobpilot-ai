@@ -14,8 +14,8 @@
 | **Fase atual** | Fase 7 — Hardening e release |
 | **Branch base para retomada** | `phase/07-hardening-release`, criada de `develop` em `b83ca6b` |
 | **Última tarefa integrada** | [F7-T05 — Documentação final do candidato a release](tasks/FASE-07/F7-T05.md), em `4d5118c` pelo [PR #84](https://github.com/JoaumPdr/jobpilot-ai/pull/84) |
-| **Tarefa atual** | F7-T09, teste de instalação limpa por terceiro. Ponto de retomada para a próxima sessão. |
-| **Estado** | F7-T05 integrada com 683 testes locais aprovados. O candidato para o ensaio F7-T09 é `4d5118c626e7bd3d189fe8cf7dd607c4e0b3b6bc`. [Roteiro do candidato](https://github.com/JoaumPdr/jobpilot-ai/blob/4d5118c626e7bd3d189fe8cf7dd607c4e0b3b6bc/README.md#distribuição-local-com-docker-compose) · [CI do PR](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/49971313097) · [CI do merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/49971537444) |
+| **Tarefa atual** | [F7-T09 — Teste de instalação limpa por terceiro](tasks/FASE-07/F7-T09.md), em preparação na `test/f7-t09-instalacao-limpa`. |
+| **Estado** | Ficha pronta para encaminhamento. O JP informou que ainda não tem participante disponível para o ensaio independente. Candidato `4d5118c626e7bd3d189fe8cf7dd607c4e0b3b6bc`. [README do candidato](https://github.com/JoaumPdr/jobpilot-ai/blob/4d5118c626e7bd3d189fe8cf7dd607c4e0b3b6bc/README.md#distribuição-local-com-docker-compose) · [CI do candidato](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/49971537444) |
 | **Último merge de fase** | `1ca8b93` em `develop` pelo PR #73 |
 | **Suíte de partida** | Base `2c871eb` sincronizada e com CI verde. A regressão local da F7-T05 aprovou 683 testes em PostgreSQL, com quatro avisos conhecidos do FastAPI. |
 | **CI da F7-T02** | Aprovado na revisão `08dbac3` e no merge `c9f1dad`. [CI do PR](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674740055) · [CI do merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674889394) |
@@ -29,12 +29,13 @@
 
 ### Próxima ação exata (uma frase, imperativa)
 
-> Combine a validação do candidato `4d5118c` com uma pessoa que não preparou o pacote, seguindo o README em um ambiente limpo conforme a F7-T09.
+> Quando houver uma pessoa disponível que não preparou o pacote, encaminhe a ficha F7-T09 com o README fixado no candidato `4d5118c`.
 
 ---
 
 ## 2. O que foi feito na última sessão
 
+- **F7-T09 preparada.** A base `1cbf124` e o candidato `4d5118c` foram conferidos. O launcher confirmou a política Base e o líder usou `gpt-6.2-sol` em esforço alto, com execução direta. A ficha fixa a revisão e indica as evidências que o participante deve registrar. [Ficha](tasks/FASE-07/F7-T09.md)
 - **F7-T05 integrada.** O PR #84 foi mesclado com histórico em `4d5118c` às 03h55 UTC de 17 de dezembro de 2026. O CI passou no PR e no merge. A branch local da fase avançou por fast-forward. [PR #84](https://github.com/JoaumPdr/jobpilot-ai/pull/84) · [Ficha](tasks/FASE-07/F7-T05.md#integração)
 - **F7-T05 validada localmente.** O README ganhou pré-requisitos operacionais, revisão do candidato e critérios verificáveis de inicialização. Design, relatório e changelog descrevem as entregas da Fase 7. A triagem Alethe usou um worker Codex de tier `cheap`. Configuração do Compose, links e 683 testes passaram. [Ficha](tasks/FASE-07/F7-T05.md#validação-local)
 - **F7-T08 integrada.** O PR #83 foi mesclado com histórico em `7f5250a` às 03h23 UTC de 17 de dezembro de 2026. O CI do PR e o do merge passaram. A branch local da fase avançou por fast-forward. [PR #83](https://github.com/JoaumPdr/jobpilot-ai/pull/83) · [Ficha](tasks/FASE-07/F7-T08.md#integração)
@@ -301,7 +302,11 @@
 ## 3. O que falta na tarefa atual (lista concreta)
 
 **Última tarefa integrada.** F7-T05, PR #84. [Ficha](tasks/FASE-07/F7-T05.md)
-**Ponto de retomada.** F7-T09, instalação limpa por terceiro. O ensaio parte do candidato `4d5118c` em ambiente diferente do de desenvolvimento, sem Python, `uv` ou PostgreSQL no host. As validações reais da Jooble e da Adzuna dependem das contas descritas no guia de fontes. [Backlog](BACKLOG.md) · [Configuração](job-sources-setup.md)
+**Ponto de retomada.** F7-T09, instalação limpa por terceiro. O ensaio parte do candidato `4d5118c` em ambiente diferente do de desenvolvimento, sem Python, `uv` ou PostgreSQL no host. [Ficha](tasks/FASE-07/F7-T09.md)
+
+- [x] Fixar a revisão do candidato e preparar a ficha para o participante.
+- [ ] Confirmar o participante e realizar o ensaio em ambiente limpo.
+- [ ] Registrar no relatório os resultados, as dificuldades e o reteste quando houver correções.
 
 - [x] Alinhar README, design, relatório e changelog ao pacote e conferir o roteiro localmente.
 - [x] Publicar a branch da F7-T05 e confirmar a ponta no GitHub.
