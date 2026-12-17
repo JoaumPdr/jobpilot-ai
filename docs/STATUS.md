@@ -13,28 +13,29 @@
 | **Última atualização** | 2026-12-17 (UTC) |
 | **Fase atual** | Fase 7 — Hardening e release |
 | **Branch base para retomada** | `phase/07-hardening-release`, criada de `develop` em `b83ca6b` |
-| **Última tarefa integrada** | [F7-T06 — Empacotamento local com Docker Compose](tasks/FASE-07/F7-T06.md), em `24dd262` pelo [PR #81](https://github.com/JoaumPdr/jobpilot-ai/pull/81) |
-| **Tarefa atual** | [F7-T07 — Configuração inicial segura da distribuição local](tasks/FASE-07/F7-T07.md), validada localmente na `feat/f7-t07-configuracao-segura`. |
-| **Estado** | 683 testes aprovados e instalação em volume vazio validada. A entrega `12617cb` está publicada na [branch da F7-T07](https://github.com/JoaumPdr/jobpilot-ai/tree/feat/f7-t07-configuracao-segura). O PR e o CI estão pendentes. |
+| **Última tarefa integrada** | [F7-T07 — Configuração inicial segura da distribuição local](tasks/FASE-07/F7-T07.md), em `31be5c4` pelo [PR #82](https://github.com/JoaumPdr/jobpilot-ai/pull/82) |
+| **Tarefa atual** | F7-T08, persistência, backup e restauração. Ponto de retomada para a próxima sessão. |
+| **Estado** | F7-T07 integrada, com 683 testes locais aprovados e instalação em volume vazio validada. [CI do PR](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/49963538192) · [CI do merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/49963796676) |
 | **Último merge de fase** | `1ca8b93` em `develop` pelo PR #73 |
 | **Suíte de partida** | Base `f5f0527` sincronizada. No checkout da F7-T07 confirmado pelo JP, 683 testes aprovados em PostgreSQL e quatro avisos conhecidos do FastAPI. |
 | **CI da F7-T02** | Aprovado na revisão `08dbac3` e no merge `c9f1dad`. [CI do PR](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674740055) · [CI do merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674889394) |
 | **CI do MVP v0.1.0** | [CI em develop](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919679044) · [CI em main](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919956283) |
 | **Repositório remoto** | `https://github.com/JoaumPdr/jobpilot-ai` |
-| **Base para as próximas alterações** | `phase/07-hardening-release`, após o merge `24dd262` e o registro de encerramento |
-| **Branch da última tarefa integrada** | `feat/f7-t06-distribuicao-compose` |
+| **Base para as próximas alterações** | `phase/07-hardening-release`, após o merge `31be5c4` e o registro de encerramento |
+| **Branch da última tarefa integrada** | `feat/f7-t07-configuracao-segura` |
 | **Último merge de fase no remoto** | Fase 6, em 2026-12-01 às 21h11 UTC em `develop`. [PR #73](https://github.com/JoaumPdr/jobpilot-ai/pull/73) |
 | **Tags e release** | [`fase-06`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-06) → `1ca8b93` · [`fase-05`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-05) → `fefebcc` · [MVP `v0.1.0`](https://github.com/JoaumPdr/jobpilot-ai/releases/tag/v0.1.0) → `b36000c` |
-| **GitHub** | O conector retornou HTTP 403 ao abrir o PR da F7-T07. A consulta por branch confirmou que o PR ainda não existe. Aguarda autorização do JP para usar `gh` na integração. |
+| **GitHub** | Após o HTTP 403 do conector, o JP autorizou usar `gh` para abrir o PR #82, acompanhar o CI e mesclar com as verificações aprovadas. |
 
 ### Próxima ação exata (uma frase, imperativa)
 
-> Após autorização do JP, abra o PR da F7-T07 para `phase/07-hardening-release` com `gh` e confira o CI.
+> Consulte os critérios da F7-T08 no backlog e identifique os dados que a distribuição local deve preservar.
 
 ---
 
 ## 2. O que foi feito na última sessão
 
+- **F7-T07 integrada.** O PR #82 foi mesclado com histórico em `31be5c4` às 02h59 UTC de 17 de dezembro de 2026. O CI passou no PR e no merge. A branch local da fase avançou por fast-forward. [PR #82](https://github.com/JoaumPdr/jobpilot-ai/pull/82) · [Ficha](tasks/FASE-07/F7-T07.md#integração)
 - **F7-T07 validada localmente.** O launcher confirmou o perfil Base e a execução direta usou `gpt-6.2-sol` em esforço alto. A correção codifica os espaços da senha na URL usada pelo Alembic e pela API. A suíte com 683 testes, Ruff, formatação, Pyright e lockfile passaram. [Ficha com a validação do Compose](tasks/FASE-07/F7-T07.md#validação-local)
 - A F7-T06 foi integrada pelo PR #81 em `24dd262` após o CI passar. A branch local da fase avançou por fast-forward. Para a F7-T07, recomenda-se `gpt-6.2-sol` em esforço alto para revisar configuração, validação e proteção de credenciais.
 - A F7-T06 reuniu os serviços em Docker Compose e foi validada em volume vazio. O Chrome exibiu a saúde da API e uma vaga criada pela API. O teste negativo confirmou que a falha de migração bloqueia a inicialização. [Ficha](tasks/FASE-07/F7-T06.md)
@@ -295,12 +296,12 @@
 
 ## 3. O que falta na tarefa atual (lista concreta)
 
-**Última tarefa integrada.** F7-T06, PR #81. [Ficha](tasks/FASE-07/F7-T06.md)
-**Ponto de retomada.** Integração da F7-T07 após o CI. As validações reais da Jooble e da Adzuna dependem das contas descritas no guia de fontes. [Ficha](tasks/FASE-07/F7-T07.md) · [Configuração](job-sources-setup.md)
+**Última tarefa integrada.** F7-T07, PR #82. [Ficha](tasks/FASE-07/F7-T07.md)
+**Ponto de retomada.** F7-T08, persistência, backup e restauração. As validações reais da Jooble e da Adzuna dependem das contas descritas no guia de fontes. [Backlog](BACKLOG.md) · [Configuração](job-sources-setup.md)
 
 - [x] Validar a configuração inicial em um projeto Compose isolado e concluir a regressão local.
 - [x] Publicar `feat/f7-t07-configuracao-segura` e confirmar a ponta no GitHub.
-- [ ] Após autorização para usar `gh`, abrir o PR, conferir o CI e integrar.
+- [x] Abrir o PR #82 com `gh` autorizado, conferir o CI e integrar a F7-T07 na branch da fase.
 
 - [x] Confirmar a base sincronizada, a suíte de partida e a política do projeto.
 - [x] Medir os dois fluxos do RNF-09, conferir os planos e proteger as contagens de consultas.
