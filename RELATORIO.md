@@ -608,3 +608,5 @@ O JP autorizou substituir o participante externo por um avaliador técnico de IA
 ### F7-T09-a — Verificação inicial do ambiente (2026-12-17)
 
 O líder conferiu o candidato público e comprovou a inicialização do QEMU com TCG em um contêiner descartável. O launcher recusou a pasta externa do controlador segundo a política vigente. A preparação do convidado e a separação do avaliador seguem pendentes. Os 19 critérios do ensaio estão não executados. [Evidências e retomada](docs/tasks/FASE-07/F7-T09-a.md)
+
+Após a autorização da pasta, o launcher passou no diagnóstico Sol/High. O convidado Alpine permitiu acesso SSH local, e o navegador do controlador renderizou uma página neutra com perfil descartável. O perfil legado do worker permitiu leitura fora da pasta. Um perfil MXC separado bloqueou o checkout em teste avulso. O ajuste do launcher ou a disponibilização de controlador externo depende de decisão do JP. O ensaio ainda não iniciou. [Prova de acesso e isolamento](docs/tasks/FASE-07/F7-T09-a.md#vm-e-acesso-do-controlador--2026-12-17)
