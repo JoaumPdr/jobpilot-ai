@@ -578,3 +578,7 @@ O Compose passou a coordenar PostgreSQL, migrações, FastAPI e Streamlit com um
 ### F7-T07 — Configuração inicial segura
 
 O Compose monta a senha do PostgreSQL como segredo e entrega à API as variáveis dos recursos disponíveis. A primeira execução passou com volume vazio e IA desativada. A verificação de saúde também aceitou uma senha fictícia com espaços após a correção da codificação da URL. Os diagnósticos identificaram as variáveis com problema sem expor seus valores. [Configuração local](README.md#distribuição-local-com-docker-compose) · [Evidências](docs/tasks/FASE-07/F7-T07.md#validação-local)
+
+### F7-T08 — Persistência, backup e restauração
+
+Os registros fictícios permaneceram consultáveis após reiniciar e recriar os contêineres sobre o mesmo volume. Uma cópia do banco foi guardada fora do Docker e restaurada em outro projeto, inicialmente sem tabelas. A API confirmou o mesmo perfil, vaga, candidatura e histórico. Uma vaga criada depois do backup permaneceu apenas na origem. O roteiro identifica o que guardar e orienta a proteção do dump, da configuração e dos arquivos do usuário. [Procedimento](docs/backup-restauracao.md) · [Evidências](docs/tasks/FASE-07/F7-T08.md#validação-local)
