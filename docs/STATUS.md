@@ -15,7 +15,7 @@
 | **Branch base para retomada** | `phase/07-hardening-release`, criada de `develop` em `b83ca6b` |
 | **Última tarefa integrada** | [F7-T05 — Documentação final do candidato a release](tasks/FASE-07/F7-T05.md), em `4d5118c` pelo [PR #84](https://github.com/JoaumPdr/jobpilot-ai/pull/84) |
 | **Tarefa atual** | [F7-T09-a — Ensaio independente inicial](tasks/FASE-07/F7-T09-a.md), na branch `test/f7-t09-a-ensaio-inicial`. |
-| **Estado** | Candidato `4d5118c626e7bd3d189fe8cf7dd607c4e0b3b6bc`. O primeiro `up` falhou por PostgreSQL `unhealthy`. Na repetição, o mesmo PostgreSQL ficou saudável e `migrate` encerrou com código `0`, mas a API ficou `unhealthy` por timeout. Dashboard em `Created`. Critérios 11 a 19 não executados. [README do candidato](https://github.com/JoaumPdr/jobpilot-ai/blob/4d5118c626e7bd3d189fe8cf7dd607c4e0b3b6bc/README.md#distribuição-local-com-docker-compose) |
+| **Estado** | Candidato `4d5118c626e7bd3d189fe8cf7dd607c4e0b3b6bc`. O primeiro `up` falhou no PostgreSQL. Na repetição, a migração concluiu. O endpoint da API respondeu `healthy`, mas a sonda do Docker expirou e manteve `unhealthy`. Dashboard em `Created`. Critérios 11 a 19 não executados. [README do candidato](https://github.com/JoaumPdr/jobpilot-ai/blob/4d5118c626e7bd3d189fe8cf7dd607c4e0b3b6bc/README.md#distribuição-local-com-docker-compose) |
 | **Último merge de fase** | `1ca8b93` em `develop` pelo PR #73 |
 | **Suíte de partida** | F7-T09 em `5528d6e`, árvore limpa e sincronizada. `uv sync` e 683 testes aprovados, quatro avisos conhecidos do FastAPI. |
 | **CI da F7-T02** | Aprovado na revisão `08dbac3` e no merge `c9f1dad`. [CI do PR](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674740055) · [CI do merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674889394) |
@@ -29,11 +29,13 @@
 
 ### Próxima ação exata (uma frase, imperativa)
 
-> Aguarde orientação do JP sobre a API e leia a [repetição da inicialização](tasks/FASE-07/F7-T09-a.md#repetição-autorizada-da-inicialização) antes de qualquer diagnóstico adicional ou teste assistido.
+> Aguarde orientação do JP sobre o override de saúde temporário e leia o [diagnóstico da API](tasks/FASE-07/F7-T09-a.md#diagnóstico-autorizado-da-api) antes de qualquer nova inicialização.
 
 ---
 
 ## 2. O que foi feito na última sessão
+
+- **Diagnóstico da API concluído na VM.** O Uvicorn iniciou e `/health` respondeu `healthy`. A sonda Python original passou manualmente, mas o limite de 5 s do Docker fez o contêiner permanecer `unhealthy`. O teste assistido condicionado à saúde do contêiner não foi iniciado. [Evidências](tasks/FASE-07/F7-T09-a.md#diagnóstico-autorizado-da-api)
 
 - **Repetição do Compose interrompida.** O comando original foi repetido na mesma VM e no mesmo volume. O PostgreSQL ficou saudável, a migração concluiu e as sondagens da API expiraram. Nenhuma ação de navegador foi iniciada. [Recibo e evidências](tasks/FASE-07/F7-T09-a.md#repetição-autorizada-da-inicialização)
 
@@ -322,7 +324,8 @@
 - [x] Provar o perfil restrito no worker e iniciar um avaliador separado pelo launcher.
 - [x] Corrigir a rede somente no convidado e repetir o critério 2. Executar a clonagem, a configuração e a construção.
 - [x] Repetir o comando documentado na mesma VM após autorização. Registrar a migração com código `0` e a segunda falha no `up`.
-- [ ] Aguardar decisão sobre a API. Devolver as observações ao mesmo avaliador quando houver nova rodada autorizada.
+- [x] Diagnosticar a API somente na VM. Registrar a divergência entre a resposta de `/health` e a sonda com timeout.
+- [ ] Aguardar decisão sobre o override temporário ou a repetição em VM com aceleração. Devolver as observações ao mesmo avaliador em nova rodada autorizada.
 - [ ] Registrar o primeiro ensaio e encerrar a subtarefa antes da auditoria. Ao final de cada unidade, sincronizar, indicar pendências e aguardar nova autorização.
 
 - [x] Alinhar README, design, relatório e changelog ao pacote e conferir o roteiro localmente.
