@@ -15,7 +15,7 @@
 | **Branch base para retomada** | `phase/07-hardening-release`, criada de `develop` em `b83ca6b` |
 | **Última tarefa integrada** | [F7-T08 — Persistência, backup e restauração](tasks/FASE-07/F7-T08.md), em `7f5250a` pelo [PR #83](https://github.com/JoaumPdr/jobpilot-ai/pull/83) |
 | **Tarefa atual** | [F7-T05 — Documentação final do candidato a release](tasks/FASE-07/F7-T05.md), validada localmente na `docs/f7-t05-documentacao-final`. |
-| **Estado** | 683 testes locais aprovados. Roteiro de instalação, implantação, evidências da fase e changelog alinhados ao pacote. Validação de configuração do Compose e links locais aprovada. Integração pendente. |
+| **Estado** | 683 testes locais aprovados. A configuração do Compose e os links novos foram conferidos. Entrega `d81dc55` publicada na [branch da F7-T05](https://github.com/JoaumPdr/jobpilot-ai/tree/docs/f7-t05-documentacao-final). PR e CI pendentes. |
 | **Último merge de fase** | `1ca8b93` em `develop` pelo PR #73 |
 | **Suíte de partida** | Base `e12ea9e` sincronizada e com CI verde. A regressão local da F7-T08 aprovou 683 testes em PostgreSQL, com quatro avisos conhecidos do FastAPI. |
 | **CI da F7-T02** | Aprovado na revisão `08dbac3` e no merge `c9f1dad`. [CI do PR](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674740055) · [CI do merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674889394) |
@@ -25,11 +25,11 @@
 | **Branch da última tarefa integrada** | `feat/f7-t08-backup-restauracao` |
 | **Último merge de fase no remoto** | Fase 6, em 2026-12-01 às 21h11 UTC em `develop`. [PR #73](https://github.com/JoaumPdr/jobpilot-ai/pull/73) |
 | **Tags e release** | [`fase-06`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-06) → `1ca8b93` · [`fase-05`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-05) → `fefebcc` · [MVP `v0.1.0`](https://github.com/JoaumPdr/jobpilot-ai/releases/tag/v0.1.0) → `b36000c` |
-| **GitHub** | Após o HTTP 403 do conector, o JP autorizou usar `gh` para abrir o PR #83, acompanhar o CI e mesclar com as verificações aprovadas. |
+| **GitHub** | O conector retornou HTTP 403 ao abrir o PR da F7-T05. Aguarda autorização do JP para usar `gh` nesta integração. |
 
 ### Próxima ação exata (uma frase, imperativa)
 
-> Abra o PR da F7-T05 para `phase/07-hardening-release` e confira o CI antes de integrar.
+> Após autorização do JP, abra o PR da F7-T05 para `phase/07-hardening-release` com `gh` e confira o CI.
 
 ---
 
@@ -303,7 +303,8 @@
 **Ponto de retomada.** Integração da F7-T05 após o CI. As validações reais da Jooble e da Adzuna dependem das contas descritas no guia de fontes. [Ficha](tasks/FASE-07/F7-T05.md) · [Configuração](job-sources-setup.md)
 
 - [x] Alinhar README, design, relatório e changelog ao pacote e conferir o roteiro localmente.
-- [ ] Publicar a branch da F7-T05, abrir o PR e integrar após o CI.
+- [x] Publicar a branch da F7-T05 e confirmar a ponta no GitHub.
+- [ ] Após autorização para usar `gh`, abrir o PR, conferir o CI e integrar.
 
 - [x] Validar a persistência, copiar um backup para o host e restaurar em volume vazio.
 - [x] Publicar a branch da F7-T08 e confirmar a ponta no GitHub.
