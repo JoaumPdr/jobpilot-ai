@@ -2,6 +2,8 @@
 - Data: 2026-11-19
 - Status: aceito
 
+A [ADR 0015](0015-validacao-tecnica-independente.md) altera o critério de avaliação independente a partir de 2026-12-17. A decisão original sobre a distribuição permanece vigente.
+
 ## Contexto
 O fluxo de desenvolvimento usa `uv` no host e já conta com um Docker Compose para PostgreSQL 16, com volume nomeado e verificação de saúde. A primeira distribuição precisa funcionar em uma máquina diferente da usada no desenvolvimento, preservar os dados do usuário e oferecer recuperação verificável.
 

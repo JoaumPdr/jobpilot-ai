@@ -551,7 +551,7 @@ A distribuição local combina FastAPI, Streamlit e PostgreSQL em Docker Compose
 | Instalação e recuperação | O pacote iniciou com volume vazio nas validações locais. A F7-T08 preservou registros após reinício e recriação e recuperou perfil, vaga, candidatura e histórico em outro projeto. [F7-T06](docs/tasks/FASE-07/F7-T06.md) · [F7-T08](docs/tasks/FASE-07/F7-T08.md) |
 | Fontes de vagas | Busca real validada na Remotive. Jooble e Adzuna passaram com respostas simuladas e dependem das credenciais e condições da conta para a validação real. [Evidências de acesso](docs/tasks/FASE-07/F7-T03-e.md#evidências-de-acesso-real) |
 
-A F7-T09 usará a revisão do candidato e o roteiro do README para a instalação por terceiro em ambiente limpo. [Backlog](docs/BACKLOG.md)
+A F7-T09 usa o README fixado em cada candidato para dois ensaios independentes de instalação em ambiente limpo. [Critérios](docs/BACKLOG.md) · [Decisão](docs/adr/0015-validacao-tecnica-independente.md)
 
 ### F7-T01 — Revisão de segurança e privacidade
 
@@ -600,3 +600,7 @@ Os registros fictícios permaneceram consultáveis após reiniciar e recriar os 
 ### F7-T05 — Documentação final do candidato a release
 
 O README passou a indicar os pré-requisitos, a revisão do código, os arquivos Compose obrigatórios e a verificação de saúde. O design descreve a implantação local, o changelog reúne as mudanças pendentes e esta seção consolida as evidências para a instalação por terceiro. [Roteiro](README.md#distribuição-local-com-docker-compose) · [Ficha](docs/tasks/FASE-07/F7-T05.md)
+
+### F7-T09 — Replanejamento da validação pré-release (2026-12-17)
+
+O JP autorizou substituir o participante externo por um avaliador técnico de IA com contexto independente. O planejamento separa o ensaio inicial, a auditoria, três unidades de melhoria e a revalidação final. A revisão inicial é `4d5118c626e7bd3d189fe8cf7dd607c4e0b3b6bc`, merge do PR #84. Entre ela e a ponta de partida `5528d6e` houve somente mudanças documentais. A suíte de desenvolvimento passou com 683 testes e quatro avisos do FastAPI. Ambos os ensaios aguardam execução, e a usabilidade humana permanece sem avaliação. [Decisão](docs/adr/0015-validacao-tecnica-independente.md) · [Ficha principal](docs/tasks/FASE-07/F7-T09.md)
