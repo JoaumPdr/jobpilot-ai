@@ -15,7 +15,7 @@
 | **Branch base para retomada** | `phase/07-hardening-release`, criada de `develop` em `b83ca6b` |
 | **Última tarefa integrada** | [F7-T05 — Documentação final do candidato a release](tasks/FASE-07/F7-T05.md), em `4d5118c` pelo [PR #84](https://github.com/JoaumPdr/jobpilot-ai/pull/84) |
 | **Tarefa atual** | [F7-T09-a — Ensaio independente inicial](tasks/FASE-07/F7-T09-a.md), na branch `test/f7-t09-a-ensaio-inicial`. |
-| **Estado** | Docker confirmado após correção da rede da VM. Candidato clonado, SHA conferido, configuração validada e imagem construída. Primeiro `up` falhou por PostgreSQL `unhealthy`. PostgreSQL ficou saudável depois, com migração, API e dashboard ainda em `Created`. Critérios 10 a 19 não executados. Candidato `4d5118c626e7bd3d189fe8cf7dd607c4e0b3b6bc`. [README do candidato](https://github.com/JoaumPdr/jobpilot-ai/blob/4d5118c626e7bd3d189fe8cf7dd607c4e0b3b6bc/README.md#distribuição-local-com-docker-compose) |
+| **Estado** | Candidato `4d5118c626e7bd3d189fe8cf7dd607c4e0b3b6bc`. O primeiro `up` falhou por PostgreSQL `unhealthy`. Na repetição, o mesmo PostgreSQL ficou saudável e `migrate` encerrou com código `0`, mas a API ficou `unhealthy` por timeout. Dashboard em `Created`. Critérios 11 a 19 não executados. [README do candidato](https://github.com/JoaumPdr/jobpilot-ai/blob/4d5118c626e7bd3d189fe8cf7dd607c4e0b3b6bc/README.md#distribuição-local-com-docker-compose) |
 | **Último merge de fase** | `1ca8b93` em `develop` pelo PR #73 |
 | **Suíte de partida** | F7-T09 em `5528d6e`, árvore limpa e sincronizada. `uv sync` e 683 testes aprovados, quatro avisos conhecidos do FastAPI. |
 | **CI da F7-T02** | Aprovado na revisão `08dbac3` e no merge `c9f1dad`. [CI do PR](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674740055) · [CI do merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674889394) |
@@ -29,11 +29,13 @@
 
 ### Próxima ação exata (uma frase, imperativa)
 
-> Aguarde autorização do JP para repetir o comando Compose documentado na mesma VM e leia a [primeira inicialização](tasks/FASE-07/F7-T09-a.md#primeira-inicialização-na-vm) para preservar os resultados e retomar com o mesmo avaliador.
+> Aguarde orientação do JP sobre a API e leia a [repetição da inicialização](tasks/FASE-07/F7-T09-a.md#repetição-autorizada-da-inicialização) antes de qualquer diagnóstico adicional ou teste assistido.
 
 ---
 
 ## 2. O que foi feito na última sessão
+
+- **Repetição do Compose interrompida.** O comando original foi repetido na mesma VM e no mesmo volume. O PostgreSQL ficou saudável, a migração concluiu e as sondagens da API expiraram. Nenhuma ação de navegador foi iniciada. [Recibo e evidências](tasks/FASE-07/F7-T09-a.md#repetição-autorizada-da-inicialização)
 
 - **F7-T09-a avançou até a primeira inicialização.** Rede da VM corrigida e A1 passou após o socket ficar disponível. B1 confirmou o SHA, B2 configurou a instalação e B3 construiu a imagem. O PostgreSQL ficou saudável depois que `up` retornou erro. [Ficha e evidências](tasks/FASE-07/F7-T09-a.md#primeira-inicialização-na-vm)
 
@@ -319,7 +321,8 @@
 - [x] Preparar a VM limpa, verificar terminal e navegador e validar a autorização da pasta externa.
 - [x] Provar o perfil restrito no worker e iniciar um avaliador separado pelo launcher.
 - [x] Corrigir a rede somente no convidado e repetir o critério 2. Executar a clonagem, a configuração e a construção.
-- [ ] Aguardar autorização para repetir o comando documentado após a falha na primeira janela de saúde do PostgreSQL.
+- [x] Repetir o comando documentado na mesma VM após autorização. Registrar a migração com código `0` e a segunda falha no `up`.
+- [ ] Aguardar decisão sobre a API. Devolver as observações ao mesmo avaliador quando houver nova rodada autorizada.
 - [ ] Registrar o primeiro ensaio e encerrar a subtarefa antes da auditoria. Ao final de cada unidade, sincronizar, indicar pendências e aguardar nova autorização.
 
 - [x] Alinhar README, design, relatório e changelog ao pacote e conferir o roteiro localmente.
