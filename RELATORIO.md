@@ -539,6 +539,20 @@ o PR e o merge, que recebeu a tag anotada `fase-06`.
 
 ## Fase 7 — Hardening e release
 
+### Síntese do candidato a release
+
+A distribuição local combina FastAPI, Streamlit e PostgreSQL em Docker Compose. A primeira execução aplica o esquema, publica o painel e a API em loopback e usa configuração privada em `.env`. A senha do banco é montada como segredo. O catálogo e o histórico ficam no volume do PostgreSQL e o roteiro de recuperação usa uma cópia guardada fora dos contêineres. [Instalação](README.md#distribuição-local-com-docker-compose) · [Design da implantação](design.md#implantação-da-distribuição-local) · [Backup e restauração](docs/backup-restauracao.md)
+
+| Área | Evidência registrada |
+| --- | --- |
+| Segurança e privacidade | Limites no upload, verificação de origem e omissão de dados sensíveis nos diagnósticos. A revisão da F7-T01 registrou a varredura do histórico e a checagem das dependências da base examinada. [Evidências](docs/security.md) |
+| Desempenho | Na F7-T03-e, com 10 mil vagas, a primeira página levou 41,88 ms e a página filtrada profunda 72,83 ms. A importação de 5 mil linhas levou 7,44 s. [Medições](docs/tasks/FASE-07/F7-T03-e.md#validação-técnica) |
+| Fluxo completo | O cenário integrado segue uma vaga importada até o funil no Streamlit. Usa LLM simulado e confere a rejeição de adaptação sem evidência, a exportação aprovada e as ações explícitas da candidatura. [F7-T04](docs/tasks/FASE-07/F7-T04.md) |
+| Instalação e recuperação | O pacote iniciou com volume vazio nas validações locais. A F7-T08 preservou registros após reinício e recriação e recuperou perfil, vaga, candidatura e histórico em outro projeto. [F7-T06](docs/tasks/FASE-07/F7-T06.md) · [F7-T08](docs/tasks/FASE-07/F7-T08.md) |
+| Fontes de vagas | Busca real validada na Remotive. Jooble e Adzuna passaram com respostas simuladas e dependem das credenciais e condições da conta para a validação real. [Evidências de acesso](docs/tasks/FASE-07/F7-T03-e.md#evidências-de-acesso-real) |
+
+A F7-T09 usará a revisão do candidato e o roteiro do README para a instalação por terceiro em ambiente limpo. [Backlog](docs/BACKLOG.md)
+
 ### F7-T01 — Revisão de segurança e privacidade
 
 As rotas CSV passaram a limitar o corpo antes de interpretar o multipart.
@@ -582,3 +596,7 @@ O Compose monta a senha do PostgreSQL como segredo e entrega à API as variávei
 ### F7-T08 — Persistência, backup e restauração
 
 Os registros fictícios permaneceram consultáveis após reiniciar e recriar os contêineres sobre o mesmo volume. Uma cópia do banco foi guardada fora do Docker e restaurada em outro projeto, inicialmente sem tabelas. A API confirmou o mesmo perfil, vaga, candidatura e histórico. Uma vaga criada depois do backup permaneceu apenas na origem. O roteiro identifica o que guardar e orienta a proteção do dump, da configuração e dos arquivos do usuário. [Procedimento](docs/backup-restauracao.md) · [Evidências](docs/tasks/FASE-07/F7-T08.md#validação-local)
+
+### F7-T05 — Documentação final do candidato a release
+
+O README passou a indicar os pré-requisitos, a revisão do código, os arquivos Compose obrigatórios e a verificação de saúde. O design descreve a implantação local, o changelog reúne as mudanças pendentes e esta seção consolida as evidências para a instalação por terceiro. [Roteiro](README.md#distribuição-local-com-docker-compose) · [Ficha](docs/tasks/FASE-07/F7-T05.md)

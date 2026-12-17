@@ -16,6 +16,8 @@ Assistente pessoal para buscar, analisar e gerir candidaturas a vagas. Desenvolv
 
 ## Status Atual
 
+**Fase 7 — candidato à `v1.0.0`.** A branch `phase/07-hardening-release` reúne o pacote local e a configuração inicial. A equipe validou a instalação com volume vazio, a persistência e a recuperação de dados. O ensaio de instalação por terceiro está previsto para a F7-T09. [Instalação do candidato](#distribuição-local-com-docker-compose) · [Evidências da Fase 7](RELATORIO.md#fase-7--hardening-e-release) · [Changelog](CHANGELOG.md#em-desenvolvimento)
+
 **MVP da Fase 4.** A API local recebe um CSV, calcula a compatibilidade das
 vagas com um perfil e devolve recomendações para revisão. O UUID da execução
 permite consultar os resultados e retomar um lote interrompido. A análise com
@@ -45,38 +47,58 @@ LLM é opcional. O MVP corresponde à versão `v0.1.0`.
 
 ## Distribuição local com Docker Compose
 
-Use o código da Fase 7 com Docker e o plugin Compose. No Windows, o Docker Desktop fornece ambos. O pacote usa Python e `uv` dentro de uma imagem construída a partir de `uv.lock`.
+### Pré-requisitos do pacote
+
+- Git para obter o código e um navegador para abrir o painel.
+- Docker iniciado em modo de contêineres Linux, com o comando `docker compose`. No Windows, inicie o Docker Desktop antes de abrir o terminal. [Instalação do Compose](https://docs.docker.com/compose/install/)
+- Acesso à internet na primeira construção para obter imagens e dependências. O pacote inclui Python, `uv` e PostgreSQL nos contêineres.
+
+Confira se `docker version` mostra o servidor e se `docker compose version` informa a versão do plugin. A distribuição usa `!reset` e `up --wait`. Se o Compose não reconhecer esses recursos, atualize o plugin. [Combinação de arquivos Compose](https://docs.docker.com/reference/compose-file/merge/) · [Opções de inicialização](https://docs.docker.com/reference/cli/docker/compose/up/)
+
+### Instalar e configurar
 
 ```bash
 git clone --branch phase/07-hardening-release https://github.com/JoaumPdr/jobpilot-ai.git
 cd jobpilot-ai
-cp .env.example .env
+git rev-parse HEAD
 ```
+
+Se recebeu um commit específico para testar, selecione-o com `git switch --detach SHA_DO_CANDIDATO` após substituir `SHA_DO_CANDIDATO` pelo valor informado. Registre o resultado de `git rev-parse HEAD` junto à cópia privada da configuração e aos backups.
+
+Em uma instalação nova, copie `.env.example` para `.env`. No PowerShell, execute `Copy-Item -LiteralPath .env.example -Destination .env`. No Bash, execute `cp .env.example .env`. Se a instalação já tiver um `.env`, edite o arquivo existente.
 
 Edite o `.env` na raiz do projeto. Preencha `JOBPILOT_POSTGRES_PASSWORD` com uma senha própria em uma única linha. Use aspas simples ao redor do valor se a senha contiver caracteres como `$` ou `#`. O Compose monta a senha como segredo somente no PostgreSQL, na migração e na API. Guarde o arquivo localmente.
 
+Para a primeira execução do pacote, mantenha os exemplos de `DATABASE_URL`, `APP_ENV` e `TEST_DATABASE_URL` como estão. A distribuição define internamente o ambiente da API e a conexão com o banco. Essas variáveis do arquivo servem ao fluxo de desenvolvimento no host.
+
 Na primeira execução, você pode deixar `LLM_PROVIDER` vazio. Cadastro de vagas, busca, matching determinístico e gestão de candidaturas funcionam sem credenciais de IA. `fake` usa respostas fictícias para testes. `ollama` exige `LLM_MODEL` e um servidor Ollama acessível no loopback da API. O Ollama instalado no host pode ser usado pelo fluxo de desenvolvimento local descrito abaixo. Os provedores atuais dispensam chave de IA. As chaves opcionais de Jooble e Adzuna são credenciais das fontes de vagas. [Guia de fontes externas](docs/job-sources-setup.md)
 
-Confira os arquivos do Compose antes de iniciar. A opção `--quiet` valida a configuração sem imprimi-la.
+### Iniciar e conferir os serviços
+
+Combine `docker-compose.yml` e `docker-compose.local.yml` nessa ordem em todos os comandos do pacote. O primeiro arquivo, usado sozinho, inicia o PostgreSQL de desenvolvimento. A opção `--quiet` valida a configuração do pacote sem imprimi-la.
 
 ```bash
 docker compose -p jobpilot-local -f docker-compose.yml -f docker-compose.local.yml config --quiet
-```
-
-```bash
 docker compose -p jobpilot-local -f docker-compose.yml -f docker-compose.local.yml up --build --wait
+docker compose -p jobpilot-local -f docker-compose.yml -f docker-compose.local.yml ps --all
 ```
 
-Abra o painel em `http://127.0.0.1:8501` e use a página **Conexão com a API** para conferir a integração. A documentação interativa da API está em `http://127.0.0.1:8000/docs`. Se uma das portas estiver ocupada, defina `JOBPILOT_DASHBOARD_PORT` ou `JOBPILOT_API_PORT` no `.env` e use a porta escolhida no navegador.
+Após o `up`, `postgres`, `api` e `dashboard` devem estar saudáveis, e `migrate` deve ter encerrado com código `0`. Abra [o painel](http://127.0.0.1:8501) e confirme **API conectada e operacional** na página **Conexão com a API**. A documentação interativa fica em [Swagger UI](http://127.0.0.1:8000/docs). Se uma porta estiver ocupada, ajuste `JOBPILOT_DASHBOARD_PORT` ou `JOBPILOT_API_PORT` no `.env`, execute `up` novamente e use a nova porta no navegador.
 
 O Compose aguarda o PostgreSQL, aplica as migrações e inicia a API e o painel. O painel usa a API da rede interna. O PostgreSQL da distribuição fica nessa rede e guarda o catálogo no volume nomeado `jobpilot-local_postgres_data`.
 
-Para consultar os serviços ou encerrar a execução preservando o volume, use:
+### Conferir a persistência e recuperar os dados
+
+Para verificar o catálogo, cadastre uma vaga fictícia pelo [`POST /jobs` no Swagger UI](docs/api.md#post-jobs) e confira se ela aparece em **Vagas** no painel. Execute `restart` com os mesmos argumentos do pacote para reiniciar os serviços e confira a vaga novamente. Para recriar os contêineres preservando o banco, execute `down` e repita o `up` acima. A vaga deve continuar consultável.
 
 ```bash
-docker compose -p jobpilot-local -f docker-compose.yml -f docker-compose.local.yml ps --all
+docker compose -p jobpilot-local -f docker-compose.yml -f docker-compose.local.yml restart
 docker compose -p jobpilot-local -f docker-compose.yml -f docker-compose.local.yml down
 ```
+
+Siga o procedimento de backup para guardar uma cópia do banco fora do Docker e recuperar os dados em um volume vazio. [Backup e restauração](docs/backup-restauracao.md)
+
+### Diagnosticar a inicialização
 
 Se a inicialização falhar, consulte os logs com os mesmos argumentos do Compose. O serviço `migrate` termina após aplicar o esquema.
 
@@ -86,9 +108,9 @@ docker compose -p jobpilot-local -f docker-compose.yml -f docker-compose.local.y
 
 Confira a variável indicada no diagnóstico. Se a falha ocorrer na conexão da migração com o PostgreSQL, verifique `JOBPILOT_POSTGRES_PASSWORD`. Em um volume já inicializado, a senha em `.env` precisa corresponder à senha do banco. Depois de corrigir a configuração, repita o comando `up`. Se corrigiu a senha, acrescente `--force-recreate` para remontar o segredo nos contêineres. O volume do PostgreSQL é preservado.
 
-Siga o procedimento de backup para guardar uma cópia do banco fora do Docker e recuperar os dados em um volume vazio. [Backup e restauração](docs/backup-restauracao.md)
-
 ## Pré-requisitos para desenvolvimento
+
+Use estas instruções para executar a API e o painel no host durante o desenvolvimento.
 
 - **uv** instalado para gerenciar o Python 3.12 do projeto e as dependências. [Instalação do uv](https://docs.astral.sh/uv/)
 - **Docker** e **Docker Compose** (para PostgreSQL)
@@ -97,8 +119,7 @@ Siga o procedimento de backup para guardar uma cópia do banco fora do Docker e 
 ## Instalação
 
 ```bash
-# Obter o código da versão do MVP
-git clone --branch v0.1.0 https://github.com/JoaumPdr/jobpilot-ai.git
+git clone --branch phase/07-hardening-release https://github.com/JoaumPdr/jobpilot-ai.git
 cd jobpilot-ai
 
 # Instalar as versões do lockfile, incluindo o LangGraph do pipeline local
@@ -156,9 +177,9 @@ Nas integrações autenticadas, você obterá suas próprias credenciais no site
 
 ### Primeira busca na Remotive
 
-1. Na instalação local, aplique as migrações com `uv run alembic upgrade head`.
-2. No `.env`, defina `REMOTIVE_ENABLED=true` e reinicie a API. A fonte vem desligada e dispensa cadastro e chave.
-3. Inicie o painel com `uv run streamlit run streamlit_app.py`. Abra **Vagas → Fontes externas**, confira se a Remotive aparece como disponível e preencha as palavras-chave, a categoria ou a empresa. Escolha o máximo de resultados e clique em **Buscar nas fontes**. Cada envio autorizado consome uma tentativa.
+1. Inicie a [distribuição Docker Compose](#distribuição-local-com-docker-compose) ou siga a seção [Execução](#execução) para aplicar as migrações e subir a API no host.
+2. No `.env`, defina `REMOTIVE_ENABLED=true`. Reexecute o `up` da distribuição ou reinicie a API de desenvolvimento para aplicar o ajuste. A fonte vem desligada e dispensa cadastro e chave.
+3. No painel, abra **Vagas → Fontes externas**, confira se a Remotive aparece como disponível e preencha as palavras-chave, a categoria ou a empresa. Escolha o máximo de resultados e clique em **Buscar nas fontes**. Cada envio autorizado consome uma tentativa. [Painel no fluxo de desenvolvimento](#painel-streamlit)
 4. Confira a contagem de vagas exibidas e de anúncios descartados. Use **Abrir anúncio na Remotive** para acessar a origem. Ao atualizar ou sair da tela, os anúncios são descartados. A parte da busca que falhar terá uma mensagem própria.
 
 Para fazer a mesma busca pela API, abra `http://127.0.0.1:8000/docs`, selecione **POST /sources/search → Try it out** e envie o corpo abaixo.
@@ -509,11 +530,12 @@ jobpilot-ai/
 ├── docs/                   # Documentação do projeto
 ├── scripts/                # Scripts utilitários
 ├── docker-compose.yml
+├── docker-compose.local.yml # Complemento da distribuição local
 ├── .env.example
 ├── pyproject.toml
 ├── uv.lock
 ├── .python-version
-└── README.md · RELATORIO.md · design.md
+└── README.md · RELATORIO.md · design.md · CHANGELOG.md
 ```
 
 ## Como Contribuir / Retomar

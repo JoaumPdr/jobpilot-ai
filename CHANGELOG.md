@@ -2,7 +2,16 @@
 
 ## Em desenvolvimento
 
-- Busca externa por fonte no Streamlit via FastAPI, com configuração BYOK para Jooble e Adzuna. A política da Jooble permite salvar anúncios escolhidos no catálogo pessoal e excluir o conteúdo preservando o histórico. [Guia de configuração](docs/job-sources-setup.md)
+### Adicionado
+
+- Distribuição local por Docker Compose com migração automática, PostgreSQL persistente e FastAPI e Streamlit acessíveis pelo navegador local. [Instalação](README.md#distribuição-local-com-docker-compose)
+- Busca externa por fonte no Streamlit via FastAPI, com atribuição e link original. Jooble e Adzuna usam credenciais próprias. A Jooble permite salvar anúncios escolhidos no catálogo pessoal e excluir o conteúdo preservando o histórico. [Guia de configuração](docs/job-sources-setup.md)
+- Procedimento para criar um backup do PostgreSQL fora dos contêineres e restaurá-lo em um projeto com volume vazio. [Backup e restauração](docs/backup-restauracao.md)
+
+### Alterado
+
+- Configuração inicial do pacote com senha do PostgreSQL montada como segredo e mensagens que identificam variáveis ausentes ou inválidas. A primeira execução pode usar o catálogo e as candidaturas com a IA desativada. [Configuração](README.md#instalar-e-configurar)
+- Limites de upload de CSV e controles de origem no navegador. A regressão passou a cobrir o fluxo de ponta a ponta e os cenários de desempenho do catálogo e da importação. [Segurança](docs/security.md) · [Validação da Fase 7](RELATORIO.md#síntese-do-candidato-a-release)
 
 ## [fase-06] — Dashboard e analytics — 2026-12-01
 
