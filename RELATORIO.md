@@ -614,3 +614,5 @@ Após a autorização da pasta, o launcher passou no diagnóstico Sol/High. O co
 ### F7-T09-a — Início do ensaio independente (2026-12-17)
 
 O JP autorizou o perfil restrito no runner. O worker de prova leu um marcador local e recebeu acesso negado fora da pasta. Em sessão independente, um avaliador Sol em esforço alto aprovou o critério documental. A primeira tentativa de iniciar o daemon Docker na VM falhou no OpenRC após a instalação dos pacotes. A clonagem e os critérios de produto ficaram pendentes. A regressão do ajuste no runner aprovou 683 testes. [Primeira tentativa e evidências](docs/tasks/FASE-07/F7-T09-a.md#isolamento-e-primeira-tentativa-de-instalação--2026-12-17)
+
+Após autorização, o controlador corrigiu a configuração de rede somente na VM. A mesma ação confirmou o Docker, e o lote seguinte confirmou o SHA, configurou o candidato e construiu a imagem. O primeiro `up --build --wait` falhou porque o PostgreSQL ficou saudável depois da janela de sondagens. A migração, a API e o painel permaneceram criados. [Primeira inicialização e estados](docs/tasks/FASE-07/F7-T09-a.md#primeira-inicialização-na-vm)

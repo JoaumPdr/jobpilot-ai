@@ -15,7 +15,7 @@
 | **Branch base para retomada** | `phase/07-hardening-release`, criada de `develop` em `b83ca6b` |
 | **Última tarefa integrada** | [F7-T05 — Documentação final do candidato a release](tasks/FASE-07/F7-T05.md), em `4d5118c` pelo [PR #84](https://github.com/JoaumPdr/jobpilot-ai/pull/84) |
 | **Tarefa atual** | [F7-T09-a — Ensaio independente inicial](tasks/FASE-07/F7-T09-a.md), na branch `test/f7-t09-a-ensaio-inicial`. |
-| **Estado** | Perfil MXC confirmado pelo launcher e em worker de prova. Avaliador independente aprovou os pré-requisitos documentados. Na VM Alpine, o OpenRC impediu o início do Docker no critério 2. Critérios 3 a 19 não executados. Candidato `4d5118c626e7bd3d189fe8cf7dd607c4e0b3b6bc`. [README do candidato](https://github.com/JoaumPdr/jobpilot-ai/blob/4d5118c626e7bd3d189fe8cf7dd607c4e0b3b6bc/README.md#distribuição-local-com-docker-compose) · [CI do candidato](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/49971537444) |
+| **Estado** | Docker confirmado após correção da rede da VM. Candidato clonado, SHA conferido, configuração validada e imagem construída. Primeiro `up` falhou por PostgreSQL `unhealthy`. PostgreSQL ficou saudável depois, com migração, API e dashboard ainda em `Created`. Critérios 10 a 19 não executados. Candidato `4d5118c626e7bd3d189fe8cf7dd607c4e0b3b6bc`. [README do candidato](https://github.com/JoaumPdr/jobpilot-ai/blob/4d5118c626e7bd3d189fe8cf7dd607c4e0b3b6bc/README.md#distribuição-local-com-docker-compose) |
 | **Último merge de fase** | `1ca8b93` em `develop` pelo PR #73 |
 | **Suíte de partida** | F7-T09 em `5528d6e`, árvore limpa e sincronizada. `uv sync` e 683 testes aprovados, quatro avisos conhecidos do FastAPI. |
 | **CI da F7-T02** | Aprovado na revisão `08dbac3` e no merge `c9f1dad`. [CI do PR](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674740055) · [CI do merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674889394) |
@@ -29,11 +29,13 @@
 
 ### Próxima ação exata (uma frase, imperativa)
 
-> Aguarde orientação do JP sobre o critério 2 e leia a [primeira tentativa](tasks/FASE-07/F7-T09-a.md#isolamento-e-primeira-tentativa-de-instalação--2026-12-17) antes de retomar o diagnóstico do OpenRC com o mesmo avaliador.
+> Aguarde autorização do JP para repetir o comando Compose documentado na mesma VM e leia a [primeira inicialização](tasks/FASE-07/F7-T09-a.md#primeira-inicialização-na-vm) para preservar os resultados e retomar com o mesmo avaliador.
 
 ---
 
 ## 2. O que foi feito na última sessão
+
+- **F7-T09-a avançou até a primeira inicialização.** Rede da VM corrigida e A1 passou após o socket ficar disponível. B1 confirmou o SHA, B2 configurou a instalação e B3 construiu a imagem. O PostgreSQL ficou saudável depois que `up` retornou erro. [Ficha e evidências](tasks/FASE-07/F7-T09-a.md#primeira-inicialização-na-vm)
 
 - **F7-T09-a iniciada com avaliador isolado.** O perfil MXC negou a leitura externa na prova do worker. O avaliador Sol em esforço alto, tier `standard`, leu somente o material público do candidato e conduziu o roteiro inicial. A instalação dos pacotes A1 foi exercitada. O erro de rede do OpenRC bloqueou a inicialização do Docker e interrompeu o lote.
 
@@ -316,7 +318,8 @@
 - [x] Preservar o candidato inicial e formalizar por ADR a sequência e a mudança de avaliador.
 - [x] Preparar a VM limpa, verificar terminal e navegador e validar a autorização da pasta externa.
 - [x] Provar o perfil restrito no worker e iniciar um avaliador separado pelo launcher.
-- [ ] Após orientação, diagnosticar a rede do convidado e repetir o critério 2 antes da clonagem.
+- [x] Corrigir a rede somente no convidado e repetir o critério 2. Executar a clonagem, a configuração e a construção.
+- [ ] Aguardar autorização para repetir o comando documentado após a falha na primeira janela de saúde do PostgreSQL.
 - [ ] Registrar o primeiro ensaio e encerrar a subtarefa antes da auditoria. Ao final de cada unidade, sincronizar, indicar pendências e aguardar nova autorização.
 
 - [x] Alinhar README, design, relatório e changelog ao pacote e conferir o roteiro localmente.
