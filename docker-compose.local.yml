@@ -8,13 +8,35 @@ x-application: &application
 x-postgres-environment: &postgres-environment
   POSTGRES_USER: jobpilot
   POSTGRES_DB: jobpilot
-  POSTGRES_PASSWORD: "${JOBPILOT_POSTGRES_PASSWORD:?Defina JOBPILOT_POSTGRES_PASSWORD no .env}"
+  POSTGRES_PASSWORD_FILE: /run/secrets/JOBPILOT_POSTGRES_PASSWORD
+
+x-postgres-secrets: &postgres-secrets
+  - JOBPILOT_POSTGRES_PASSWORD
+
+secrets:
+  JOBPILOT_POSTGRES_PASSWORD:
+    # Repassa o nome da variável e rejeita a referência vazia.
+    environment: "${JOBPILOT_POSTGRES_PASSWORD:+JOBPILOT_POSTGRES_PASSWORD}"
 
 services:
   postgres:
     container_name: !reset null
     ports: !reset []
-    environment: *postgres-environment
+    environment:
+      <<: *postgres-environment
+      POSTGRES_PASSWORD: !reset null
+    secrets: *postgres-secrets
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - |
+        if ! grep -q '[^[:space:]]' "$$POSTGRES_PASSWORD_FILE" 2>/dev/null ||
+           [ "$$(wc -l < "$$POSTGRES_PASSWORD_FILE")" -ne 0 ] ||
+           grep -q "$$(printf '\r')" "$$POSTGRES_PASSWORD_FILE"; then
+          printf '%s\n' 'Defina JOBPILOT_POSTGRES_PASSWORD em uma linha no .env.' >&2
+          exit 1
+        fi
+        exec /usr/local/bin/docker-entrypoint.sh postgres
     healthcheck:
       # O servidor temporário do entrypoint atende pelo socket durante a inicialização.
       test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "jobpilot", "-d", "jobpilot"]
@@ -26,6 +48,7 @@ services:
       postgres:
         condition: service_healthy
     environment: *postgres-environment
+    secrets: *postgres-secrets
     command: ["python", "scripts/compose_database.py", "migrate"]
 
   api:
@@ -37,10 +60,32 @@ services:
         condition: service_healthy
       migrate:
         condition: service_completed_successfully
-    env_file: .env
     environment:
       <<: *postgres-environment
       APP_ENV: production
+      LOG_LEVEL: "${LOG_LEVEL:-}"
+      LLM_PROVIDER: "${LLM_PROVIDER:-}"
+      LLM_MODEL: "${LLM_MODEL:-}"
+      LLM_OLLAMA_PORT: "${LLM_OLLAMA_PORT:-}"
+      LLM_TIMEOUT: "${LLM_TIMEOUT:-}"
+      LLM_RETRIES: "${LLM_RETRIES:-}"
+      LLM_MAX_TOKENS: "${LLM_MAX_TOKENS:-}"
+      LLM_BUDGET_USD: "${LLM_BUDGET_USD:-}"
+      REMOTIVE_ENABLED: "${REMOTIVE_ENABLED:-}"
+      REMOTIVE_TIMEOUT: "${REMOTIVE_TIMEOUT:-}"
+      REMOTIVE_RETRIES: "${REMOTIVE_RETRIES:-}"
+      REMOTIVE_DAILY_LIMIT: "${REMOTIVE_DAILY_LIMIT:-}"
+      JOOBLE_ENABLED: "${JOOBLE_ENABLED:-}"
+      JOOBLE_COUNTRY: "${JOOBLE_COUNTRY:-}"
+      JOOBLE_API_KEY: "${JOOBLE_API_KEY:-}"
+      ADZUNA_ENABLED: "${ADZUNA_ENABLED:-}"
+      ADZUNA_COUNTRY: "${ADZUNA_COUNTRY:-}"
+      ADZUNA_APP_ID: "${ADZUNA_APP_ID:-}"
+      ADZUNA_APP_KEY: "${ADZUNA_APP_KEY:-}"
+      ADZUNA_MINUTE_LIMIT: "${ADZUNA_MINUTE_LIMIT:-}"
+      ADZUNA_DAILY_LIMIT: "${ADZUNA_DAILY_LIMIT:-}"
+      ADZUNA_ACCESS_CONFIRMED: "${ADZUNA_ACCESS_CONFIRMED:-}"
+    secrets: *postgres-secrets
     command: ["python", "scripts/compose_database.py", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
     ports:
       - "127.0.0.1:${JOBPILOT_API_PORT:-8000}:8000"

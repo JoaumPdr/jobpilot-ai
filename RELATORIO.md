@@ -574,3 +574,7 @@ O cenário completo acompanha a mesma vaga da importação CSV até os indicador
 ### F7-T06 — Empacotamento de produção local
 
 O Compose passou a coordenar PostgreSQL, migrações, FastAPI e Streamlit com uma imagem única da aplicação e um volume próprio da distribuição. A instalação de teste partiu de um banco vazio e o painel exibiu no navegador a vaga fictícia criada pela API. O teste de falha confirmou que a migração impede a inicialização da API e do painel quando a senha do banco é inválida. [Execução local](README.md#distribuição-local-com-docker-compose) · [Evidências](docs/tasks/FASE-07/F7-T06.md#validação-local)
+
+### F7-T07 — Configuração inicial segura
+
+O Compose monta a senha do PostgreSQL como segredo e entrega à API as variáveis dos recursos disponíveis. A primeira execução passou com volume vazio e IA desativada. A verificação de saúde também aceitou uma senha fictícia com espaços após a correção da codificação da URL. Os diagnósticos identificaram as variáveis com problema sem expor seus valores. [Configuração local](README.md#distribuição-local-com-docker-compose) · [Evidências](docs/tasks/FASE-07/F7-T07.md#validação-local)

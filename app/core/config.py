@@ -7,8 +7,12 @@ POR QUÊ: Evita espalhar `os.getenv` pelo código; garante que variáveis obriga
 existam no startup; fornece defaults sensatos e documentação via type hints.
 """
 
-from pydantic import Field, SecretStr
+import logging
+
+from pydantic import Field, SecretStr, ValidationError, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+from sqlalchemy.engine import make_url
+from sqlalchemy.exc import ArgumentError
 
 
 class Settings(BaseSettings):
@@ -19,11 +23,13 @@ class Settings(BaseSettings):
         env_file_encoding="utf-8",
         case_sensitive=False,
         extra="ignore",
+        env_ignore_empty=True,
+        hide_input_in_errors=True,
     )
 
     # Banco de dados
     database_url: str = Field(
-        description="URL de conexão PostgreSQL (ex: postgresql+psycopg://user:pass@host:port/db)"
+        description="URL de conexão PostgreSQL", repr=False, exclude=True
     )
 
     # Ambiente da aplicação
@@ -91,6 +97,55 @@ class Settings(BaseSettings):
         default=None, description="Chave da API de embeddings"
     )
 
+    @field_validator("database_url")
+    @classmethod
+    def check_database_url(cls, value: str) -> str:
+        try:
+            parsed = make_url(value)
+        except (ArgumentError, ValueError):
+            raise ValueError(
+                "Use uma URL PostgreSQL válida com o nome do banco."
+            ) from None
+        if parsed.get_backend_name() != "postgresql" or not parsed.database:
+            raise ValueError("Use uma URL PostgreSQL válida com o nome do banco.")
+        return value
+
+    @field_validator("log_level")
+    @classmethod
+    def check_log_level(cls, value: str) -> str:
+        level = value.strip().upper()
+        if level not in logging.getLevelNamesMapping():
+            raise ValueError("Informe um nível de log válido.")
+        return level
+
+    def llm_selection(self) -> tuple[str, str]:
+        """Resolve a configuração do LLM antes de criar um cliente."""
+        provider = (self.llm_provider or "").strip().lower()
+        model = (self.llm_model or "").strip()
+        if provider not in {"", "fake", "ollama"}:
+            raise ValueError("LLM_PROVIDER deve ser fake ou ollama.")
+        if provider == "ollama" and not model:
+            raise ValueError("LLM_MODEL é obrigatório quando LLM_PROVIDER=ollama.")
+        return provider, model
+
+
+def load_settings() -> Settings:
+    try:
+        config = Settings()  # type: ignore[call-arg]
+    except ValidationError as error:
+        names = sorted(
+            {
+                str(entry["loc"][0]).upper()
+                for entry in error.errors(include_input=False)
+            }
+        )
+        raise SystemExit(f"Confira a configuração de {', '.join(names)}.") from None
+    try:
+        config.llm_selection()
+    except ValueError as error:
+        raise SystemExit(str(error)) from None
+    return config
+
 
 # Instância global de configuração (carregada uma vez no startup)
-settings = Settings()  # type: ignore[call-arg]
+settings = load_settings()

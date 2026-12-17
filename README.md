@@ -53,7 +53,15 @@ cd jobpilot-ai
 cp .env.example .env
 ```
 
-Edite o `.env` e defina `JOBPILOT_POSTGRES_PASSWORD` com uma senha própria. Use aspas simples ao redor do valor se a senha contiver caracteres como `$` ou `#`. Para a primeira execução, deixe `LLM_PROVIDER` vazio. As credenciais das fontes de vagas são opcionais. [Guia de fontes externas](docs/job-sources-setup.md)
+Edite o `.env` na raiz do projeto. Preencha `JOBPILOT_POSTGRES_PASSWORD` com uma senha própria em uma única linha. Use aspas simples ao redor do valor se a senha contiver caracteres como `$` ou `#`. O Compose monta a senha como segredo somente no PostgreSQL, na migração e na API. Guarde o arquivo localmente.
+
+Na primeira execução, você pode deixar `LLM_PROVIDER` vazio. Cadastro de vagas, busca, matching determinístico e gestão de candidaturas funcionam sem credenciais de IA. `fake` usa respostas fictícias para testes. `ollama` exige `LLM_MODEL` e um servidor Ollama acessível no loopback da API. O Ollama instalado no host pode ser usado pelo fluxo de desenvolvimento local descrito abaixo. Os provedores atuais dispensam chave de IA. As chaves opcionais de Jooble e Adzuna são credenciais das fontes de vagas. [Guia de fontes externas](docs/job-sources-setup.md)
+
+Confira os arquivos do Compose antes de iniciar. A opção `--quiet` valida a configuração sem imprimi-la.
+
+```bash
+docker compose -p jobpilot-local -f docker-compose.yml -f docker-compose.local.yml config --quiet
+```
 
 ```bash
 docker compose -p jobpilot-local -f docker-compose.yml -f docker-compose.local.yml up --build --wait
@@ -70,7 +78,13 @@ docker compose -p jobpilot-local -f docker-compose.yml -f docker-compose.local.y
 docker compose -p jobpilot-local -f docker-compose.yml -f docker-compose.local.yml down
 ```
 
-Se a inicialização falhar, consulte `logs postgres migrate api dashboard` com os mesmos argumentos do Compose. O serviço `migrate` termina após aplicar o esquema. A senha configura o PostgreSQL na criação do volume. Em um volume já inicializado, a senha em `.env` precisa corresponder à senha do banco.
+Se a inicialização falhar, consulte os logs com os mesmos argumentos do Compose. O serviço `migrate` termina após aplicar o esquema.
+
+```bash
+docker compose -p jobpilot-local -f docker-compose.yml -f docker-compose.local.yml logs postgres migrate api dashboard
+```
+
+Confira a variável indicada no diagnóstico. Se a falha ocorrer na conexão da migração com o PostgreSQL, verifique `JOBPILOT_POSTGRES_PASSWORD`. Em um volume já inicializado, a senha em `.env` precisa corresponder à senha do banco. Depois de corrigir a configuração, repita o comando `up`. Se corrigiu a senha, acrescente `--force-recreate` para remontar o segredo nos contêineres. O volume do PostgreSQL é preservado.
 
 ## Pré-requisitos para desenvolvimento
 
