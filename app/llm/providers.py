@@ -4,7 +4,7 @@ import http.client
 import json
 import time
 from dataclasses import dataclass, field
-from typing import ClassVar, Protocol
+from typing import Protocol
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
@@ -44,9 +44,12 @@ class _TransientError(LLMProviderError):
 class FakeLLMProvider:
     """Devolve a resposta configurada sem acessar a rede."""
 
-    name: ClassVar[str] = "fake"
     model: str = "fake"
     response: LLMResponse = LLMResponse(text="{}")
+
+    @property
+    def name(self) -> str:
+        return "fake"
 
     def complete(self, *, system_prompt: str, user_prompt: str) -> LLMResponse:
         return self.response
@@ -69,12 +72,15 @@ class _OllamaResponse(BaseModel):
 class OllamaProvider:
     """Adaptador para a API de chat do Ollama na máquina local."""
 
-    name: ClassVar[str] = "ollama"
     model: str
     port: int
     timeout: int
     max_tokens: int
     retries: int
+
+    @property
+    def name(self) -> str:
+        return "ollama"
 
     def complete(self, *, system_prompt: str, user_prompt: str) -> LLMResponse:
         body = json.dumps(
@@ -142,16 +148,11 @@ class OllamaProvider:
 
 def build_llm_provider(config: Settings) -> LLMProvider | None:
     """Resolve o provedor a partir das configurações sem conectar ao servidor."""
-    provider = (config.llm_provider or "").strip().lower()
-    model = (config.llm_model or "").strip()
+    provider, model = config.llm_selection()
     if not provider:
         return None
     if provider == "fake":
         return FakeLLMProvider(model=model or "fake")
-    if provider != "ollama":
-        raise ValueError("LLM_PROVIDER deve ser fake ou ollama.")
-    if not model:
-        raise ValueError("LLM_MODEL é obrigatório quando LLM_PROVIDER=ollama.")
     return OllamaProvider(
         model=model,
         port=config.llm_ollama_port,

@@ -4,9 +4,9 @@ O cadastro manual, a importação CSV e o acompanhamento de candidaturas funcion
 
 ## Ativar e fazer a primeira busca
 
-1. Aplique as migrações existentes com `uv run alembic upgrade head`.
+1. Na distribuição por Docker Compose, siga a instalação local do README. No fluxo de desenvolvimento, aplique as migrações com `uv run alembic upgrade head`. [Instalação local](../README.md#distribuição-local-com-docker-compose)
 2. Edite o `.env` na raiz do projeto com a configuração da fonte escolhida. Use valores reais somente nesse arquivo privado.
-3. Reinicie a API FastAPI para aplicar a mudança. Abra o Streamlit e entre em **Vagas → Fontes externas**.
+3. Execute novamente o `up` da distribuição para aplicar as variáveis. No desenvolvimento, reinicie o FastAPI. Abra o Streamlit e entre em **Vagas → Fontes externas**.
 4. Selecione as fontes disponíveis e preencha os filtros. Para testar a Jooble no Brasil, use **dados** nas palavras-chave e **Recife** em localidade. Comece com poucos resultados e uma página.
 5. Abra o anúncio pelo botão com o nome da fonte. O link original abre diretamente. Se um anúncio oferecer **Salvar esta vaga**, acione o botão somente para aquela vaga.
 

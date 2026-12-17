@@ -1,5 +1,7 @@
 # Ambiente e dependências
 .env
+.env.*
+!.env.example
 .venv/
 __pycache__/
 *.py[cod]

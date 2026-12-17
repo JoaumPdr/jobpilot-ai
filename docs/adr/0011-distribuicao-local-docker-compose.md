@@ -22,3 +22,5 @@ Adotar Docker Compose para a primeira distribuição local e reproduzível da `v
 ## Implementação
 
 O arquivo `docker-compose.local.yml` complementa a configuração PostgreSQL de desenvolvimento. Usa projeto e volume próprios para a distribuição, publica API e painel em loopback e conecta o painel pelo endereço interno da API. O serviço de migração executa uma vez por inicialização e a API aguarda sua conclusão bem-sucedida. API e painel compartilham uma imagem com versões do Python e do `uv` fixadas e dependências do lockfile. [Primeira execução](../../README.md#distribuição-local-com-docker-compose) · [Ficha da F7-T06](../tasks/FASE-07/F7-T06.md)
+
+A F7-T07 monta a senha do PostgreSQL como segredo somente no banco, na migração e na API. O Compose repassa à API as variáveis das funções suportadas. A aplicação valida a configuração na inicialização e identifica as variáveis inválidas sem expor seus valores. [Ficha da F7-T07](../tasks/FASE-07/F7-T07.md)
