@@ -1,7 +1,9 @@
-# JobPilot AI — Design Document
+# JobPilot AI — Arquitetura técnica
 
 > Documento vivo. Atualizado quando a arquitetura ou um fluxo mudam.
 > Fonte da verdade para decisões arquiteturais (ADRs em `docs/adr/`).
+
+Este documento sucede `design.md`. [Versão anterior à renomeação](https://github.com/JoaumPdr/jobpilot-ai/blob/b8dccf43239bf1d1d928b03a4f53d4ab375178a4/design.md)
 
 ---
 

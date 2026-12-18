@@ -541,7 +541,7 @@ o PR e o merge, que recebeu a tag anotada `fase-06`.
 
 ### Síntese do candidato a release
 
-A distribuição local combina FastAPI, Streamlit e PostgreSQL em Docker Compose. A primeira execução aplica o esquema, publica o painel e a API em loopback e usa configuração privada em `.env`. A senha do banco é montada como segredo. O catálogo e o histórico ficam no volume do PostgreSQL e o roteiro de recuperação usa uma cópia guardada fora dos contêineres. [Instalação](README.md#distribuição-local-com-docker-compose) · [Design da implantação](design.md#implantação-da-distribuição-local) · [Backup e restauração](docs/backup-restauracao.md)
+A distribuição local combina FastAPI, Streamlit e PostgreSQL em Docker Compose. A primeira execução aplica o esquema, publica o painel e a API em loopback e usa configuração privada em `.env`. A senha do banco é montada como segredo. O catálogo e o histórico ficam no volume do PostgreSQL e o roteiro de recuperação usa uma cópia guardada fora dos contêineres. [Instalação](README.md#distribuição-local-com-docker-compose) · [Design da implantação](Technical_Architecture.md#implantação-da-distribuição-local) · [Backup e restauração](docs/backup-restauracao.md)
 
 | Área | Evidência registrada |
 | --- | --- |
@@ -634,3 +634,7 @@ O JP encerrou o relato inicial em 18 de dezembro com os 19 critérios documentad
 ### F7-T09-b — Auditoria integral pré-release
 
 A revisão de `08a6d25` confrontou o primeiro ensaio com o produto, os testes, as evidências das sete fases anteriores e o GitHub. Dos dez itens, dois bloqueiam a prontidão: a subida pelo procedimento público no ambiente ensaiado e a prova independente do ciclo completo de persistência e recuperação. O JP destinou a correção do README à unidade c e autorizou controles manuais antes de cada commit e push desta auditoria até a automação prevista em e. A regressão da base aprovou 683 testes. [Inventário, evidências e ordem de execução](docs/tasks/FASE-07/F7-T09-b.md)
+
+### F7-T09-c — Documentação pública e contribuição
+
+Os READMEs em português e inglês passaram a apresentar o estado dos ensaios, a arquitetura e os guias de instalação, uso e desenvolvimento. Um exemplo fictício esclarece o cadastro no Swagger UI e a consulta no painel. A arquitetura passou de `design.md` para `Technical_Architecture.md` com referências históricas fixadas. Quatro diagramas Mermaid renderizaram e as capturas da Fase 6 foram reaproveitadas com a procedência registrada. O guia de contribuição explica a revisão conjunta dos READMEs e o reporte reservado de problemas de segurança. [Ficha, verificações e decisões](docs/tasks/FASE-07/F7-T09-c.md)
