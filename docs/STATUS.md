@@ -15,7 +15,7 @@
 | **Branch base para retomada** | `phase/07-hardening-release`, criada de `develop` em `b83ca6b` |
 | **Última tarefa integrada** | [F7-T05 — Documentação final do candidato a release](tasks/FASE-07/F7-T05.md), em `4d5118c` pelo [PR #84](https://github.com/JoaumPdr/jobpilot-ai/pull/84) |
 | **Tarefa atual** | [F7-T09-a — Ensaio independente inicial](tasks/FASE-07/F7-T09-a.md), na branch `test/f7-t09-a-ensaio-inicial`. |
-| **Estado** | Candidato `4d5118c626e7bd3d189fe8cf7dd607c4e0b3b6bc`. Duas falhas originais preservadas. O avaliador aprovou 11, 12 e 14 no ensaio assistido e 13 no reenvio após HTTP 422. A vaga não apareceu no painel após o reinício. Critério 15 reprovado nessa tentativa, persistência por confirmar e 16 a 19 bloqueados. [Classificação](tasks/FASE-07/F7-T09-a.md#classificação-do-avaliador--2026-12-18) |
+| **Estado** | Candidato `4d5118c626e7bd3d189fe8cf7dd607c4e0b3b6bc`. O avaliador aprovou 11, 12 e 14 no ensaio assistido e 13 no reenvio após HTTP 422. A primeira tentativa do 15 foi reprovada. Na cópia reativada do disco, o Swagger devolveu o mesmo UUID e o Edge exibiu a vaga. A nova evidência aguarda classificação independente antes de 16 a 19. [Verificação](tasks/FASE-07/F7-T09-a.md#verificação-na-cópia-reativada--2026-12-18) |
 | **Último merge de fase** | `1ca8b93` em `develop` pelo PR #73 |
 | **Suíte de partida** | F7-T09-a em `2c7844c`, branch sincronizada com a alteração local da ficha confirmada pelo JP. `uv sync` e `uv run pytest` aprovados, 683 testes em 126,94 s e quatro avisos conhecidos do FastAPI. |
 | **CI da F7-T02** | Aprovado na revisão `08dbac3` e no merge `c9f1dad`. [CI do PR](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674740055) · [CI do merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674889394) |
@@ -29,11 +29,13 @@
 
 ### Próxima ação exata (uma frase, imperativa)
 
-> Aguarde a autorização do JP para conferir a vaga no catálogo do Edge e na listagem pública do Swagger no estado pós-reinício, conforme a [classificação do avaliador](tasks/FASE-07/F7-T09-a.md#classificação-do-avaliador--2026-12-18).
+> Aguarde a autorização do JP para entregar a [evidência da cópia reativada](tasks/FASE-07/F7-T09-a.md#verificação-na-cópia-reativada--2026-12-18) ao mesmo avaliador e obter a classificação do critério 15 antes do critério 16.
 
 ---
 
 ## 2. O que foi feito na última sessão
+
+- **Persistência verificada na cópia reativada.** A VM original permaneceu parada e o controlador reativou uma cópia do disco com o mesmo SHA e volume. O Swagger devolveu o UUID do cadastro e o catálogo local exibiu a vaga 18,60 s após o clique no Edge. A execução foi direta. [Recibos e captura](tasks/FASE-07/F7-T09-a.md#verificação-na-cópia-reativada--2026-12-18)
 
 - **F7-T09-a reconciliada até o critério 15.** O mesmo avaliador classificou os recibos de conexão, cadastro, catálogo e tentativa após o reinício. A verificação do critério 15 aguarda nova autorização. `check-session` confirmou o perfil Base e o líder usou GPT-6.2 Sol em esforço alto. A rodada do avaliador foi de somente leitura, tier `standard`, com o mesmo modelo e esforço. O total informado ultrapassou o orçamento de tokens da rodada. [Evidências](tasks/FASE-07/F7-T09-a.md#classificação-do-avaliador--2026-12-18)
 
