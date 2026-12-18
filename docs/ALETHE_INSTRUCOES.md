@@ -92,7 +92,7 @@ Regras de criação:
 - **Tamanho máximo de tarefa:** ~8 arquivos tocados ou ~400 linhas de diff. Passou disso → **avaliar** a divisão em subtarefas (`Fx-Tyy-a`, `Fx-Tyy-b`) e registrar no backlog. O limite é um alerta, não uma regra cega: se dividir quebrar uma unidade coesa (ex.: um esquema e a migração que o cria), manter a tarefa inteira e justificar na ficha ou no `STATUS.md`.
 - **Commit a cada ciclo verde** (testes passando) e pelo menos a cada ~30–45 minutos de trabalho. Nunca acumular trabalho grande sem commit.
 - **Push após todo commit significativo** para o GitHub e sempre antes de encerrar a sessão (ver §4A).
-- **Não ler o repositório inteiro.** Ler só o necessário para a tarefa; usar o `design.md` e o `STATUS.md` como mapa.
+- **Não ler o repositório inteiro.** Ler só o necessário para a tarefa. Use `Technical_Architecture.md` e `docs/STATUS.md` como mapa.
 - **Não implementar fases futuras** nem "já deixar pronto" funcionalidades fora da tarefa atual.
 - **Não reescrever arquivos grandes por completo** para pequenas mudanças — editar pontualmente.
 - **Planejamento just-in-time:** detalhar a tarefa só quando ela for começar (ficha quando aplicável, §3A); não detalhar a fase inteira antecipadamente.

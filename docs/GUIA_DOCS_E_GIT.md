@@ -12,7 +12,9 @@
 |---------|----------|------------------|
 | `AGENTS.md` | Ponto de entrada para agentes, com links para as fontes canônicas | Quando mudar a ordem de retomada ou o mapa de instruções |
 | `README.md` | Porta de entrada: objetivo, status, instalação, configuração, execução, arquitetura resumida, roadmap | A cada fase fechada e a cada mudança de instalação/execução |
-| `design.md` | Arquitetura em detalhe: camadas, fluxos, decisões e o *porquê* | Quando a arquitetura ou um fluxo mudar |
+| `Technical_Architecture.md` | Arquitetura em detalhe: camadas, fluxos, decisões e o *porquê* | Quando a arquitetura ou um fluxo mudar |
+| `README.en.md` | Entrada em inglês com as mesmas informações públicas do README em PT-BR | No mesmo PR que alterar as informações públicas do README |
+| `CONTRIBUTING.md` | Relatos, contribuição e manutenção dos READMEs | Ao mudar o fluxo de contribuição ou revisão pública |
 | `RELATORIO.md` | Diário técnico por fase: o que foi feito, problemas, soluções, métricas, aprendizados | Ao fechar cada tarefa (nota curta) e cada fase (seção completa) |
 | `docs/PLANO.md` | Plano-mestre (não editar sem registrar a mudança em ADR) | Só por decisão explícita |
 | `docs/BACKLOG.md` | Tarefas, dependências, aceitação, estado (`[ ]`/`[x]`) | A cada tarefa |
@@ -41,8 +43,8 @@
 | Mudança no pacote local, na persistência ou nos procedimentos de backup e restauração | README (pré-requisitos, configuração e execução) e procedimentos operacionais correspondentes. Na F7-T09, registrar a evidência de instalação limpa no `RELATORIO.md` |
 | Mudança de regra de score/peso | `docs/matching-methodology.md`, incrementar `scoring_version`, `RELATORIO.md` |
 | Novo prompt ou mudança de prompt | `prompts/` (nova `prompt_version`), `docs/llm-strategy.md` |
-| Mudança de fluxo/nó do pipeline | `docs/pipeline.md`, `design.md` |
-| Decisão de arquitetura | Novo ADR + `design.md` |
+| Mudança de fluxo/nó do pipeline | `docs/pipeline.md`, `Technical_Architecture.md` |
+| Decisão de arquitetura | Novo ADR + `Technical_Architecture.md` |
 | Fase fechada | `RELATORIO.md`, `README.md` (status/roadmap), `CHANGELOG.md`, tag |
 
 ### A.3 README.md — conteúdo obrigatório
@@ -50,9 +52,9 @@
 1. Nome, **link do repositório no GitHub e badge de CI**, descrição em 2–3 linhas e **objetivo do repositório** (portfólio + demonstração/estudo de engenharia de dados e **orquestração multiagente**, desenvolvido com apoio da Alethe e arquivos de instruções).
 2. **Princípios** (recomenda e prepara; usuário decide; sem envio automático; sem inventar fatos).
 3. Status atual (fase) e roadmap resumido com links.
-4. Para desenvolvimento, documentar pré-requisitos (incluindo **`uv`** e Docker), instalação (`uv sync`), configuração (`.env`), execução, testes e lint (via `uv run`). Quando o pacote local for entregue, documentar separadamente os pré-requisitos e a instalação por Docker Compose, a configuração inicial, o acesso à interface e os procedimentos de backup e restauração ou seus links.
-5. Arquitetura resumida com diagrama e link para `design.md`.
-6. Estrutura de pastas.
+4. Indicar o guia de desenvolvimento, que mantém os pré-requisitos, a configuração, os testes e os comandos com `uv`. Indicar separadamente o guia de instalação do pacote por Docker Compose, com configuração inicial, acesso à interface e recuperação.
+5. Arquitetura resumida com diagrama e link para `Technical_Architecture.md`.
+6. Estrutura de pastas no guia de desenvolvimento.
 7. Como contribuir/retomar o desenvolvimento (aponta para `docs/STATUS.md` e `docs/ALETHE_INSTRUCOES.md`).
 8. Aviso de privacidade e política de fontes.
 9. Licença.
