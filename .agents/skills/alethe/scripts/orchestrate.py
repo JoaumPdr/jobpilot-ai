@@ -2130,6 +2130,7 @@ def validate_plan(
             "allowUnsafe",
             "mcp",
             "idleTimeoutSeconds",
+            "jobpilotF7T09aMxc",
         }
         if unknown:
             raise PlanError(
@@ -2188,6 +2189,22 @@ def validate_plan(
         mcp = item.get("mcp", False)
         if not isinstance(mcp, bool):
             raise PlanError(f"worker {worker_id} mcp must be a boolean")
+        assay_mxc = item.get("jobpilotF7T09aMxc", False)
+        if not isinstance(assay_mxc, bool):
+            raise PlanError("jobpilotF7T09aMxc must be a boolean")
+        if assay_mxc:
+            controller = Path(tempfile.gettempdir()).resolve() / "JobPilot-F7-T09-a" / "controller"
+            if not (
+                os.name == "nt"
+                and len(workers) == 1
+                and worker_id == "avaliador-inicial"
+                and requested_provider == "codex"
+                and (tier, model, effort, mode) == ("standard", "gpt-6.2-sol", "high", "read-only")
+                and not mcp
+                and cwd == controller
+                and str(cwd) in policy["trust"]["cwdRoots"]
+            ):
+                raise PlanError("jobpilotF7T09aMxc requires the sole authorized F7-T09-a worker")
         idle_timeout = item.get("idleTimeoutSeconds")
         if idle_timeout is not None and (
             not isinstance(idle_timeout, int) or isinstance(idle_timeout, bool) or not 5 <= idle_timeout <= 86400
@@ -2217,6 +2234,10 @@ def validate_plan(
             normalized.update(validate_custom(item, worker_id, policy["trust"]))
         chosen_provider = choose_provider(requested_provider, normalized, policy)
         normalized["provider"] = chosen_provider
+        if assay_mxc:
+            if chosen_provider != "codex":
+                raise PlanError("jobpilotF7T09aMxc does not allow provider switching")
+            normalized["jobpilotF7T09aMxc"] = True
         if chosen_provider == requested_provider:
             normalized["routingNote"] = None
         elif requested_provider == "auto":
@@ -2627,8 +2648,26 @@ def build_invocation(
         for feature in NESTED_AGENT_FEATURES:
             if "--disable" in help_text and re.search(rf"^{feature}\s", features, re.MULTILINE):
                 args += ["--disable", feature]
-        sandbox = "read-only" if mode == "read-only" else "workspace-write"
-        args += ["exec", "--sandbox", sandbox]
+        if worker.get("jobpilotF7T09aMxc"):
+            exec_help = command_help([*launch, "exec"], help_cache, help_lock)
+            if "--ignore-user-config" not in exec_help:
+                raise PlanError("F7-T09-a requires Codex exec --ignore-user-config")
+            filesystem = (
+                "{':root'='deny', ':minimal'='read', "
+                f"{json.dumps(str(cwd), ensure_ascii=False)}='read'}}"
+            )
+            args += [
+                "--disable", "computer_use", "exec", "--ignore-user-config",
+                "-c", "windows.sandbox=mxc",
+                "-c", "default_permissions=jobpilot_f7_t09_a",
+                "-c", f"permissions.jobpilot_f7_t09_a.filesystem={filesystem}",
+                "-c", "permissions.jobpilot_f7_t09_a.network.enabled=false",
+                "-c", "project_doc_max_bytes=0",
+                "-c", "web_search=disabled",
+            ]
+        else:
+            sandbox = "read-only" if mode == "read-only" else "workspace-write"
+            args += ["exec", "--sandbox", sandbox]
         if resume:
             args.append("resume")
         args += ["--json", "--output-last-message", str(result_path)]
@@ -5230,6 +5269,7 @@ def plan_payload(
                 "mode": worker["mode"],
                 "isolate": worker["isolate"],
                 "seedPaths": worker["seedPaths"],
+                **({"permissionProfile": "jobpilot_f7_t09_a"} if worker.get("jobpilotF7T09aMxc") else {}),
                 "timeoutSeconds": worker["timeoutSeconds"],
                 "effectiveTimeoutSeconds": effective_timeout,
                 "promptChars": len(worker["task"]),

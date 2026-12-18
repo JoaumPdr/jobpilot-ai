@@ -604,3 +604,29 @@ O README passou a indicar os pré-requisitos, a revisão do código, os arquivos
 ### F7-T09 — Replanejamento da validação pré-release (2026-12-17)
 
 O JP autorizou substituir o participante externo por um avaliador técnico de IA com contexto independente. O planejamento separa o ensaio inicial, a auditoria, três unidades de melhoria e a revalidação final. A revisão inicial é `4d5118c626e7bd3d189fe8cf7dd607c4e0b3b6bc`, merge do PR #84. Entre ela e a ponta de partida `5528d6e` houve somente mudanças documentais. A suíte de desenvolvimento passou com 683 testes e quatro avisos do FastAPI. Ambos os ensaios aguardam execução, e a usabilidade humana permanece sem avaliação. [Decisão](docs/adr/0015-validacao-tecnica-independente.md) · [Ficha principal](docs/tasks/FASE-07/F7-T09.md)
+
+### F7-T09-a — Verificação inicial do ambiente (2026-12-17)
+
+O líder conferiu o candidato público e comprovou a inicialização do QEMU com TCG em um contêiner descartável. O launcher recusou a pasta externa do controlador segundo a política vigente. A preparação do convidado e a separação do avaliador seguem pendentes. Os 19 critérios do ensaio estão não executados. [Evidências e retomada](docs/tasks/FASE-07/F7-T09-a.md)
+
+Após a autorização da pasta, o launcher passou no diagnóstico Sol/High. O convidado Alpine permitiu acesso SSH local, e o navegador do controlador renderizou uma página neutra com perfil descartável. O perfil legado do worker permitiu leitura fora da pasta. Um perfil MXC separado bloqueou o checkout em teste avulso. O ajuste do launcher ou a disponibilização de controlador externo depende de decisão do JP. O ensaio ainda não iniciou. [Prova de acesso e isolamento](docs/tasks/FASE-07/F7-T09-a.md#vm-e-acesso-do-controlador--2026-12-17)
+
+### F7-T09-a — Início do ensaio independente (2026-12-17)
+
+O JP autorizou o perfil restrito no runner. O worker de prova leu um marcador local e recebeu acesso negado fora da pasta. Em sessão independente, um avaliador Sol em esforço alto aprovou o critério documental. A primeira tentativa de iniciar o daemon Docker na VM falhou no OpenRC após a instalação dos pacotes. A clonagem e os critérios de produto ficaram pendentes. A regressão do ajuste no runner aprovou 683 testes. [Primeira tentativa e evidências](docs/tasks/FASE-07/F7-T09-a.md#isolamento-e-primeira-tentativa-de-instalação--2026-12-17)
+
+Após autorização, o controlador corrigiu a configuração de rede somente na VM. A mesma ação confirmou o Docker, e o lote seguinte confirmou o SHA, configurou o candidato e construiu a imagem. O primeiro `up --build --wait` falhou porque o PostgreSQL ficou saudável depois da janela de sondagens. A migração, a API e o painel permaneceram criados. [Primeira inicialização e estados](docs/tasks/FASE-07/F7-T09-a.md#primeira-inicialização-na-vm)
+
+A repetição autorizada na mesma VM e no mesmo volume preservou o PostgreSQL saudável e concluiu a migração com código zero. O comando voltou a sair com código 1, desta vez por timeout nas sondagens da API. O dashboard permaneceu criado e os fluxos pelo navegador não foram executados. [Evidências da repetição](docs/tasks/FASE-07/F7-T09-a.md#repetição-autorizada-da-inicialização)
+
+O diagnóstico na VM encontrou a API respondendo `healthy`. A sonda original completou manualmente com código zero, mas a janela externa de 5 s continuou mantendo o contêiner `unhealthy`. A subida assistida aguardou decisão porque dependia da saúde do contêiner. [Evidências do diagnóstico](docs/tasks/FASE-07/F7-T09-a.md#diagnóstico-autorizado-da-api)
+
+O override temporário autorizado, usado apenas na VM, permitiu a subida assistida com PostgreSQL, API e dashboard saudáveis e migração em código zero. O avaliador preservou a reprovação do procedimento original. No Edge, a página do painel ficou em carregamento e o cadastro enviado no Swagger retornou HTTP 422 por ausência do campo obrigatório `url`. Esses pontos ficam como insumos da auditoria. [Subida e observações assistidas](docs/tasks/FASE-07/F7-T09-a.md#subida-assistida-com-override-autorizado)
+
+### F7-T09-a — Classificação do navegador e do reinício (2026-12-18)
+
+O reenvio autorizado com URL fictícia retornou HTTP `201`. Com túnel multiplexado e janela ampliada, o painel mostrou a conexão com a API e a vaga no catálogo antes do reinício. O avaliador aprovou 11, 12 e 14 nessas condições e preservou o HTTP `422` da primeira tentativa do critério 13. Após o reinício, a API recuperou a saúde, mas a vaga ficou ausente nas 23 verificações do painel. O avaliador reprovou a tentativa do critério 15. A persistência segue por confirmar, e 16 a 19 ficaram bloqueados. [Recibos, capturas e classificação](docs/tasks/FASE-07/F7-T09-a.md#classificação-do-avaliador--2026-12-18)
+
+Na nova observação autorizada, a VM original ficou parada e a cópia reativada conservou o SHA e o volume do ensaio. O Swagger retornou o mesmo UUID da vaga fictícia, e o catálogo local a exibiu no Edge 18,60 s após o clique. O avaliador confirmou a persistência na cópia. A reprovação da primeira tentativa do critério 15 ficou registrada, e o critério 16 da sequência original continuou bloqueado por falta de confirmação após reinício na mesma instância. [Classificação da nova evidência](docs/tasks/FASE-07/F7-T09-a.md#classificação-da-nova-evidência--2026-12-18)
+
+O JP encerrou o relato inicial em 18 de dezembro com os 19 critérios documentados. A recriação dos contêineres, o backup, a prova de banco vazio e a restauração ficaram bloqueados na sequência original. O ensaio registra as intervenções necessárias nessa VM e servirá de referência para a auditoria. [Quadro final](docs/tasks/FASE-07/F7-T09-a.md#encerramento-do-relato-inicial--2026-12-18)
