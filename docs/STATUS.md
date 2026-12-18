@@ -13,27 +13,29 @@
 | **Última atualização** | 2026-12-18 (UTC) |
 | **Fase atual** | Fase 7 — Hardening e release |
 | **Branch base para retomada** | `phase/07-hardening-release`, criada de `develop` em `b83ca6b` |
-| **Última tarefa integrada** | [F7-T05 — Documentação final do candidato a release](tasks/FASE-07/F7-T05.md), em `4d5118c` pelo [PR #84](https://github.com/JoaumPdr/jobpilot-ai/pull/84) |
-| **Tarefa atual** | [F7-T09-a — Ensaio independente inicial](tasks/FASE-07/F7-T09-a.md), com relato encerrado na branch `test/f7-t09-a-ensaio-inicial` e integração pendente. |
-| **Estado** | O JP encerrou o relato inicial do candidato `4d5118c626e7bd3d189fe8cf7dd607c4e0b3b6bc` com os 19 critérios registrados. A reprovação do 15 na VM original e a persistência na cópia assistida ficaram preservadas. Os critérios 16 a 19 ficaram bloqueados. [Encerramento](tasks/FASE-07/F7-T09-a.md#encerramento-do-relato-inicial--2026-12-18) |
+| **Última tarefa integrada** | [F7-T09-a — Ensaio independente inicial](tasks/FASE-07/F7-T09-a.md), em `56b324e` pelo [PR #86](https://github.com/JoaumPdr/jobpilot-ai/pull/86) |
+| **Tarefa atual** | F7-T09-b — Auditoria integral pré-release aguarda autorização do JP. |
+| **Estado** | O relato inicial do candidato `4d5118c626e7bd3d189fe8cf7dd607c4e0b3b6bc` está integrado na Fase 7. A reprovação do 15 na VM original e a persistência na cópia assistida ficaram preservadas. Os critérios 16 a 19 ficaram bloqueados. [Encerramento](tasks/FASE-07/F7-T09-a.md#encerramento-do-relato-inicial--2026-12-18) |
 | **Último merge de fase** | `1ca8b93` em `develop` pelo PR #73 |
 | **Suíte de partida** | F7-T09-a em `2c7844c`, branch sincronizada com a alteração local da ficha confirmada pelo JP. `uv sync` e `uv run pytest` aprovados, 683 testes em 126,94 s e quatro avisos conhecidos do FastAPI. |
 | **CI da F7-T02** | Aprovado na revisão `08dbac3` e no merge `c9f1dad`. [CI do PR](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674740055) · [CI do merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674889394) |
 | **CI do MVP v0.1.0** | [CI em develop](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919679044) · [CI em main](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919956283) |
 | **Repositório remoto** | `https://github.com/JoaumPdr/jobpilot-ai` |
-| **Base para as próximas alterações** | Ponta sincronizada de `phase/07-hardening-release`, após o merge do planejamento em `a543b7f`. O ensaio usa o SHA inicial fixado. |
-| **Branch da última tarefa integrada** | `docs/f7-t05-documentacao-final` |
+| **Base para as próximas alterações** | Ponta sincronizada de `phase/07-hardening-release`, após o merge do relato em `56b324e`. O ensaio preserva o SHA inicial. |
+| **Branch da última tarefa integrada** | `test/f7-t09-a-ensaio-inicial` |
 | **Último merge de fase no remoto** | Fase 6, em 2026-12-01 às 21h11 UTC em `develop`. [PR #73](https://github.com/JoaumPdr/jobpilot-ai/pull/73) |
 | **Tags e release** | [`fase-06`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-06) → `1ca8b93` · [`fase-05`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-05) → `fefebcc` · [MVP `v0.1.0`](https://github.com/JoaumPdr/jobpilot-ai/releases/tag/v0.1.0) → `b36000c` |
-| **GitHub** | O JP autorizou usar `gh` após HTTP 403 do conector. O [PR #85](https://github.com/JoaumPdr/jobpilot-ai/pull/85) integrou o planejamento em `a543b7f`. CI aprovado na [PR](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/50089459852) e no [merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/50089875313). |
+| **GitHub** | O conector retornou HTTP 403 ao abrir o [PR #86](https://github.com/JoaumPdr/jobpilot-ai/pull/86). A abertura e o merge com histórico usaram o `gh` já autorizado pelo JP. CI aprovado no [PR](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/50240969193) e no [merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/50241273449). |
 
 ### Próxima ação exata (uma frase, imperativa)
 
-> Aguarde a autorização do JP para integrar o relato da F7-T09-a na branch da fase.
+> Aguarde a autorização do JP para iniciar a F7-T09-b a partir da ponta sincronizada da Fase 7, com o [relato inicial](tasks/FASE-07/F7-T09-a.md#encerramento-do-relato-inicial--2026-12-18) como referência.
 
 ---
 
 ## 2. O que foi feito na última sessão
+
+- **F7-T09-a integrada.** O PR #86 foi mesclado com histórico em `56b324e` às 06h35min56s UTC de 18 de dezembro de 2026. A branch local da fase avançou por fast-forward. O líder usou GPT-6.2 Sol em esforço alto e perfil Base, com integração direta. [PR #86](https://github.com/JoaumPdr/jobpilot-ai/pull/86) · [CI do merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/50241273449)
 
 - **Relato inicial encerrado pelo JP.** Os 19 critérios foram consolidados com resultados, tempos e causas de bloqueio. O líder usou GPT-6.2 Sol em esforço alto e realizou o fechamento diretamente. Para a F7-T09-b, quando autorizada, recomenda-se GPT-6.2 Astra em esforço alto pela revisão de arquitetura, segurança e prontidão. [Relato final](tasks/FASE-07/F7-T09-a.md#encerramento-do-relato-inicial--2026-12-18)
 
@@ -326,18 +328,13 @@
 
 ## 3. O que falta na tarefa atual (lista concreta)
 
-**Última tarefa integrada.** F7-T05, PR #84. [Ficha](tasks/FASE-07/F7-T05.md)
-**Ponto de retomada.** A [ficha principal](tasks/FASE-07/F7-T09.md) descreve entregas e dependências. A [ficha do ensaio inicial](tasks/FASE-07/F7-T09-a.md) define o registro de evidências.
+**Última tarefa integrada.** F7-T09-a, [PR #86](https://github.com/JoaumPdr/jobpilot-ai/pull/86).
+**Ponto de retomada.** A F7-T09-b aguarda autorização. A [ficha principal](tasks/FASE-07/F7-T09.md) descreve o escopo da auditoria, e o [relato inicial](tasks/FASE-07/F7-T09-a.md#encerramento-do-relato-inicial--2026-12-18) reúne os resultados e os bloqueios da instalação.
 
-- [x] Preservar o candidato inicial e formalizar por ADR a sequência e a mudança de avaliador.
-- [x] Preparar a VM limpa, verificar terminal e navegador e validar a autorização da pasta externa.
-- [x] Provar o perfil restrito no worker e iniciar um avaliador separado pelo launcher.
-- [x] Corrigir a rede somente no convidado e repetir o critério 2. Executar a clonagem, a configuração e a construção.
-- [x] Repetir o comando documentado na mesma VM após autorização. Registrar a migração com código `0` e a segunda falha no `up`.
-- [x] Diagnosticar a API somente na VM. Registrar a divergência entre a resposta de `/health` e a sonda com timeout.
-- [x] Executar o override temporário autorizado, confirmar a saúde dos serviços e devolver as evidências de 1 a 10 ao avaliador.
-- [ ] Após nova autorização, retomar o cadastro fictício, a observação do painel e então as verificações de persistência, backup e restauração.
-- [ ] Registrar o primeiro ensaio e encerrar a subtarefa antes da auditoria. Ao final de cada unidade, sincronizar, indicar pendências e aguardar nova autorização.
+- [x] Preservar o candidato inicial, o isolamento do avaliador e os resultados por tentativa.
+- [x] Encerrar os 19 critérios no relato, com a ausência de execução dos critérios 16 a 19 registrada.
+- [x] Integrar o relato na branch da fase com CI aprovado.
+- [ ] Aguardar a autorização do JP para abrir a F7-T09-b e preparar o inventário da auditoria.
 
 - [x] Alinhar README, design, relatório e changelog ao pacote e conferir o roteiro localmente.
 - [x] Publicar a branch da F7-T05 e confirmar a ponta no GitHub.
