@@ -14,10 +14,10 @@
 | **Fase atual** | Fase 7 — Hardening e release |
 | **Branch base para retomada** | `phase/07-hardening-release`, criada de `develop` em `b83ca6b` |
 | **Última tarefa integrada** | [F7-T09-a — Ensaio independente inicial](tasks/FASE-07/F7-T09-a.md), em `56b324e` pelo [PR #86](https://github.com/JoaumPdr/jobpilot-ai/pull/86) |
-| **Tarefa atual** | F7-T09-b — Auditoria integral pré-release aguarda autorização do JP. |
+| **Tarefa atual** | [F7-T09-b — Auditoria integral pré-release](tasks/FASE-07/F7-T09-b.md), autorizada e em andamento na branch `docs/f7-t09-b-auditoria-pre-release` a partir de `08a6d25`. |
 | **Estado** | O relato inicial do candidato `4d5118c626e7bd3d189fe8cf7dd607c4e0b3b6bc` está integrado na Fase 7. A reprovação do 15 na VM original e a persistência na cópia assistida ficaram preservadas. Os critérios 16 a 19 ficaram bloqueados. [Encerramento](tasks/FASE-07/F7-T09-a.md#encerramento-do-relato-inicial--2026-12-18) |
 | **Último merge de fase** | `1ca8b93` em `develop` pelo PR #73 |
-| **Suíte de partida** | F7-T09-a em `2c7844c`, branch sincronizada com a alteração local da ficha confirmada pelo JP. `uv sync` e `uv run pytest` aprovados, 683 testes em 126,94 s e quatro avisos conhecidos do FastAPI. |
+| **Suíte de partida** | F7-T09-b em `08a6d25`, base conferida com o GitHub. `uv sync` e `uv run pytest` aprovados, 683 testes em 136,44 s e quatro avisos conhecidos do FastAPI. Ruff, formatação dos 315 arquivos e verificação offline do lock aprovados. |
 | **CI da F7-T02** | Aprovado na revisão `08dbac3` e no merge `c9f1dad`. [CI do PR](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674740055) · [CI do merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674889394) |
 | **CI do MVP v0.1.0** | [CI em develop](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919679044) · [CI em main](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919956283) |
 | **Repositório remoto** | `https://github.com/JoaumPdr/jobpilot-ai` |
@@ -29,11 +29,13 @@
 
 ### Próxima ação exata (uma frase, imperativa)
 
-> Aguarde a autorização do JP para iniciar a F7-T09-b a partir da ponta sincronizada da Fase 7, com o [relato inicial](tasks/FASE-07/F7-T09-a.md#encerramento-do-relato-inicial--2026-12-18) como referência.
+> Verifique o PR da branch `docs/f7-t09-b-auditoria-pre-release` e seu CI para integrar o [inventário B01–B10](tasks/FASE-07/F7-T09-b.md) na fase. Após a integração, aguarde autorização específica para c.
 
 ---
 
 ## 2. O que foi feito na última sessão
+
+- **F7-T09-b auditada.** GPT-6.2 Astra em esforço alto, perfil Base confirmado, execução direta. Dez itens documentados com evidência e destino. O JP reservou a correção do estado público dos ensaios para c e a automação dos hooks para e, autorizando os controles manuais antes de cada commit e push da auditoria. B03 e B04 seguem abertos para a prontidão. Para c, recomenda-se Sol em esforço alto pela revisão bilíngue e rastreabilidade dos links.
 
 - **F7-T09-a integrada.** O PR #86 foi mesclado com histórico em `56b324e` às 06h35min56s UTC de 18 de dezembro de 2026. A branch local da fase avançou por fast-forward. O líder usou GPT-6.2 Sol em esforço alto e perfil Base, com integração direta. [PR #86](https://github.com/JoaumPdr/jobpilot-ai/pull/86) · [CI do merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/50241273449)
 
@@ -329,12 +331,12 @@
 ## 3. O que falta na tarefa atual (lista concreta)
 
 **Última tarefa integrada.** F7-T09-a, [PR #86](https://github.com/JoaumPdr/jobpilot-ai/pull/86).
-**Ponto de retomada.** A F7-T09-b aguarda autorização. A [ficha principal](tasks/FASE-07/F7-T09.md) descreve o escopo da auditoria, e o [relato inicial](tasks/FASE-07/F7-T09-a.md#encerramento-do-relato-inicial--2026-12-18) reúne os resultados e os bloqueios da instalação.
+**Ponto de retomada.** A F7-T09-b entregou o [inventário e plano](tasks/FASE-07/F7-T09-b.md). A abertura de c exige autorização após a integração de b.
 
 - [x] Preservar o candidato inicial, o isolamento do avaliador e os resultados por tentativa.
 - [x] Encerrar os 19 critérios no relato, com a ausência de execução dos critérios 16 a 19 registrada.
 - [x] Integrar o relato na branch da fase com CI aprovado.
-- [ ] Aguardar a autorização do JP para abrir a F7-T09-b e preparar o inventário da auditoria.
+- [x] Auditar a base autorizada e consolidar evidências, decisões externas e plano ordenado.
 
 - [x] Alinhar README, design, relatório e changelog ao pacote e conferir o roteiro localmente.
 - [x] Publicar a branch da F7-T05 e confirmar a ponta no GitHub.
