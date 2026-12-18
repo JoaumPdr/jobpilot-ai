@@ -13,29 +13,29 @@
 | **Última atualização** | 2026-12-18 (UTC) |
 | **Fase atual** | Fase 7 — Hardening e release |
 | **Branch base para retomada** | `phase/07-hardening-release`, criada de `develop` em `b83ca6b` |
-| **Última tarefa integrada** | [F7-T09-b — Auditoria integral pré-release](tasks/FASE-07/F7-T09-b.md), em `86e52d9` pelo [PR #87](https://github.com/JoaumPdr/jobpilot-ai/pull/87). |
-| **Tarefa atual** | [F7-T09-c — Documentação pública e contribuição](tasks/FASE-07/F7-T09-c.md), iniciada em `docs/f7-t09-c-documentacao-publica` a partir de `b8dccf4`. |
+| **Última tarefa integrada** | [F7-T09-c — Documentação pública e contribuição](tasks/FASE-07/F7-T09-c.md), em `74b4754` pelo [PR #88](https://github.com/JoaumPdr/jobpilot-ai/pull/88). |
+| **Tarefa atual** | F7-T09-d — Instalação e jornada de uso aguarda autorização do JP. |
 | **Estado** | O inventário B01–B10 está na fase. A instalação pelo roteiro público (B03) e a recuperação integral na sequência independente (B04) continuam bloqueando a prontidão para release. [Evidências e plano](tasks/FASE-07/F7-T09-b.md) |
 | **Último merge de fase** | `1ca8b93` em `develop` pelo PR #73 |
 | **Suíte de partida** | F7-T09-c em `b8dccf4`, base conferida com o GitHub. `uv sync` e `uv run pytest` aprovados, 683 testes em 128,05 s e quatro avisos conhecidos do FastAPI. |
 | **CI da F7-T02** | Aprovado na revisão `08dbac3` e no merge `c9f1dad`. [CI do PR](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674740055) · [CI do merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674889394) |
 | **CI do MVP v0.1.0** | [CI em develop](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919679044) · [CI em main](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919956283) |
 | **Repositório remoto** | `https://github.com/JoaumPdr/jobpilot-ai` |
-| **Base para as próximas alterações** | Ponta sincronizada de `phase/07-hardening-release`, após o merge da auditoria em `86e52d9`. |
-| **Branch da última tarefa integrada** | `docs/f7-t09-b-auditoria-pre-release` |
+| **Base para as próximas alterações** | Ponta sincronizada de `phase/07-hardening-release`, após o merge da documentação em `74b4754`. |
+| **Branch da última tarefa integrada** | `docs/f7-t09-c-documentacao-publica` |
 | **Último merge de fase no remoto** | Fase 6, em 2026-12-01 às 21h11 UTC em `develop`. [PR #73](https://github.com/JoaumPdr/jobpilot-ai/pull/73) |
 | **Tags e release** | [`fase-06`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-06) → `1ca8b93` · [`fase-05`](https://github.com/JoaumPdr/jobpilot-ai/tree/fase-05) → `fefebcc` · [MVP `v0.1.0`](https://github.com/JoaumPdr/jobpilot-ai/releases/tag/v0.1.0) → `b36000c` |
-| **GitHub** | O conector conferiu issues, PRs, fase e CI. A integração usou o `gh` autorizado após o 403 na abertura anterior. [PR #87](https://github.com/JoaumPdr/jobpilot-ai/pull/87) · [CI do PR](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/50323398978) · [CI do merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/50323781555) |
+| **GitHub** | A integração usou o `gh` autorizado após o 403 na abertura anterior. [PR #88](https://github.com/JoaumPdr/jobpilot-ai/pull/88) · [CI do PR](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/50327846028) · [CI do merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/50328201105) |
 
 ### Próxima ação exata (uma frase, imperativa)
 
-> Confira o CI do PR da [F7-T09-c](tasks/FASE-07/F7-T09-c.md), integre a documentação na fase e aguarde autorização da F7-T09-d.
+> Aguarde autorização para iniciar F7-T09-d a partir do inventário B03–B06 e dos [guias de instalação](instalacao-local.md) e [uso](uso.md).
 
 ---
 
 ## 2. O que foi feito na última sessão
 
-- **F7-T09-c documentada.** Sol em esforço alto, perfil Base confirmado e execução direta. Os READMEs bilíngues, os guias e a arquitetura renomeada foram revisados. Os quatro diagramas renderizaram. O JP autorizou os controles manuais do B02 e a correção dos dois destinos movidos, confirmados na repetição. Para a F7-T09-d recomenda-se Astra em esforço alto pela validação da subida, da jornada e da preservação dos dados.
+- **F7-T09-c integrada.** Sol em esforço alto, perfil Base confirmado e execução direta. O PR #88 integrou `1bc0d31` em `74b4754`. Os quatro diagramas renderizaram. A validação final aprovou os dois destinos corrigidos, 509 ocorrências de links locais e quatro referências por SHA. A regressão aprovou 683 testes, e a pré-publicação aprovou 388 unitários e os controles manuais do B02. Para a F7-T09-d recomenda-se Astra em esforço alto pela validação da subida, da jornada e da preservação dos dados.
 
 - **F7-T09-b auditada.** GPT-6.2 Astra em esforço alto, perfil Base confirmado, execução direta. Dez itens documentados com evidência e destino. O JP reservou a correção do estado público dos ensaios para c e a automação dos hooks para e, autorizando os controles manuais antes de cada commit e push da auditoria. B03 e B04 seguem abertos para a prontidão. Para c, recomenda-se Sol em esforço alto pela revisão bilíngue e rastreabilidade dos links.
 
@@ -334,8 +334,8 @@
 
 ## 3. O que falta na tarefa atual (lista concreta)
 
-**Última tarefa integrada.** F7-T09-b, [PR #87](https://github.com/JoaumPdr/jobpilot-ai/pull/87).
-**Ponto de retomada.** A [F7-T09-c](tasks/FASE-07/F7-T09-c.md) está na integração. A F7-T09-d exige autorização específica.
+**Última tarefa integrada.** F7-T09-c, [PR #88](https://github.com/JoaumPdr/jobpilot-ai/pull/88).
+**Ponto de retomada.** A F7-T09-d aguarda autorização. Comece pela entrada do backlog e pelos itens B03–B06 da [auditoria](tasks/FASE-07/F7-T09-b.md).
 
 - [x] Preservar o candidato inicial, o isolamento do avaliador e os resultados por tentativa.
 - [x] Encerrar os 19 critérios no relato, com a ausência de execução dos critérios 16 a 19 registrada.
