@@ -14,8 +14,8 @@
 | **Fase atual** | Fase 7 — Hardening e release |
 | **Branch base para retomada** | `phase/07-hardening-release`, criada de `develop` em `b83ca6b` |
 | **Última tarefa integrada** | [F7-T05 — Documentação final do candidato a release](tasks/FASE-07/F7-T05.md), em `4d5118c` pelo [PR #84](https://github.com/JoaumPdr/jobpilot-ai/pull/84) |
-| **Tarefa atual** | [F7-T09-a — Ensaio independente inicial](tasks/FASE-07/F7-T09-a.md), na branch `test/f7-t09-a-ensaio-inicial`. |
-| **Estado** | Candidato `4d5118c626e7bd3d189fe8cf7dd607c4e0b3b6bc`. O avaliador aprovou 11, 12 e 14 no ensaio assistido e 13 no reenvio. Preservou a reprovação do 15 na VM original e confirmou a persistência na cópia reativada. A sequência original ainda depende da verificação após reinício na mesma instância. Os critérios 16 a 19 ficaram sem execução. [Classificação](tasks/FASE-07/F7-T09-a.md#classificação-da-nova-evidência--2026-12-18) |
+| **Tarefa atual** | [F7-T09-a — Ensaio independente inicial](tasks/FASE-07/F7-T09-a.md), com relato encerrado na branch `test/f7-t09-a-ensaio-inicial` e integração pendente. |
+| **Estado** | O JP encerrou o relato inicial do candidato `4d5118c626e7bd3d189fe8cf7dd607c4e0b3b6bc` com os 19 critérios registrados. A reprovação do 15 na VM original e a persistência na cópia assistida ficaram preservadas. Os critérios 16 a 19 ficaram bloqueados. [Encerramento](tasks/FASE-07/F7-T09-a.md#encerramento-do-relato-inicial--2026-12-18) |
 | **Último merge de fase** | `1ca8b93` em `develop` pelo PR #73 |
 | **Suíte de partida** | F7-T09-a em `2c7844c`, branch sincronizada com a alteração local da ficha confirmada pelo JP. `uv sync` e `uv run pytest` aprovados, 683 testes em 126,94 s e quatro avisos conhecidos do FastAPI. |
 | **CI da F7-T02** | Aprovado na revisão `08dbac3` e no merge `c9f1dad`. [CI do PR](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674740055) · [CI do merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674889394) |
@@ -29,11 +29,13 @@
 
 ### Próxima ação exata (uma frase, imperativa)
 
-> Aguarde a decisão do JP entre encerrar o relato inicial com 16 a 19 bloqueados ou autorizar nova sequência assistida na cópia a partir do reinício, conforme a [classificação do avaliador](tasks/FASE-07/F7-T09-a.md#classificação-da-nova-evidência--2026-12-18).
+> Aguarde a autorização do JP para integrar o relato da F7-T09-a na branch da fase.
 
 ---
 
 ## 2. O que foi feito na última sessão
+
+- **Relato inicial encerrado pelo JP.** Os 19 critérios foram consolidados com resultados, tempos e causas de bloqueio. O líder usou GPT-6.2 Sol em esforço alto e realizou o fechamento diretamente. Para a F7-T09-b, quando autorizada, recomenda-se GPT-6.2 Astra em esforço alto pela revisão de arquitetura, segurança e prontidão. [Relato final](tasks/FASE-07/F7-T09-a.md#encerramento-do-relato-inicial--2026-12-18)
 
 - **Nova evidência do critério 15 classificada.** O mesmo avaliador confirmou a persistência na cópia e manteve bloqueado o 16 da sequência original. A política Base foi confirmada. O líder e o worker usaram GPT-6.2 Sol em esforço alto, com o worker no tier `standard` e no perfil MXC. A Alethe reportou consumo acima do orçamento da rodada. [Decisão e consumo](tasks/FASE-07/F7-T09-a.md#classificação-da-nova-evidência--2026-12-18)
 
