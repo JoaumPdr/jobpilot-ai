@@ -29,7 +29,7 @@ The [v0.1.0 MVP](https://github.com/JoaumPdr/jobpilot-ai/releases/tag/v0.1.0) co
 
 Use Git, a browser, Docker in Linux-container mode, and a Compose plugin that supports `!reset` and `up --wait`. The first build needs internet access. The package includes Python, uv and PostgreSQL.
 
-Follow the [installation guide](docs/instalacao-local.md) to check out the candidate, copy `.env.example` to a private `.env`, and set `JOBPILOT_POSTGRES_PASSWORD`. After startup, confirm that PostgreSQL, the API and the dashboard are healthy and that migrations exited with code zero. Open the [dashboard](http://127.0.0.1:8501) and select **Conexão com a API**. Use [Swagger UI](http://127.0.0.1:8000/docs) to create a profile or add an individual job. The catalog, deterministic matching, and application tracking work with AI disabled. [Usage examples](docs/uso.md) · [Backup and restore](docs/backup-restauracao.md)
+Follow the [installation guide](docs/instalacao-local.md) to check out the candidate, copy `compose.env.example` to a private `.env`, and set `JOBPILOT_POSTGRES_PASSWORD`. After startup, confirm that PostgreSQL, the API and the dashboard are healthy and that migrations exited with code zero. Open the [dashboard](http://127.0.0.1:8501) and select **Conexão com a API**. Use [Swagger UI](http://127.0.0.1:8000/docs) to create a profile or add an individual job. The catalog, deterministic matching, and application tracking work with AI disabled. [Usage examples](docs/uso.md) · [Backup and restore](docs/backup-restauracao.md)
 
 ## Dashboard screenshots
 

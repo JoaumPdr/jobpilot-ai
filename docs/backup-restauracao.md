@@ -12,14 +12,16 @@ O volume `jobpilot-local_postgres_data` mantém o banco após reiniciar os servi
 
 ## Gerar o backup
 
+Os comandos abaixo pressupõem o [modelo de configuração da distribuição](instalacao-local.md#instalar-e-configurar). Antes de continuar, confira os quatro serviços com `docker compose config --services`. Em Git Bash no Windows, execute `export MSYS_NO_PATHCONV=1` nesse terminal para preservar os caminhos Linux dos contêineres nos argumentos do Docker.
+
 Crie um diretório privado fora do checkout. O exemplo usa `../jobpilot-backups` e um arquivo novo para cada backup. Use armazenamento criptografado, limite o acesso e mantenha outra cópia protegida para recuperar os dados se perder a máquina. Trate o arquivo do banco e o `.env` como dados sensíveis e guarde-os fora do Git.
 
 Com o PostgreSQL da origem saudável, execute um comando por vez. Prossiga apenas após o anterior terminar com sucesso. Use a data e a hora da execução no lugar de `AAAA-MM-DD-HHMMSS`, com o mesmo valor nos três comandos. Confirme que o nome ainda está livre no diretório de backup do host.
 
 ```bash
-docker compose -p jobpilot-local -f docker-compose.yml -f docker-compose.local.yml exec -T postgres sh -ec 'umask 077; set -C; pg_dump -U jobpilot -d jobpilot -Fc > /tmp/jobpilot-AAAA-MM-DD-HHMMSS.dump'
-docker compose -p jobpilot-local -f docker-compose.yml -f docker-compose.local.yml cp postgres:/tmp/jobpilot-AAAA-MM-DD-HHMMSS.dump ../jobpilot-backups/jobpilot-AAAA-MM-DD-HHMMSS.dump
-docker compose -p jobpilot-local -f docker-compose.yml -f docker-compose.local.yml exec -T postgres rm /tmp/jobpilot-AAAA-MM-DD-HHMMSS.dump
+docker compose exec -T postgres sh -ec 'umask 077; set -C; pg_dump -U jobpilot -d jobpilot -Fc > /tmp/jobpilot-AAAA-MM-DD-HHMMSS.dump'
+docker compose cp postgres:/tmp/jobpilot-AAAA-MM-DD-HHMMSS.dump ../jobpilot-backups/jobpilot-AAAA-MM-DD-HHMMSS.dump
+docker compose exec -T postgres rm /tmp/jobpilot-AAAA-MM-DD-HHMMSS.dump
 ```
 
 Confirme que o arquivo chegou ao diretório escolhido. Se a geração ou a cópia falhar, descarte apenas o arquivo incompleto que esta execução criou e tente novamente com outro nome. O `pg_dump` gera uma cópia consistente do banco, e `compose cp` transfere o arquivo binário diretamente para o host. [PostgreSQL `pg_dump`](https://www.postgresql.org/docs/16/app-pgdump.html) · [Docker Compose `cp`](https://docs.docker.com/reference/cli/docker/compose/cp/)
@@ -40,16 +42,16 @@ docker volume ls --quiet --filter name=jobpilot-restore_postgres_data
 Suba somente o PostgreSQL antes da restauração. Deixe a API e a migração para depois, pois o dump já contém o esquema e a revisão do Alembic. Só prossiga para a cópia e a restauração se a consulta terminar com sucesso e retornar `0` tabelas. Use no `cp` o nome real do arquivo guardado.
 
 ```bash
-docker compose --env-file ../jobpilot-backups/recuperacao.env -p jobpilot-restore -f docker-compose.yml -f docker-compose.local.yml up -d --wait postgres
-docker compose --env-file ../jobpilot-backups/recuperacao.env -p jobpilot-restore -f docker-compose.yml -f docker-compose.local.yml exec -T postgres psql -U jobpilot -d jobpilot -Atc 'SELECT count(*) FROM information_schema.tables WHERE table_schema = current_schema()'
-docker compose --env-file ../jobpilot-backups/recuperacao.env -p jobpilot-restore -f docker-compose.yml -f docker-compose.local.yml cp ../jobpilot-backups/jobpilot-AAAA-MM-DD-HHMMSS.dump postgres:/tmp/jobpilot-restore.dump
-docker compose --env-file ../jobpilot-backups/recuperacao.env -p jobpilot-restore -f docker-compose.yml -f docker-compose.local.yml exec -T postgres sh -ec 'limpar() { rm -f /tmp/jobpilot-restore.dump; }; trap limpar EXIT; chmod 600 /tmp/jobpilot-restore.dump; pg_restore -U jobpilot -d jobpilot --single-transaction --no-owner --no-privileges /tmp/jobpilot-restore.dump'
+docker compose --env-file ../jobpilot-backups/recuperacao.env -p jobpilot-restore up -d --wait postgres
+docker compose --env-file ../jobpilot-backups/recuperacao.env -p jobpilot-restore exec -T postgres psql -U jobpilot -d jobpilot -Atc 'SELECT count(*) FROM information_schema.tables WHERE table_schema = current_schema()'
+docker compose --env-file ../jobpilot-backups/recuperacao.env -p jobpilot-restore cp ../jobpilot-backups/jobpilot-AAAA-MM-DD-HHMMSS.dump postgres:/tmp/jobpilot-restore.dump
+docker compose --env-file ../jobpilot-backups/recuperacao.env -p jobpilot-restore exec -T postgres sh -ec 'limpar() { rm -f /tmp/jobpilot-restore.dump; }; trap limpar EXIT; chmod 600 /tmp/jobpilot-restore.dump; pg_restore -U jobpilot -d jobpilot --single-transaction --no-owner --no-privileges /tmp/jobpilot-restore.dump'
 ```
 
 O `pg_restore` aplica o arquivo em uma transação e encerra a operação se houver erro. O comando remove a cópia temporária do contêiner ao sair. Se a restauração falhar, confira o erro e o arquivo do host antes de repetir. [PostgreSQL `pg_restore`](https://www.postgresql.org/docs/16/app-pgrestore.html)
 
 ```bash
-docker compose --env-file ../jobpilot-backups/recuperacao.env -p jobpilot-restore -f docker-compose.yml -f docker-compose.local.yml up --build --wait
+docker compose --env-file ../jobpilot-backups/recuperacao.env -p jobpilot-restore up --build --wait
 ```
 
 Confira a conexão do painel com a API. Abra os registros anotados no backup e confirme os dados associados, como o histórico da candidatura ou as versões de currículo que espera recuperar. Continue usando `--env-file` e `-p jobpilot-restore` nos comandos da instalação recuperada.

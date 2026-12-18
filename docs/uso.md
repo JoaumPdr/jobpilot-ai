@@ -12,7 +12,7 @@ Com o [pacote local em execução](instalacao-local.md), abra o [painel](http://
 }
 ```
 
-A resposta `201` inclui o identificador da vaga. No painel, abra **Vagas → Catálogo local** e busque pelo título. Se o Swagger retornar `422`, confira `title`, `company` e `url`. Se a vaga já existir, use o registro do catálogo ou escolha outra URL fictícia. [Contrato do cadastro](api.md#post-jobs)
+A resposta `201` inclui o identificador em `job.id`. No painel, abra **Vagas → Catálogo local** e busque pelo título. No Swagger, confira o mesmo UUID em `items` de `GET /jobs`. Se o cadastro retornar `422`, confira `title`, `company` e `url`. Se a vaga já existir, use o registro do catálogo ou escolha outra URL fictícia. [Contrato do cadastro](api.md#post-jobs)
 
 | Ação | Onde executar |
 | --- | --- |

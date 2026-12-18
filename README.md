@@ -31,7 +31,7 @@ Use Git, navegador, Docker em modo de contêineres Linux e um plugin Compose que
 
 <a id="instalar-e-configurar"></a>
 
-Siga o [guia de instalação](docs/instalacao-local.md) para obter a revisão do candidato, copiar `.env.example` para um `.env` privado e preencher `JOBPILOT_POSTGRES_PASSWORD`. Após a subida, confirme que PostgreSQL, API e painel estão saudáveis e que a migração terminou com código zero. Abra o [painel](http://127.0.0.1:8501) e selecione **Conexão com a API**. Use o [Swagger UI](http://127.0.0.1:8000/docs) para criar um perfil ou cadastrar uma vaga avulsa. Catálogo, matching determinístico e acompanhamento de candidaturas funcionam com a IA desativada. [Exemplos de uso](docs/uso.md) · [Backup e restauração](docs/backup-restauracao.md)
+Siga o [guia de instalação](docs/instalacao-local.md) para obter a revisão do candidato, copiar `compose.env.example` para um `.env` privado e preencher `JOBPILOT_POSTGRES_PASSWORD`. Após a subida, confirme que PostgreSQL, API e painel estão saudáveis e que a migração terminou com código zero. Abra o [painel](http://127.0.0.1:8501) e selecione **Conexão com a API**. Use o [Swagger UI](http://127.0.0.1:8000/docs) para criar um perfil ou cadastrar uma vaga avulsa. Catálogo, matching determinístico e acompanhamento de candidaturas funcionam com a IA desativada. [Exemplos de uso](docs/uso.md) · [Backup e restauração](docs/backup-restauracao.md)
 
 <a id="painel-streamlit"></a>
 
