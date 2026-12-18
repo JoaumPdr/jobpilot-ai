@@ -10,14 +10,14 @@
 
 | Campo | Valor |
 |-------|-------|
-| **Última atualização** | 2026-12-17 (UTC) |
+| **Última atualização** | 2026-12-18 (UTC) |
 | **Fase atual** | Fase 7 — Hardening e release |
 | **Branch base para retomada** | `phase/07-hardening-release`, criada de `develop` em `b83ca6b` |
 | **Última tarefa integrada** | [F7-T05 — Documentação final do candidato a release](tasks/FASE-07/F7-T05.md), em `4d5118c` pelo [PR #84](https://github.com/JoaumPdr/jobpilot-ai/pull/84) |
 | **Tarefa atual** | [F7-T09-a — Ensaio independente inicial](tasks/FASE-07/F7-T09-a.md), na branch `test/f7-t09-a-ensaio-inicial`. |
-| **Estado** | Candidato `4d5118c626e7bd3d189fe8cf7dd607c4e0b3b6bc`. Duas falhas originais preservadas e subida assistida aprovada. O avaliador classificou 1 a 12. O painel ficou em carregamento. O primeiro cadastro pelo Swagger retornou HTTP 422 por ausência de `url`. Critérios 14 a 19 não executados. [Ficha](tasks/FASE-07/F7-T09-a.md) |
+| **Estado** | Candidato `4d5118c626e7bd3d189fe8cf7dd607c4e0b3b6bc`. Duas falhas originais preservadas. O avaliador aprovou 11, 12 e 14 no ensaio assistido e 13 no reenvio após HTTP 422. A vaga não apareceu no painel após o reinício. Critério 15 reprovado nessa tentativa, persistência por confirmar e 16 a 19 bloqueados. [Classificação](tasks/FASE-07/F7-T09-a.md#classificação-do-avaliador--2026-12-18) |
 | **Último merge de fase** | `1ca8b93` em `develop` pelo PR #73 |
-| **Suíte de partida** | F7-T09 em `5528d6e`, árvore limpa e sincronizada. `uv sync` e 683 testes aprovados, quatro avisos conhecidos do FastAPI. |
+| **Suíte de partida** | F7-T09-a em `2c7844c`, branch sincronizada com a alteração local da ficha confirmada pelo JP. `uv sync` e `uv run pytest` aprovados, 683 testes em 126,94 s e quatro avisos conhecidos do FastAPI. |
 | **CI da F7-T02** | Aprovado na revisão `08dbac3` e no merge `c9f1dad`. [CI do PR](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674740055) · [CI do merge](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/47674889394) |
 | **CI do MVP v0.1.0** | [CI em develop](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919679044) · [CI em main](https://github.com/JoaumPdr/jobpilot-ai/actions/runs/45919956283) |
 | **Repositório remoto** | `https://github.com/JoaumPdr/jobpilot-ai` |
@@ -29,11 +29,13 @@
 
 ### Próxima ação exata (uma frase, imperativa)
 
-> Aguarde a decisão do JP sobre repetir o cadastro com URL fictícia e diagnosticar o painel. Consulte a [observação de navegador](tasks/FASE-07/F7-T09-a.md#observações-no-navegador) para retomar a mesma sessão independente.
+> Aguarde a autorização do JP para conferir a vaga no catálogo do Edge e na listagem pública do Swagger no estado pós-reinício, conforme a [classificação do avaliador](tasks/FASE-07/F7-T09-a.md#classificação-do-avaliador--2026-12-18).
 
 ---
 
 ## 2. O que foi feito na última sessão
+
+- **F7-T09-a reconciliada até o critério 15.** O mesmo avaliador classificou os recibos de conexão, cadastro, catálogo e tentativa após o reinício. A verificação do critério 15 aguarda nova autorização. `check-session` confirmou o perfil Base e o líder usou GPT-6.2 Sol em esforço alto. A rodada do avaliador foi de somente leitura, tier `standard`, com o mesmo modelo e esforço. O total informado ultrapassou o orçamento de tokens da rodada. [Evidências](tasks/FASE-07/F7-T09-a.md#classificação-do-avaliador--2026-12-18)
 
 - **Subida assistida e primeira rodada de navegador.** O override de 45 s e 6 min ficou na VM. O mesmo avaliador classificou os recibos. O painel permaneceu em carregamento no Edge e o Swagger retornou HTTP 422 no cadastro fictício. As duas falhas originais do Compose continuam registradas. [Evidências](tasks/FASE-07/F7-T09-a.md)
 
